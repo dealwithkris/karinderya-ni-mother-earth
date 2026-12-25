@@ -32,7 +32,8 @@ button:disabled{opacity:.45}
 
 /* Bottom bar like photo */
 #bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:8px;z-index:5}
-#bottleRack{display:flex;gap:4px;align-items:flex-end;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:4px 8px;height:82px;flex:none;z-index:6}
+#bottleRack{display:flex;gap:8px;align-items:flex-end;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:4px 8px;height:82px;width:330px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:thin;z-index:6}
+.rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:74px;font-size:10px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
 #pinkTray{flex:1;height:82px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
 
 h2{font-size:16px;text-align:center;line-height:1.1}
@@ -122,8 +123,8 @@ function trayDishSVG(d,w=160,h=84){
  </svg>`;
 }
 
-/* Smaller, crisp bottles */
-function bottleSVG(label,capColor,bodyColor,stripeColor='#fff',w=28,h=48){
+/* Crisp bottles */
+function bottleSVG(label,capColor,bodyColor,stripeColor='#fff',w=30,h=52){
  return `<svg width="${w}" height="${h}" viewBox="0 0 44 76">
   <rect x="16" y="3" width="12" height="8" rx="2" fill="${capColor}" stroke="#3a2418" stroke-width="2"/>
   <path d="M17 11 L17 20 L8 30 L8 68 Q8 73 13 73 L31 73 Q36 73 36 68 L36 30 L27 20 L27 11 Z" fill="${bodyColor}" stroke="#3a2418" stroke-width="2"/>
@@ -187,15 +188,21 @@ function scenery(){
  </svg>`;
 }
 
+function rackItemHTML(name,svg){
+ return `<div class="rack-item">${svg}<span>${name}</span></div>`;
+}
+
 function bottleRackHTML(){
- return `<div id="bottleRack" title="Bottles">
-  ${bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',26,52)}
-  ${bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',26,52)}
-  ${bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',26,52)}
-  ${bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',26,52)}
-  ${bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',26,52)}
-  ${bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',26,52)}
-  ${bottleSVG('TOYO','#222','#3b2518','#f5d08a',26,52)}
+ return `<div id="bottleRack" title="Scroll bottles">
+  ${rackItemHTML('Coke Bottle',bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',28,48))}
+  ${rackItemHTML('Sprite Bottle',bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',28,48))}
+  ${rackItemHTML('Royal Bottle',bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',28,48))}
+  ${rackItemHTML('Buko Juice',bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',28,48))}
+  ${rackItemHTML('Calamansi',bottleSVG('KAL','#8fd16a','#e9f79c','#fff',28,48))}
+  ${rackItemHTML('Kape Bottle',bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',28,48))}
+  ${rackItemHTML('Choco Bottle',bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',28,48))}
+  ${rackItemHTML('Vinegar',bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',28,48))}
+  ${rackItemHTML('Soy Sauce',bottleSVG('TOYO','#222','#3b2518','#f5d08a',28,48))}
  </div>`;
 }
 
