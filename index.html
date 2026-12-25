@@ -6,36 +6,55 @@
 <title>Karinderya ni Mother Earth</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
-body{background:#24402f;overflow:hidden;font-family:"Trebuchet MS",system-ui,sans-serif;color:#4a2f1f;touch-action:manipulation}
-#stage{position:absolute;left:50%;top:50%;width:900px;height:430px;overflow:hidden;background:#cdeee0}
+body{background:#2a1b12;overflow:hidden;font-family:"Trebuchet MS",system-ui,sans-serif;color:#4a2f1f;touch-action:manipulation}
+#stage{position:absolute;left:50%;top:50%;width:1024px;height:472px;overflow:hidden;background:#f7e7c6;border:4px solid #4a2d1b;border-radius:12px}
 .scr{position:absolute;inset:0}
-button{font:bold 17px "Trebuchet MS",system-ui,sans-serif;color:#4a2f1f;background:#fff6dc;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;box-shadow:0 4px 0 #6b4a2f;cursor:pointer}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #6b4a2f}
+button{font:bold 15px "Trebuchet MS",system-ui,sans-serif;color:#4a2f1f;background:#fff6dc;border:3px solid #6b4a2f;border-radius:14px;padding:6px 12px;box-shadow:0 3px 0 #6b4a2f;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 button:disabled{opacity:.45}
-.go{background:#8fd16a}.warm{background:#ffc65c}
+.go{background:#34a853;color:#fff;border-color:#1f6e34;box-shadow:0 3px 0 #1f6e34}
+.warm{background:#ffc65c}
 .abs{position:absolute}
-#hud{left:10px;top:8px;right:10px;display:flex;gap:8px;z-index:3}
-.pill{background:#fff6dc;border:3px solid #6b4a2f;border-radius:99px;padding:4px 14px;font-weight:bold}
-#panel{left:365px;top:52px;width:525px;height:370px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:28px;padding:8px 14px;display:flex;flex-direction:column;gap:7px;align-items:center}
-h2{font-size:20px;text-align:center}
-.bar{width:100%;height:16px;background:#fff;border:3px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
+
+/* Top street & HUD bar like photo */
+#hud{left:8px;top:6px;right:8px;display:flex;gap:6px;align-items:center;z-index:4;pointer-events:none}
+#hud>*{pointer-events:auto}
+.pill{background:#fff6dc;border:3px solid #6b4a2f;border-radius:99px;padding:2px 11px;font-weight:bold;font-size:13px}
+.clock-box{background:#3b3e45;color:#fff;border:3px solid #222;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
+.sales-box{background:#2e8b4e;color:#e8ffcf;border:3px solid #1d5c33;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
+
+/* Counter & panel matching photo proportions */
+#counterFrame{position:absolute;left:10px;top:148px;width:1004px;height:212px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:8px;display:flex;gap:8px;z-index:2}
+#panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;gap:5px;align-items:center;overflow:hidden}
+#riceStation{width:148px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:13px}
+
+/* Bottom bar like photo */
+#bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:10px;z-index:3}
+#pinkTray{flex:1;height:82px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
+
+h2{font-size:16px;text-align:center;line-height:1.1}
+.bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
 .bar i{display:block;height:100%;background:#6fc25a;width:100%}
-.grid{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.card{width:92px;padding:2px;font-size:12px;line-height:1.15;border-radius:14px}
-.card svg{display:block;margin:auto}
+.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
+.card{width:142px;height:108px;padding:3px 4px;font-size:11px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed}
+.card svg{display:block;width:130px;height:66px}
 .card.on{background:#c6ee9f;outline:4px solid #3f8f3a}
-#bubble{left:12px;top:52px;width:340px;min-height:70px;background:#fff;border:3px solid #6b4a2f;border-radius:22px;padding:10px 14px;font-weight:bold;font-size:16px;z-index:2}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
-.box{background:#fff6dc;border:4px solid #6b4a2f;border-radius:28px;padding:16px 26px}
-#cust{position:absolute;left:180px;bottom:45px;transition:transform .6s,opacity .6s}
-#cust.out{transform:translateX(-190px);opacity:0}
-#mom{position:absolute;left:8px;bottom:40px}
-#turn{display:none;position:fixed;inset:0;background:#24402f;color:#fff;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:30px}
-/* calculator */
-.calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:240px}
-.calc-pad button{padding:5px 0;font-size:16px;border-radius:12px;box-shadow:0 3px 0 #6b4a2f}
-.calc-disp{width:240px;background:#fff;border:3px solid #6b4a2f;border-radius:12px;padding:5px 10px;text-align:right;font-size:20px;font-weight:bold;min-height:36px;overflow:hidden;white-space:nowrap}
-#calcPop{position:absolute;left:12px;bottom:14px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:20px;padding:8px;z-index:5;display:none;flex-direction:column;gap:5px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.tray-meter{width:100%;height:8px;background:#fff;border:1.5px solid #4a2f1f;border-radius:6px;overflow:hidden}
+.tray-meter>span{display:block;height:100%;width:78%;background:#48a842}
+
+#bubble{left:195px;top:38px;width:545px;min-height:98px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.box{background:#fff6dc;border:4px solid #6b4a2f;border-radius:22px;padding:12px 24px}
+#cust{position:absolute;left:56px;top:34px;transition:transform .5s,opacity .5s;z-index:2}
+#cust.out{transform:translateX(-140px);opacity:0}
+#mom{position:absolute;left:24px;bottom:108px;z-index:2}
+#turn{display:none;position:fixed;inset:0;background:#2a1b12;color:#fff;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:30px}
+
+/* Calculator */
+.calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:236px}
+.calc-pad button{padding:4px 0;font-size:14px;border-radius:10px;box-shadow:0 2px 0 #6b4a2f}
+.calc-disp{width:236px;background:#fff;border:3px solid #6b4a2f;border-radius:10px;padding:3px 8px;text-align:right;font-size:17px;font-weight:bold;min-height:30px;overflow:hidden;white-space:nowrap}
+#calcPop{position:absolute;right:16px;bottom:108px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:18px;padding:8px;z-index:8;display:none;flex-direction:column;gap:5px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.3)}
 #calcPop.on{display:flex}
 @media (orientation:portrait){#turn{display:flex}}
 </style>
@@ -45,18 +64,36 @@ h2{font-size:20px;text-align:center}
 <div id="turn">🌱<br>Please turn your phone sideways</div>
 <script>
 const $=id=>document.getElementById(id), stage=$('stage');
-function fit(){const s=Math.min(innerWidth/900,innerHeight/430);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){const s=Math.min(innerWidth/1024,innerHeight/472);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 
-const ING={chicken:'🍗 Chicken',pork:'🥩 Pork',soy:'🫙 Soy sauce',vinegar:'🍶 Vinegar',sampalok:'🌰 Sampalok',kangkong:'🌿 Kangkong',kalabasa:'🎃 Kalabasa',sitaw:'🌱 Sitaw',gata:'🥥 Gata',talong:'🍆 Talong',egg:'🥚 Egg',oil:'🛢️ Oil',monggo:'🟢 Monggo',malunggay:'🍃 Malunggay',garlic:'🧄 Garlic',sili:'🌶️ Sili'};
+const ING={
+ chicken:'🍗 Chicken',pork:'🥩 Pork',soy:'Soy Bottle',vinegar:'Vinegar Bottle',
+ sampalok:'🌰 Sampalok',kangkong:'🌿 Kangkong',kalabasa:'🎃 Kalabasa',sitaw:'🌱 Sitaw',
+ gata:'🥥 Gata',talong:'🍆 Talong',egg:'🥚 Egg',oil:'🛢️ Oil',
+ monggo:'🟢 Monggo',malunggay:'🍃 Malunggay',garlic:'🧄 Garlic',sili:'🌶️ Sili'
+};
 const DISH=[
- {n:'Adobo',p:60,c:'#8a4b25',t:'#c98a4b',i:['chicken','soy','vinegar']},
- {n:'Sinigang',p:70,c:'#e8c979',t:'#4f9c45',i:['pork','sampalok','kangkong']},
- {n:'Ginataang Gulay',p:45,c:'#f3e2b0',t:'#e98a2b',i:['kalabasa','sitaw','gata']},
- {n:'Tortang Talong',p:35,c:'#efc04e',t:'#7a4a86',i:['talong','egg','oil']},
- {n:'Monggo',p:40,c:'#9a9a3c',t:'#3f7d35',i:['monggo','malunggay','garlic']},
- {n:'Bicol Express',p:65,c:'#efd2a4',t:'#d9412e',i:['pork','sili','gata']}];
-const EXTRA=[{n:'Rice',p:15,e:'🍚'},{n:'Buko Juice',p:20,e:'🥥'},{n:'Calamansi Juice',p:20,e:'🍋'}];
+ {n:'Adobo',p:70,c:'#5a2d16',t:'#9e5b34',i:['chicken','soy','vinegar']},
+ {n:'Sinigang na Hipon',p:95,c:'#f2d6b3',t:'#e86a58',i:['pork','sampalok','kangkong']},
+ {n:'Ginataang Gulay',p:65,c:'#f3e2b0',t:'#e98a2b',i:['kalabasa','sitaw','gata']},
+ {n:'Tortang Talong',p:55,c:'#efc04e',t:'#7a4a86',i:['talong','egg','oil']},
+ {n:'Monggo',p:60,c:'#7b8b34',t:'#3f7d35',i:['monggo','malunggay','garlic']},
+ {n:'Bicol Express',p:88,c:'#f4dec2',t:'#d9412e',i:['pork','sili','gata']}
+];
+const EXTRA=[
+ {n:'Kanin',p:15,k:'rice'},
+ {n:'Coke Bottle',p:25,k:'coke'},
+ {n:'Sprite Bottle',p:25,k:'soda_green'},
+ {n:'Royal Bottle',p:25,k:'soda_orange'},
+ {n:'Buko Juice Bottle',p:25,k:'buko'},
+ {n:'Calamansi Juice',p:20,k:'calamansi'},
+ {n:'Kape Bottle',p:20,k:'kape'},
+ {n:'Choco Bottle',p:25,k:'choco'},
+ {n:'Cassava Cake',p:20,k:'cassava'},
+ {n:'Leche Flan',p:25,k:'leche'},
+ {n:'Buko Pie',p:30,k:'buko_pie'}
+];
 const NAMES=['Aling Nena','Mang Isko','Bea','Jun-Jun','Ate Luz','Lolo Ben','Teacher May','Kuya Rodel','Lola Sita','Carlo'];
 const UPS=[{k:'time',n:'🕰️ Wall clock',d:'+4 seconds per timer',p:250},{k:'pot',n:'🍲 Clay pot',d:'Wider cooking zone',p:300},{k:'tip',n:'🫙 Tip jar',d:'Bigger tips',p:350}];
 
@@ -69,28 +106,100 @@ let ac;function beep(f,d=.12){try{ac=ac||new (window.AudioContext||window.webkit
 const pick=a=>a[Math.random()*a.length|0];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 
-/* art */
-function bowl(d,w=54){let bits='';[[30,22],[46,17],[60,24],[40,29],[54,31],[68,20]].forEach(([x,y],i)=>bits+=`<circle cx="${x}" cy="${y}" r="${i%2?4:6}" fill="${d.t}"/>`);
- return `<svg width="${w}" height="${w*.69}" viewBox="0 0 96 66"><path d="M8 26Q14 64 48 64T88 26Z" fill="#c8683f" stroke="#5a3320" stroke-width="3"/><ellipse cx="48" cy="25" rx="40" ry="15" fill="${d.c}" stroke="#5a3320" stroke-width="4"/>${bits}<path d="M22 45q26 10 52 0" stroke="#f2b48c" stroke-width="3" fill="none"/></svg>`}
+/* Larger rectangular tray artwork matching screenshot */
+function trayDishSVG(d,w=160,h=84){
+ let bits='';
+ for(let r=0;r<2;r++)for(let c=0;c<5;c++){
+  const x=22+c*28+((r%2)*7), y=24+r*24;
+  bits+=`<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="${d.t}" stroke="#3e2212" stroke-width="1.5"/>`;
+ }
+ return `<svg width="${w}" height="${h}" viewBox="0 0 180 96">
+  <rect x="3" y="3" width="174" height="90" rx="8" fill="#ece6dc" stroke="#6b5848" stroke-width="3"/>
+  <rect x="11" y="10" width="158" height="62" rx="5" fill="${d.c}" stroke="#4a2f1f" stroke-width="2"/>
+  ${bits}
+  <rect x="11" y="76" width="158" height="10" rx="4" fill="#fff" stroke="#4a2f1f" stroke-width="1.5"/>
+  <rect x="13" y="78" width="118" height="6" rx="3" fill="#46a842"/>
+ </svg>`;
+}
+
+function bottleSVG(label,capColor,bodyColor,stripeColor='#fff',w=52,h=68){
+ return `<svg width="${w}" height="${h}" viewBox="0 0 64 88">
+  <rect x="24" y="4" width="16" height="10" rx="3" fill="${capColor}" stroke="#3a2418" stroke-width="2.5"/>
+  <path d="M25 14 L25 25 L14 36 L14 78 Q14 84 20 84 L44 84 Q50 84 50 78 L50 36 L39 25 L39 14 Z" fill="${bodyColor}" stroke="#3a2418" stroke-width="2.5"/>
+  <rect x="17" y="44" width="30" height="22" rx="3" fill="${stripeColor}" stroke="#3a2418" stroke-width="1.5"/>
+  <text x="32" y="59" text-anchor="middle" font-size="10" font-weight="bold" fill="#2b1b12">${label}</text>
+ </svg>`;
+}
+
+function dessertSVG(kind,w=78,h=64){
+ if(kind==='cassava'){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 90 72">
+   ${[0,1,2,3].map(i=>`<rect x="14" y="${10+i*14}" width="62" height="11" rx="3" fill="#f3c65f" stroke="#5a3320" stroke-width="2"/><rect x="14" y="${10+i*14}" width="62" height="4" rx="2" fill="#fff2b2"/>`).join('')}
+  </svg>`;
+ }
+ if(kind==='leche'){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 90 72">
+   <ellipse cx="45" cy="48" rx="32" ry="16" fill="#7a3413" stroke="#4a2310" stroke-width="2.5"/>
+   <ellipse cx="45" cy="36" rx="30" ry="14" fill="#f7d36b" stroke="#5a3320" stroke-width="2.5"/>
+   <path d="M18 36 Q45 50 72 36 L72 47 Q45 61 18 47 Z" fill="#b55b1b"/>
+  </svg>`;
+ }
+ return `<svg width="${w}" height="${h}" viewBox="0 0 90 72">
+  <polygon points="10,56 80,56 68,20 22,20" fill="#e6b36a" stroke="#5a3320" stroke-width="2.5"/>
+  <path d="M22 20 Q45 10 68 20" fill="#f6d59a" stroke="#5a3320" stroke-width="2"/>
+  <circle cx="36" cy="38" r="4" fill="#fff"/><circle cx="54" cy="40" r="4" fill="#fff"/><circle cx="45" cy="30" r="3.5" fill="#fff"/>
+ </svg>`;
+}
+
+function ingSVG(k){
+ if(k==='vinegar')return bottleSVG('SUKA','#e8e6e1','#f2f7f5','#d9f2ec',48,60);
+ if(k==='soy')return bottleSVG('TOYO','#222','#3b2518','#f5d08a',48,60);
+ return `<div style="font-size:24px;line-height:1">${ING[k].split(' ')[0]}</div>`;
+}
+
+function extraSVG(k){
+ if(k==='rice')return `<svg width="86" height="58" viewBox="0 0 110 76"><rect x="16" y="24" width="78" height="44" rx="10" fill="#f0f2f5" stroke="#5c4938" stroke-width="3"/><rect x="26" y="12" width="58" height="16" rx="7" fill="#fff" stroke="#5c4938" stroke-width="3"/><rect x="34" y="42" width="42" height="14" rx="4" fill="#8fd16a"/></svg>`;
+ if(k==='coke')return bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',48,62);
+ if(k==='soda_green')return bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',48,62);
+ if(k==='soda_orange')return bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',48,62);
+ if(k==='buko')return bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',48,62);
+ if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',48,62);
+ if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',48,62);
+ if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',48,62);
+ if(k==='cassava')return dessertSVG('cassava',84,58);
+ if(k==='leche')return dessertSVG('leche',84,58);
+ return dessertSVG('buko_pie',84,58);
+}
+
 function face(y){return `<circle cx="62" cy="${y}" r="4" fill="#3a2418"/><circle cx="98" cy="${y}" r="4" fill="#3a2418"/><ellipse cx="52" cy="${y+12}" rx="8" ry="5" fill="#f28c8c" opacity=".6"/><ellipse cx="108" cy="${y+12}" rx="8" ry="5" fill="#f28c8c" opacity=".6"/><path d="M70 ${y+12}q10 11 20 0" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>`}
-function mother(){return `<svg width="165" height="216" viewBox="0 0 160 210">
-<path d="M25 90Q10 20 80 18T135 90Q150 130 118 135H42Q10 130 25 90" fill="#4d2f22"/>
-<path d="M40 210Q40 128 80 128T120 210Z" fill="#4e9d57"/><path d="M58 150h44l8 60H50Z" fill="#fff1c9"/><path d="M80 165q18 4 0 26q-18-22 0-26" fill="#6fc25a"/>
-<circle cx="80" cy="85" r="47" fill="#c98e65"/><path d="M33 80Q40 32 85 38T128 80Q95 75 80 50Q65 78 33 80" fill="#4d2f22"/>${face(88)}
-${[[40,45],[60,31],[82,26],[104,32],[122,47]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="#6fc25a" transform="rotate(${(i-2)*22} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="5" fill="${i%2?'#ffd34d':'#ff8fab'}"/>`).join('')}</svg>`}
-function person(l){return `<svg width="150" height="197" viewBox="0 0 160 210">
-<path d="M38 210Q38 125 80 125T122 210Z" fill="${l.shirt}" stroke="#5a3320" stroke-width="3"/>
-${l.style==1?`<path d="M30 80Q20 160 50 150H110Q140 160 130 80Z" fill="${l.hair}"/>`:''}
-<circle cx="80" cy="85" r="49" fill="${l.skin}" stroke="#5a3320" stroke-width="3"/>
-<path d="M31 82Q30 30 80 34T129 82Q105 52 80 58T31 82" fill="${l.hair}"/>
-${l.style==2?`<circle cx="80" cy="30" r="18" fill="${l.hair}"/>`:''}${l.style==3?`<path d="M28 62Q80 0 132 62Z" fill="#e9b95c" stroke="#5a3320" stroke-width="3"/>`:''}
-${face(90)}${l.glass?'<g fill="none" stroke="#333" stroke-width="3"><circle cx="62" cy="90" r="11"/><circle cx="98" cy="90" r="11"/><path d="M73 90h14"/></g>':''}</svg>`}
+function mother(){return `<svg width="130" height="150" viewBox="0 0 160 210"><path d="M25 90Q10 20 80 18T135 90Q150 130 118 135H42Q10 130 25 90" fill="#4d2f22"/><path d="M40 210Q40 128 80 128T120 210Z" fill="#4e9d57"/><circle cx="80" cy="85" r="47" fill="#c98e65"/>${face(88)}</svg>`}
+function person(l){return `<svg width="128" height="118" viewBox="0 0 160 155"><path d="M38 155Q38 108 80 108T122 155Z" fill="${l.shirt}" stroke="#5a3320" stroke-width="3"/><circle cx="80" cy="72" r="44" fill="${l.skin}" stroke="#5a3320" stroke-width="3"/><path d="M36 68Q36 22 80 26T124 68Q102 44 80 48T36 68" fill="${l.hair}"/>${face(76)}${l.glass?'<g fill="none" stroke="#333" stroke-width="3"><circle cx="62" cy="76" r="10"/><circle cx="98" cy="76" r="10"/><path d="M72 76h16"/></g>':''}</svg>`}
 const look=()=>({skin:pick(['#f1c9a0','#dca77a','#b97f55','#9c6844']),hair:pick(['#2d1c14','#5b3621','#8a8a8a','#1f2230']),shirt:pick(['#f08a7e','#7cb8e8','#b79ae0','#ffcf5c','#6fc6b2']),style:Math.random()*4|0,glass:Math.random()<.25});
-function scenery(){return `<svg class="abs" width="900" height="430" viewBox="0 0 900 430"><rect width="900" height="430" fill="#bfe8f2"/><circle cx="790" cy="70" r="34" fill="#ffe27a"/>
-<path d="M0 270Q180 150 380 260T900 230V430H0Z" fill="#9fd58a"/><path d="M0 320Q260 260 520 315T900 300V430H0Z" fill="#7cc06d"/>
-<rect x="36" y="150" width="28" height="220" fill="#8a5a38"/><g fill="#4e9d57"><circle cx="40" cy="120" r="70"/><circle cx="110" cy="150" r="55"/><circle cx="0" cy="170" r="60"/></g>
-<g fill="#ff8fab"><circle cx="30" cy="90" r="7"/><circle cx="92" cy="140" r="7"/><circle cx="62" cy="170" r="7"/></g>
-<rect y="380" width="900" height="50" fill="#b9845a"/><path d="M0 380h900" stroke="#6b4a2f" stroke-width="6"/></svg>`}
+
+function scenery(){
+ return `<svg class="abs" width="1024" height="472" viewBox="0 0 1024 472">
+  <rect width="1024" height="150" fill="#d9eef5"/>
+  <rect y="114" width="1024" height="32" fill="#8b8f96"/>
+  <line x1="0" y1="130" x2="1024" y2="130" stroke="#fff" stroke-dasharray="18 14" stroke-width="3"/>
+  <rect width="1024" height="22" fill="#c99b52" stroke="#5c3d22" stroke-width="3"/>
+  <rect x="0" y="144" width="1024" height="328" fill="#8f5a32"/>
+ </svg>`;
+}
+
+function bottomBarHTML(trayText='🍃 Pink Tray · Tap items to serve',extraBtn=''){
+ return `<div id="bottomBar">
+  <div style="display:flex;gap:4px;align-items:center">${bottleSVG('KAPE','#6b3e26','#d99b66','#fff',44,68)}${bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',44,68)}</div>
+  <div id="pinkTray">${trayText}</div>
+  <div style="display:flex;flex-direction:column;gap:4px">
+   <div class="pill" style="border-radius:8px;padding:2px 8px">Supot</div>
+   <div class="pill" style="border-radius:8px;padding:2px 8px">Sabaw</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+   <div class="pill" style="border-radius:8px;padding:2px 8px">Kwaderno</div>
+   <div style="display:flex;gap:6px">${extraBtn}<button class="go" id="abotBtn" style="padding:8px 18px;font-size:17px">Abot</button></div>
+  </div>
+ </div>`;
+}
 
 /* calculator helper */
 function evalExpr(s){
@@ -127,86 +236,115 @@ let day, timer=null, raf=null, C;
 const stop=()=>{clearInterval(timer);cancelAnimationFrame(raf)};
 const menu=()=>DISH.slice(0,Math.min(6,3+save.day));
 
-function title(){stop();stage.innerHTML=scenery()+`<div id="mom" style="left:60px">${mother()}</div>
-<div class="scr center" style="left:250px"><div class="box"><h1 style="font-size:36px;color:#2f7a3b">Karinderya ni<br>Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
-<button class="go" id="play" style="font-size:26px;padding:12px 46px">Open Day ${save.day}</button>
+function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
+<div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
+<button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
 <div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
  $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how}
-function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:19px;line-height:1.9">1️⃣ <b>Order:</b> tap everything the customer asks for<br>2️⃣ <b>Cook:</b> add the ingredients, then stop the fire in the green zone<br>3️⃣ <b>Serve:</b> put the whole order on the leaf tray<br>4️⃣ <b>Pay:</b> give the exact change<br>⏱️ Every step has its own timer!</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
+function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Calculate:</b> compute the total with the calculator<br>3️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, place on tray & tap <b>Abot</b><br>4️⃣ <b>Change:</b> use 🧮 Calc if needed and give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
 function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="pill">🪙 ₱${save.coins}</div>${UPS.map(u=>`<button id="u_${u.k}" style="width:460px" ${save[u.k]||save.coins<u.p?'disabled':''}>${u.n} · ${u.d} · ${save[u.k]?'Owned ✔':'₱'+u.p}</button>`).join('')}<button class="go" id="b">Back</button></div>`;
  UPS.forEach(u=>$('u_'+u.k).onclick=()=>{save.coins-=u.p;save[u.k]=1;store();beep(880);shop()});$('b').onclick=title}
 
 function startDay(){day={n:0,max:6,sales:0,served:0,lost:0};next()}
 function next(){stop();if(day.n>=day.max)return endDay();day.n++;
- const wants=shuffle(menu()).slice(0,save.day>2&&Math.random()<.4?2:1).map(d=>d.n).concat('Rice');
+ const wants=shuffle(menu()).slice(0,save.day>2&&Math.random()<.4?2:1).map(d=>d.n).concat('Kanin');
  if(Math.random()<.6)wants.push(pick(EXTRA.slice(1)).n);
  C={name:pick(NAMES),look:look(),wants,sel:[],cooked:0,tray:[],mistakes:0};
- stage.innerHTML=scenery()+`<div class="abs" id="hud"><span class="pill">📅 Day ${save.day}</span><span class="pill">🙂 ${day.n}/${day.max}</span><span class="pill">💰 ₱${day.sales}</span><span style="flex:1"></span><button id="quit" style="padding:2px 14px">🏠</button></div>
- <div class="abs" id="bubble"></div><div id="mom">${mother()}</div><div id="cust" class="out">${person(C.look)}</div><div class="abs" id="panel"></div><div id="calcPop"></div>`;
- $('quit').onclick=title;setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);orderStep()}
+ stage.innerHTML=scenery()+`
+ <div class="abs" id="hud">
+  <button id="quit" style="padding:2px 10px">🏠 Mesa</button>
+  <span class="pill">📅 Day ${save.day}</span>
+  <span class="pill">🙂 ${day.n}/${day.max}</span>
+  <span style="flex:1"></span>
+  <div class="sales-box">Benta ngayon<br>🪙 ₱<span id="hudSales">${day.sales}</span></div>
+  <div class="clock-box">10:40<br>AM</div>
+  <button id="kusinaBtn" style="padding:2px 10px">Kusina ▶</button>
+ </div>
+ <div id="cust" class="out">${person(C.look)}</div>
+ <div class="abs" id="bubble"></div>
+ <div id="counterFrame">
+  <div class="abs" id="panel"></div>
+  <div id="riceStation">${extraSVG('rice')}<div>Kanin ₱15</div></div>
+ </div>
+ ${bottomBarHTML()}
+ <div id="calcPop"></div>`;
+ $('quit').onclick=title;
+ $('kusinaBtn').onclick=()=>say('Kusina trays are ready right on the counter!');
+ setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);
+ orderStep();
+}
 const say=t=>$('bubble').innerHTML=`<span style="color:#2f7a3b">${C.name}</span><br>${t}`;
 function head(title,secs){clearInterval(timer);secs+=save.time*4;const end=Date.now()+secs*1000;
- $('panel').innerHTML=`<h2>${title} · <span id="sec">${secs}</span>s</h2><div class="bar"><i id="time"></i></div>`;
+ $('panel').innerHTML=`<div style="width:100%;display:flex;justify-content:space-between;align-items:center"><h2>${title} · <span id="sec">${secs}</span>s</h2><div class="bar" style="width:240px"><i id="time"></i></div></div>`;
  timer=setInterval(()=>{const left=(end-Date.now())/1000;if(!$('time'))return stop();
   $('time').style.width=Math.max(0,left/secs*100)+'%';$('time').style.background=left<5?'#ef6a4c':'#6fc25a';$('sec').textContent=Math.max(0,Math.ceil(left));
   if(left<=0)leave()},100)}
 function add(html){const d=document.createElement('div');d.style.display='contents';d.innerHTML=html;$('panel').append(...d.children)}
-function leave(){stop();if($('calcPop'))$('calcPop').classList.remove('on');day.lost++;beep(160,.4);say('Sorry, I have to go now… 😢');$('panel').innerHTML='<h2 style="margin-top:110px">⏰ Time is up!</h2><button class="go" id="n">Next customer</button>';$('n').onclick=next}
+function leave(){stop();if($('calcPop'))$('calcPop').classList.remove('on');day.lost++;beep(160,.4);say('Sorry, I have to go now… 😢');$('panel').innerHTML='<h2 style="margin-top:60px">⏰ Time is up!</h2><button class="go" id="n">Next customer</button>';$('n').onclick=next}
 
-const pic=n=>{const d=DISH.find(d=>d.n==n);return d?bowl(d):`<div style="font-size:28px;height:37px">${EXTRA.find(e=>e.n==n).e}</div>`};
+const pic=n=>{const d=DISH.find(d=>d.n==n);return d?trayDishSVG(d):extraSVG(EXTRA.find(e=>e.n==n).k)};
 const price=n=>(DISH.find(d=>d.n==n)||EXTRA.find(e=>e.n==n)).p;
-const cards=(list,p)=>`<div class="grid">${list.map((n,i)=>`<button class="card" id="${p}${i}" data-n="${n}">${pic(n)}${n}<br>₱${price(n)}</button>`).join('')}</div>`;
+const cards=(list,p)=>`<div class="grid">${list.map((n,i)=>`<button class="card" id="${p}${i}" data-n="${n}">${pic(n)}<span><b>${n}</b> ₱${price(n)}</span></button>`).join('')}</div>`;
 const same=(a,b)=>[...a].sort().join()==[...b].sort().join();
 const toggle=(a,n)=>a.includes(n)?a.splice(a.indexOf(n),1):a.push(n);
 
 function orderStep(){say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order',18);
- const list=menu().map(d=>d.n).concat(EXTRA.map(e=>e.n));
+ const list=menu().map(d=>d.n).concat(EXTRA.slice(1,5).map(e=>e.n));
  add(cards(list,'o')+'<button class="go" id="ok">Confirm order</button>');
  list.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');beep(520)});
+ $('abotBtn').onclick=()=>$('ok').click();
  $('ok').onclick=()=>{if(same(C.sel,C.wants)){beep(780);calcOrderStep()}else{C.mistakes++;beep(180);$('ok').textContent='Not quite, check the order!'}}}
 
 function calcOrderStep(){
  const total=C.wants.reduce((s,n)=>s+price(n),0);
  say(`Great! How much is the total for <u>${C.wants.join('</u>, <u>')}</u>?`);
  head('🧮 Calculate the total',20);
- add(`<div style="font-size:14px;text-align:center">${C.wants.map(n=>`<b>${n}</b> ₱${price(n)}`).join(' + ')}</div><div id="ordCalc" style="display:flex;flex-direction:column;gap:5px;align-items:center"></div><button class="go" id="ok">Confirm total → Cook</button>`);
+ add(`<div style="display:flex;gap:12px;align-items:center;justify-content:center;width:100%">
+  <div style="font-size:13px;max-width:290px">${C.wants.map(n=>`<div><b>${n}</b> · ₱${price(n)}</div>`).join('')}</div>
+  <div id="ordCalc" style="display:flex;flex-direction:column;gap:4px;align-items:center"></div>
+  <button class="go" id="ok">Confirm → Cook</button>
+ </div>`);
  const calc=mountCalc($('ordCalc'));
+ $('abotBtn').onclick=()=>$('ok').click();
  $('ok').onclick=()=>{
   if(calc.getVal()===total){beep(880);cookStep()}
-  else{C.mistakes++;beep(180);$('ok').textContent=`Not quite! Try again`}
+  else{C.mistakes++;beep(180);$('ok').textContent='Not quite! Try again'}
  };
 }
 
 function cookStep(){const todo=C.wants.filter(n=>DISH.some(d=>d.n==n)), d=DISH.find(x=>x.n==todo[C.cooked]);
  say(`I'm excited for the ${d.n}! 😋`);head(`🔥 Cook ${d.n}`,22);
  const list=shuffle(d.i.concat(shuffle(Object.keys(ING).filter(k=>!d.i.includes(k))).slice(0,5)));let got=0;
- add(`${bowl(d,104)}<div style="font-size:14px"><b>Recipe:</b> ${d.i.map(k=>ING[k]).join(' + ')}</div><div class="grid">${list.map((k,i)=>`<button id="g${i}" data-k="${k}" style="width:117px;font-size:14px">${ING[k]}</button>`).join('')}</div>`);
+ add(`<div style="font-size:13px"><b>Recipe:</b> ${d.i.map(k=>ING[k]).join(' + ')}</div><div class="grid">${list.map((k,i)=>`<button id="g${i}" data-k="${k}" style="width:128px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px">${ingSVG(k)}<span>${ING[k]}</span></button>`).join('')}</div>`);
  list.forEach((k,i)=>$('g'+i).onclick=()=>{if(!d.i.includes(k)){C.mistakes++;beep(180);return}$('g'+i).disabled=true;got++;beep(600+got*80);if(got==3)boil(d,todo)})}
+
 function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
- [...$('panel').children].slice(2).forEach(e=>e.remove());
- add(`${bowl(d,160)}<div class="bar" style="height:34px"><span class="abs" style="left:${lo}%;width:${hi-lo}%;height:100%;background:#9be07a"></span><span class="abs" id="pin" style="width:7px;height:100%;background:#d9412e"></span></div><div id="msg"><b>Tap when the red line is in the green!</b></div><button class="warm" id="off" style="font-size:22px">🍲 Take it off the fire</button>`);
+ [...$('panel').children].slice(1).forEach(e=>e.remove());
+ add(`${trayDishSVG(d,240,108)}<div class="bar" style="height:24px"><span class="abs" style="left:${lo}%;width:${hi-lo}%;height:100%;background:#9be07a"></span><span class="abs" id="pin" style="width:7px;height:100%;background:#d9412e"></span></div><div id="msg"><b>Tap when the red line is in the green!</b></div><button class="warm" id="off" style="font-size:18px">🍲 Take it off the fire</button>`);
  let t0=performance.now(),v=0;const tick=t=>{if(!$('pin'))return;v=(Math.max(0,t-t0)/32)%100;$('pin').style.left=v+'%';raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
  $('off').onclick=()=>{if(v>=lo&&v<=hi){cancelAnimationFrame(raf);beep(990,.3);C.cooked++;C.cooked<todo.length?cookStep():serveStep()}else{C.mistakes++;beep(180);$('msg').innerHTML=`<b>${v<lo?'Still raw!':'Too long!'} Try again.</b>`;t0=performance.now()}}}
 
 function serveStep(){cancelAnimationFrame(raf);say('It smells so good!');head('🍽️ Serve the order',15);
  const pool=shuffle(C.wants.concat(shuffle(menu().map(d=>d.n).concat(EXTRA.map(e=>e.n)).filter(n=>!C.wants.includes(n))).slice(0,3)));
- add(cards(pool,'s')+'<div id="tray" style="background:#5fa84e;border:3px solid #2f6b2f;border-radius:60px;width:100%;min-height:50px;padding:12px;text-align:center;color:#fff;font-weight:bold">🍃 Leaf tray</div><button class="go" id="ok">Serve 🤲</button>');
- pool.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');$('tray').textContent=C.tray.length?C.tray.join(' • '):'🍃 Leaf tray';beep(520)});
- $('ok').onclick=()=>{if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}}}
+ add(cards(pool,'s'));
+ pool.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');$('pinkTray').textContent=C.tray.length?C.tray.join(' • '):'🍃 Pink Tray · Tap items to serve';beep(520)});
+ $('abotBtn').onclick=()=>{if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}}}
 
 function payStep(){const total=C.wants.reduce((s,n)=>s+price(n),0), paid=[50,100,200,500].find(x=>x>=total+1)||1000, change=paid-total, M=[1,5,10,20,50,100,200,500];let given=0;
  say(`Yummy! Here is ₱${paid}. 💵`);head('🪙 Give the change',25);
- add(`<div style="font-size:20px">Total <b>₱${total}</b> · Paid <b>₱${paid}</b></div><div class="box" style="padding:6px 30px;font-size:24px">Your change: <b id="sum">₱0</b></div><div class="grid">${M.map(v=>`<button class="warm" id="m${v}" style="width:104px;font-size:20px">₱${v}</button>`).join('')}</div><div style="display:flex;gap:12px"><button id="clr">Clear</button><button id="cbtn">🧮 Calc</button><button class="go" id="ok">Give change</button></div>`);
- const pop=$('calcPop');pop.innerHTML=`<div style="font-weight:bold;font-size:14px">🧮 Change Calculator</div>`;
+ add(`<div style="font-size:17px">Total <b>₱${total}</b> · Paid <b>₱${paid}</b> · Change: <b id="sum">₱0</b></div><div class="grid">${M.map(v=>`<button class="warm" id="m${v}" style="width:94px;font-size:16px">₱${v}</button>`).join('')}</div><div style="display:flex;gap:10px"><button id="clr">Clear</button><button id="cbtn">🧮 Calc</button><button class="go" id="ok">Give change</button></div>`);
+ const pop=$('calcPop');pop.innerHTML=`<div style="font-weight:bold;font-size:13px">🧮 Change Calculator</div>`;
  mountCalc(pop);
- const closePop=document.createElement('button');closePop.textContent='Close';closePop.style.cssText='width:100%;padding:4px;font-size:14px';closePop.onclick=()=>pop.classList.remove('on');
+ const closePop=document.createElement('button');closePop.textContent='Close';closePop.style.cssText='width:100%;padding:3px;font-size:13px';closePop.onclick=()=>pop.classList.remove('on');
  pop.appendChild(closePop);
  $('cbtn').onclick=()=>{beep(600,.08);pop.classList.toggle('on')};
  M.forEach(v=>$('m'+v).onclick=()=>{given+=v;$('sum').textContent='₱'+given;beep(700)});
  $('clr').onclick=()=>{given=0;$('sum').textContent='₱0'};
+ $('abotBtn').onclick=()=>$('ok').click();
  $('ok').onclick=()=>{if(given!==change){C.mistakes++;beep(180);say(`I paid ₱${paid}. Please count again.`);return}
   stop();pop.classList.remove('on');const stars=Math.max(1,3-C.mistakes), tip=Math.max(0,3-C.mistakes)*(save.tip?8:4);day.sales+=total+tip;save.coins+=total+tip;day.served++;store();beep(1040,.4);
-  say('Salamat po! Babalik ako! 💚');$('panel').innerHTML=`<h2 style="margin-top:80px">${'⭐'.repeat(stars)}</h2><h2>Sale ₱${total} + Tip ₱${tip}</h2><button class="go" id="n">Next customer</button>`;$('n').onclick=next}}
+  if($('hudSales'))$('hudSales').textContent=day.sales;
+  say('Salamat po! Babalik ako! 💚');$('panel').innerHTML=`<h2 style="margin-top:34px">${'⭐'.repeat(stars)}</h2><h2>Sale ₱${total} + Tip ₱${tip}</h2><button class="go" id="n">Next customer</button>`;$('n').onclick=next}}
 
 function endDay(){const d=save.day;save.day++;store();
  stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:20px;line-height:1.8"><h1>Closed for today! 🌙</h1>Day ${d}<br>Happy customers: <b>${day.served}</b><br>Left early: <b>${day.lost}</b><br>Today's sales: <b>₱${day.sales}</b></div><button class="go" id="b">Continue</button></div>`;$('b').onclick=title}
