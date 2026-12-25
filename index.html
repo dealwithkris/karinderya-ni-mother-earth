@@ -25,25 +25,29 @@ button:disabled{opacity:.45}
 
 /* Counter & panel matching photo proportions with Rice right beside ulam */
 #counterFrame{position:absolute;left:10px;top:148px;width:1004px;height:212px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:8px;display:flex;gap:8px;z-index:2}
-#panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;overflow:hidden}
+#panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:5px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;overflow:hidden}
 #riceStation{width:136px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:13px;padding:6px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
 #riceStation.on{background:#c6ee9f;outline:4px solid #3f8f3a}
 #riceStation:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 
 /* Bottom bar like photo */
-#bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:8px;z-index:5}
-#bottleRack{display:flex;gap:8px;align-items:flex-end;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:4px 8px;height:82px;width:330px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:thin;z-index:6}
-.rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:74px;font-size:10px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
+#bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:5px 10px;display:flex;align-items:center;gap:8px;z-index:5}
+#bottleRack{display:flex;gap:6px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 6px;height:86px;width:445px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
+.rack-group{display:flex;flex-direction:column;gap:2px;height:100%;flex:0 0 auto;padding:0 4px;border-right:2px dashed #c8a97e}
+.rack-group:last-child{border-right:none}
+.rack-title{font-size:9px;font-weight:bold;text-transform:uppercase;color:#6b4a2f;letter-spacing:.3px}
+.rack-row{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:2px}
+.rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
 #pinkTray{flex:1;height:82px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
 
 h2{font-size:16px;text-align:center;line-height:1.1}
 .bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
-.grid{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:center;width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 4px 6px;touch-action:pan-x;scrollbar-width:thin}
-.soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:3px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:thin;flex:none}
-.soda-chip{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff}
+.grid{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:center;width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 4px 6px;touch-action:pan-x;scrollbar-width:auto;flex:1 1 auto}
+.soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;height:56px;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:2px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;flex:none}
+.soda-chip{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff;height:40px}
 .soda-chip.on{background:#c6ee9f;outline:3px solid #3f8f3a}
-.card{width:142px;height:102px;padding:3px 4px;font-size:11px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed;flex:0 0 auto}
-.card svg{display:block;max-width:130px;max-height:62px}
+.card{width:142px;height:106px;padding:3px 4px;font-size:11px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed;flex:0 0 auto}
+.card svg{display:block;max-width:130px;max-height:66px}
 .card.on{background:#c6ee9f;outline:4px solid #3f8f3a}
 
 #bubble{left:195px;top:38px;width:545px;min-height:98px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
@@ -76,7 +80,8 @@ const ING={
  sampalok:'🌰 Sampalok',kangkong:'🌿 Kangkong',kalabasa:'🎃 Kalabasa',sitaw:'🌱 Sitaw',
  gata:'🥥 Gata',talong:'🍆 Talong',egg:'🥚 Egg',oil:'🛢️ Oil',
  monggo:'🟢 Monggo',malunggay:'🍃 Malunggay',garlic:'🧄 Garlic',sili:'🌶️ Sili',
- blood:'🩸 Pork Blood',bayleaf:'🍃 Bay Leaf',taro:'🥔 Taro Leaves',bagoong:'🫙 Bagoong'
+ blood:'🩸 Pork Blood',bayleaf:'🍃 Bay Leaf',taro:'🥔 Taro Leaves',bagoong:'🫙 Bagoong',
+ beef:'🥩 Beef',tomato:'🍅 Tomato',onion:'🧅 Onion',patis:'🍶 Patis'
 };
 const DISH=[
  {n:'Adobo',p:70,c:'#5a2d16',t:'#9e5b34',i:['chicken','soy','vinegar']},
@@ -88,7 +93,11 @@ const DISH=[
  {n:'Dinuguan',p:75,c:'#3b1614',t:'#7a3b34',i:['pork','blood','vinegar']},
  {n:'Lechon Kawali',p:100,c:'#d99b52',t:'#f5d08a',i:['pork','bayleaf','oil']},
  {n:'Laing',p:62,c:'#4d5c2b',t:'#c4452b',i:['taro','gata','sili']},
- {n:'Pinakbet',p:68,c:'#759c3c',t:'#e36b2c',i:['kalabasa','sitaw','bagoong']}
+ {n:'Pinakbet',p:68,c:'#759c3c',t:'#e36b2c',i:['kalabasa','sitaw','bagoong']},
+ {n:'Sisig',p:85,c:'#6e3b23',t:'#e8844c',i:['pork','sili','onion']},
+ {n:'Mechado',p:92,c:'#7c341d',t:'#c45a3b',i:['beef','tomato','soy']},
+ {n:'Kaldereta',p:98,c:'#8a2f1d',t:'#e07a38',i:['beef','kalabasa','sili']},
+ {n:'Pares',p:80,c:'#4a2518',t:'#9e5b34',i:['beef','garlic','patis']}
 ];
 const SODAS=[
  {n:'Coke Bottle',p:25,k:'coke'},
@@ -135,7 +144,7 @@ function trayDishSVG(d,w=160,h=84){
 }
 
 /* Crisp bottles */
-function bottleSVG(label,capColor,bodyColor,stripeColor='#fff',w=30,h=52){
+function bottleSVG(label,capColor,bodyColor,stripeColor='#fff',w=28,h=44){
  return `<svg width="${w}" height="${h}" viewBox="0 0 44 76">
   <rect x="16" y="3" width="12" height="8" rx="2" fill="${capColor}" stroke="#3a2418" stroke-width="2"/>
   <path d="M17 11 L17 20 L8 30 L8 68 Q8 73 13 73 L31 73 Q36 73 36 68 L36 30 L27 20 L27 11 Z" fill="${bodyColor}" stroke="#3a2418" stroke-width="2"/>
@@ -167,18 +176,19 @@ function dessertSVG(kind,w=78,h=64){
 function ingSVG(k){
  if(k==='vinegar')return bottleSVG('SUKA','#e8e6e1','#f2f7f5','#d9f2ec',26,44);
  if(k==='soy')return bottleSVG('TOYO','#222','#3b2518','#f5d08a',26,44);
+ if(k==='patis')return bottleSVG('PATIS','#f5e6c8','#e6be7a','#fff6e0',26,44);
  return `<div style="font-size:22px;line-height:1">${ING[k].split(' ')[0]}</div>`;
 }
 
 function extraSVG(k){
  if(k==='rice')return `<svg width="88" height="62" viewBox="0 0 110 76"><rect x="16" y="24" width="78" height="44" rx="10" fill="#f0f2f5" stroke="#5c4938" stroke-width="3"/><rect x="26" y="12" width="58" height="16" rx="7" fill="#fff" stroke="#5c4938" stroke-width="3"/><rect x="34" y="42" width="42" height="14" rx="4" fill="#8fd16a"/></svg>`;
- if(k==='coke')return bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',22,36);
- if(k==='soda_green')return bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',22,36);
- if(k==='soda_orange')return bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',22,36);
- if(k==='buko')return bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',22,36);
- if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',22,36);
- if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',22,36);
- if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',22,36);
+ if(k==='coke')return bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',22,34);
+ if(k==='soda_green')return bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',22,34);
+ if(k==='soda_orange')return bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',22,34);
+ if(k==='buko')return bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',22,34);
+ if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',22,34);
+ if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',22,34);
+ if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',22,34);
  if(k==='cassava')return dessertSVG('cassava',84,58);
  if(k==='leche')return dessertSVG('leche',84,58);
  return dessertSVG('buko_pie',84,58);
@@ -205,15 +215,29 @@ function rackItemHTML(name,svg){
 
 function bottleRackHTML(){
  return `<div id="bottleRack" title="Scroll bottles">
-  ${rackItemHTML('Coke Bottle',bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',28,48))}
-  ${rackItemHTML('Sprite Bottle',bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',28,48))}
-  ${rackItemHTML('Royal Bottle',bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',28,48))}
-  ${rackItemHTML('Buko Juice',bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',28,48))}
-  ${rackItemHTML('Calamansi',bottleSVG('KAL','#8fd16a','#e9f79c','#fff',28,48))}
-  ${rackItemHTML('Kape Bottle',bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',28,48))}
-  ${rackItemHTML('Choco Bottle',bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',28,48))}
-  ${rackItemHTML('Vinegar',bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',28,48))}
-  ${rackItemHTML('Soy Sauce',bottleSVG('TOYO','#222','#3b2518','#f5d08a',28,48))}
+  <div class="rack-group">
+   <div class="rack-title">Sodas & Drinks</div>
+   <div class="rack-row">
+    ${rackItemHTML('Coke Bottle',bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',24,38))}
+    ${rackItemHTML('Sprite Bottle',bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',24,38))}
+    ${rackItemHTML('Royal Bottle',bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',24,38))}
+    ${rackItemHTML('Buko Juice',bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',24,38))}
+    ${rackItemHTML('Calamansi',bottleSVG('KAL','#8fd16a','#e9f79c','#fff',24,38))}
+    ${rackItemHTML('Kape Bottle',bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',24,38))}
+    ${rackItemHTML('Choco Bottle',bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',24,38))}
+   </div>
+  </div>
+  <div class="rack-group">
+   <div class="rack-title">Vinegar & Cooking Helpers</div>
+   <div class="rack-row">
+    ${rackItemHTML('Vinegar',bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',24,38))}
+    ${rackItemHTML('Soy Sauce',bottleSVG('TOYO','#222','#3b2518','#f5d08a',24,38))}
+    ${rackItemHTML('Patis',bottleSVG('PATIS','#f5e6c8','#e6be7a','#fff6e0',24,38))}
+    ${rackItemHTML('Bagoong',bottleSVG('BAGO','#6b2d26','#a84438','#ffe4d6',24,38))}
+    ${rackItemHTML('Cooking Oil',bottleSVG('OIL','#f4c430','#fff0a8','#fff',24,38))}
+    ${rackItemHTML('Gata',bottleSVG('GATA','#d8e2dc','#f8f9fa','#fff',24,38))}
+   </div>
+  </div>
  </div>`;
 }
 
@@ -265,7 +289,7 @@ function mountCalc(parent,onEqual){
 /* game */
 let day, raf=null, C;
 const stop=()=>cancelAnimationFrame(raf);
-const menu=()=>DISH.slice(0,Math.min(DISH.length,5+save.day));
+const menu=()=>DISH.slice(0,Math.min(DISH.length,6+save.day));
 
 function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
@@ -320,7 +344,7 @@ const syncRice=(arr,station)=>{if(!station)return;station.classList.toggle('on',
 
 function orderStep(){say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
  const dishes=menu().map(d=>d.n);
- add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
+ add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok" style="padding:3px 14px;font-size:13px">Confirm order</button>');
  const rice=$('riceStation');
  syncRice(C.sel,rice);
  if(rice)rice.onclick=()=>{toggle(C.sel,'Kanin');syncRice(C.sel,rice);beep(520)};
