@@ -31,6 +31,12 @@ h2{font-size:20px;text-align:center}
 #cust.out{transform:translateX(-190px);opacity:0}
 #mom{position:absolute;left:8px;bottom:40px}
 #turn{display:none;position:fixed;inset:0;background:#24402f;color:#fff;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:30px}
+/* calculator */
+.calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:240px}
+.calc-pad button{padding:5px 0;font-size:16px;border-radius:12px;box-shadow:0 3px 0 #6b4a2f}
+.calc-disp{width:240px;background:#fff;border:3px solid #6b4a2f;border-radius:12px;padding:5px 10px;text-align:right;font-size:20px;font-weight:bold;min-height:36px;overflow:hidden;white-space:nowrap}
+#calcPop{position:absolute;left:12px;bottom:14px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:20px;padding:8px;z-index:5;display:none;flex-direction:column;gap:5px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#calcPop.on{display:flex}
 @media (orientation:portrait){#turn{display:flex}}
 </style>
 </head>
@@ -86,6 +92,36 @@ function scenery(){return `<svg class="abs" width="900" height="430" viewBox="0 
 <g fill="#ff8fab"><circle cx="30" cy="90" r="7"/><circle cx="92" cy="140" r="7"/><circle cx="62" cy="170" r="7"/></g>
 <rect y="380" width="900" height="50" fill="#b9845a"/><path d="M0 380h900" stroke="#6b4a2f" stroke-width="6"/></svg>`}
 
+/* calculator helper */
+function evalExpr(s){
+ try{
+  const clean=String(s||'0').replace(/×/g,'*').replace(/−/g,'-').replace(/[^0-9+\-*.]/g,'');
+  const val=Function(`"use strict";return (${clean||'0'})`)();
+  return Number.isFinite(val)?Math.round(val*100)/100:0;
+ }catch(e){return 0}
+}
+function mountCalc(parent,onEqual){
+ let expr='';
+ const disp=document.createElement('div');disp.className='calc-disp';disp.textContent='0';
+ const pad=document.createElement('div');pad.className='calc-pad';
+ const keys=['7','8','9','+','4','5','6','−','1','2','3','C','0','⌫','=','×'];
+ keys.forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;
+  if(['+','−','×','='].includes(k))b.className=k=='='?'go':'warm';
+  b.onclick=()=>{
+   beep(620,.06);
+   if(k==='C'){expr=''}
+   else if(k==='⌫'){expr=expr.slice(0,-1)}
+   else if(k==='='){const r=evalExpr(expr);expr=String(r);if(onEqual)onEqual(r)}
+   else{expr+=k}
+   disp.textContent=expr||'0';
+  };
+  pad.appendChild(b);
+ });
+ parent.append(disp,pad);
+ return {getVal:()=>evalExpr(expr),setVal:v=>{expr=String(v);disp.textContent=expr||'0'}};
+}
+
 /* game */
 let day, timer=null, raf=null, C;
 const stop=()=>{clearInterval(timer);cancelAnimationFrame(raf)};
@@ -106,7 +142,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  if(Math.random()<.6)wants.push(pick(EXTRA.slice(1)).n);
  C={name:pick(NAMES),look:look(),wants,sel:[],cooked:0,tray:[],mistakes:0};
  stage.innerHTML=scenery()+`<div class="abs" id="hud"><span class="pill">📅 Day ${save.day}</span><span class="pill">🙂 ${day.n}/${day.max}</span><span class="pill">💰 ₱${day.sales}</span><span style="flex:1"></span><button id="quit" style="padding:2px 14px">🏠</button></div>
- <div class="abs" id="bubble"></div><div id="mom">${mother()}</div><div id="cust" class="out">${person(C.look)}</div><div class="abs" id="panel"></div>`;
+ <div class="abs" id="bubble"></div><div id="mom">${mother()}</div><div id="cust" class="out">${person(C.look)}</div><div class="abs" id="panel"></div><div id="calcPop"></div>`;
  $('quit').onclick=title;setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);orderStep()}
 const say=t=>$('bubble').innerHTML=`<span style="color:#2f7a3b">${C.name}</span><br>${t}`;
 function head(title,secs){clearInterval(timer);secs+=save.time*4;const end=Date.now()+secs*1000;
@@ -115,7 +151,7 @@ function head(title,secs){clearInterval(timer);secs+=save.time*4;const end=Date.
   $('time').style.width=Math.max(0,left/secs*100)+'%';$('time').style.background=left<5?'#ef6a4c':'#6fc25a';$('sec').textContent=Math.max(0,Math.ceil(left));
   if(left<=0)leave()},100)}
 function add(html){const d=document.createElement('div');d.style.display='contents';d.innerHTML=html;$('panel').append(...d.children)}
-function leave(){stop();day.lost++;beep(160,.4);say('Sorry, I have to go now… 😢');$('panel').innerHTML='<h2 style="margin-top:110px">⏰ Time is up!</h2><button class="go" id="n">Next customer</button>';$('n').onclick=next}
+function leave(){stop();if($('calcPop'))$('calcPop').classList.remove('on');day.lost++;beep(160,.4);say('Sorry, I have to go now… 😢');$('panel').innerHTML='<h2 style="margin-top:110px">⏰ Time is up!</h2><button class="go" id="n">Next customer</button>';$('n').onclick=next}
 
 const pic=n=>{const d=DISH.find(d=>d.n==n);return d?bowl(d):`<div style="font-size:28px;height:37px">${EXTRA.find(e=>e.n==n).e}</div>`};
 const price=n=>(DISH.find(d=>d.n==n)||EXTRA.find(e=>e.n==n)).p;
@@ -127,7 +163,19 @@ function orderStep(){say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</
  const list=menu().map(d=>d.n).concat(EXTRA.map(e=>e.n));
  add(cards(list,'o')+'<button class="go" id="ok">Confirm order</button>');
  list.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');beep(520)});
- $('ok').onclick=()=>{if(same(C.sel,C.wants)){beep(780);cookStep()}else{C.mistakes++;beep(180);$('ok').textContent='Not quite, check the order!'}}}
+ $('ok').onclick=()=>{if(same(C.sel,C.wants)){beep(780);calcOrderStep()}else{C.mistakes++;beep(180);$('ok').textContent='Not quite, check the order!'}}}
+
+function calcOrderStep(){
+ const total=C.wants.reduce((s,n)=>s+price(n),0);
+ say(`Great! How much is the total for <u>${C.wants.join('</u>, <u>')}</u>?`);
+ head('🧮 Calculate the total',20);
+ add(`<div style="font-size:14px;text-align:center">${C.wants.map(n=>`<b>${n}</b> ₱${price(n)}`).join(' + ')}</div><div id="ordCalc" style="display:flex;flex-direction:column;gap:5px;align-items:center"></div><button class="go" id="ok">Confirm total → Cook</button>`);
+ const calc=mountCalc($('ordCalc'));
+ $('ok').onclick=()=>{
+  if(calc.getVal()===total){beep(880);cookStep()}
+  else{C.mistakes++;beep(180);$('ok').textContent=`Not quite! Try again`}
+ };
+}
 
 function cookStep(){const todo=C.wants.filter(n=>DISH.some(d=>d.n==n)), d=DISH.find(x=>x.n==todo[C.cooked]);
  say(`I'm excited for the ${d.n}! 😋`);head(`🔥 Cook ${d.n}`,22);
@@ -148,11 +196,16 @@ function serveStep(){cancelAnimationFrame(raf);say('It smells so good!');head('�
 
 function payStep(){const total=C.wants.reduce((s,n)=>s+price(n),0), paid=[50,100,200,500].find(x=>x>=total+1)||1000, change=paid-total, M=[1,5,10,20,50,100,200,500];let given=0;
  say(`Yummy! Here is ₱${paid}. 💵`);head('🪙 Give the change',25);
- add(`<div style="font-size:20px">Total <b>₱${total}</b> · Paid <b>₱${paid}</b></div><div class="box" style="padding:6px 30px;font-size:24px">Your change: <b id="sum">₱0</b></div><div class="grid">${M.map(v=>`<button class="warm" id="m${v}" style="width:104px;font-size:20px">₱${v}</button>`).join('')}</div><div style="display:flex;gap:12px"><button id="clr">Clear</button><button class="go" id="ok">Give change</button></div>`);
+ add(`<div style="font-size:20px">Total <b>₱${total}</b> · Paid <b>₱${paid}</b></div><div class="box" style="padding:6px 30px;font-size:24px">Your change: <b id="sum">₱0</b></div><div class="grid">${M.map(v=>`<button class="warm" id="m${v}" style="width:104px;font-size:20px">₱${v}</button>`).join('')}</div><div style="display:flex;gap:12px"><button id="clr">Clear</button><button id="cbtn">🧮 Calc</button><button class="go" id="ok">Give change</button></div>`);
+ const pop=$('calcPop');pop.innerHTML=`<div style="font-weight:bold;font-size:14px">🧮 Change Calculator</div>`;
+ mountCalc(pop);
+ const closePop=document.createElement('button');closePop.textContent='Close';closePop.style.cssText='width:100%;padding:4px;font-size:14px';closePop.onclick=()=>pop.classList.remove('on');
+ pop.appendChild(closePop);
+ $('cbtn').onclick=()=>{beep(600,.08);pop.classList.toggle('on')};
  M.forEach(v=>$('m'+v).onclick=()=>{given+=v;$('sum').textContent='₱'+given;beep(700)});
  $('clr').onclick=()=>{given=0;$('sum').textContent='₱0'};
  $('ok').onclick=()=>{if(given!==change){C.mistakes++;beep(180);say(`I paid ₱${paid}. Please count again.`);return}
-  stop();const stars=Math.max(1,3-C.mistakes), tip=Math.max(0,3-C.mistakes)*(save.tip?8:4);day.sales+=total+tip;save.coins+=total+tip;day.served++;store();beep(1040,.4);
+  stop();pop.classList.remove('on');const stars=Math.max(1,3-C.mistakes), tip=Math.max(0,3-C.mistakes)*(save.tip?8:4);day.sales+=total+tip;save.coins+=total+tip;day.served++;store();beep(1040,.4);
   say('Salamat po! Babalik ako! 💚');$('panel').innerHTML=`<h2 style="margin-top:80px">${'⭐'.repeat(stars)}</h2><h2>Sale ₱${total} + Tip ₱${tip}</h2><button class="go" id="n">Next customer</button>`;$('n').onclick=next}}
 
 function endDay(){const d=save.day;save.day++;store();
