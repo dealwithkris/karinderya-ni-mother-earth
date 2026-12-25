@@ -25,7 +25,7 @@ button:disabled{opacity:.45}
 
 /* Counter & panel matching photo proportions with Rice right beside ulam */
 #counterFrame{position:absolute;left:10px;top:148px;width:1004px;height:212px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:8px;display:flex;gap:8px;z-index:2}
-#panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;gap:5px;align-items:center;overflow:hidden}
+#panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;overflow:hidden}
 #riceStation{width:136px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:13px;padding:6px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
 #riceStation.on{background:#c6ee9f;outline:4px solid #3f8f3a}
 #riceStation:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
@@ -38,9 +38,12 @@ button:disabled{opacity:.45}
 
 h2{font-size:16px;text-align:center;line-height:1.1}
 .bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
-.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
-.card{width:142px;height:108px;padding:3px 4px;font-size:11px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed}
-.card svg{display:block;max-width:130px;max-height:66px}
+.grid{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:center;width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 4px 6px;touch-action:pan-x;scrollbar-width:thin}
+.soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:3px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:thin;flex:none}
+.soda-chip{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff}
+.soda-chip.on{background:#c6ee9f;outline:3px solid #3f8f3a}
+.card{width:142px;height:102px;padding:3px 4px;font-size:11px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed;flex:0 0 auto}
+.card svg{display:block;max-width:130px;max-height:62px}
 .card.on{background:#c6ee9f;outline:4px solid #3f8f3a}
 
 #bubble{left:195px;top:38px;width:545px;min-height:98px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
@@ -72,7 +75,8 @@ const ING={
  chicken:'🍗 Chicken',pork:'🥩 Pork',soy:'Soy Bottle',vinegar:'Vinegar Bottle',
  sampalok:'🌰 Sampalok',kangkong:'🌿 Kangkong',kalabasa:'🎃 Kalabasa',sitaw:'🌱 Sitaw',
  gata:'🥥 Gata',talong:'🍆 Talong',egg:'🥚 Egg',oil:'🛢️ Oil',
- monggo:'🟢 Monggo',malunggay:'🍃 Malunggay',garlic:'🧄 Garlic',sili:'🌶️ Sili'
+ monggo:'🟢 Monggo',malunggay:'🍃 Malunggay',garlic:'🧄 Garlic',sili:'🌶️ Sili',
+ blood:'🩸 Pork Blood',bayleaf:'🍃 Bay Leaf',taro:'🥔 Taro Leaves',bagoong:'🫙 Bagoong'
 };
 const DISH=[
  {n:'Adobo',p:70,c:'#5a2d16',t:'#9e5b34',i:['chicken','soy','vinegar']},
@@ -80,17 +84,24 @@ const DISH=[
  {n:'Ginataang Gulay',p:65,c:'#f3e2b0',t:'#e98a2b',i:['kalabasa','sitaw','gata']},
  {n:'Tortang Talong',p:55,c:'#efc04e',t:'#7a4a86',i:['talong','egg','oil']},
  {n:'Monggo',p:60,c:'#7b8b34',t:'#3f7d35',i:['monggo','malunggay','garlic']},
- {n:'Bicol Express',p:88,c:'#f4dec2',t:'#d9412e',i:['pork','sili','gata']}
+ {n:'Bicol Express',p:88,c:'#f4dec2',t:'#d9412e',i:['pork','sili','gata']},
+ {n:'Dinuguan',p:75,c:'#3b1614',t:'#7a3b34',i:['pork','blood','vinegar']},
+ {n:'Lechon Kawali',p:100,c:'#d99b52',t:'#f5d08a',i:['pork','bayleaf','oil']},
+ {n:'Laing',p:62,c:'#4d5c2b',t:'#c4452b',i:['taro','gata','sili']},
+ {n:'Pinakbet',p:68,c:'#759c3c',t:'#e36b2c',i:['kalabasa','sitaw','bagoong']}
 ];
-const EXTRA=[
- {n:'Kanin',p:15,k:'rice'},
+const SODAS=[
  {n:'Coke Bottle',p:25,k:'coke'},
  {n:'Sprite Bottle',p:25,k:'soda_green'},
  {n:'Royal Bottle',p:25,k:'soda_orange'},
  {n:'Buko Juice Bottle',p:25,k:'buko'},
  {n:'Calamansi Juice',p:20,k:'calamansi'},
  {n:'Kape Bottle',p:20,k:'kape'},
- {n:'Choco Bottle',p:25,k:'choco'},
+ {n:'Choco Bottle',p:25,k:'choco'}
+];
+const EXTRA=[
+ {n:'Kanin',p:15,k:'rice'},
+ ...SODAS,
  {n:'Cassava Cake',p:20,k:'cassava'},
  {n:'Leche Flan',p:25,k:'leche'},
  {n:'Buko Pie',p:30,k:'buko_pie'}
@@ -161,13 +172,13 @@ function ingSVG(k){
 
 function extraSVG(k){
  if(k==='rice')return `<svg width="88" height="62" viewBox="0 0 110 76"><rect x="16" y="24" width="78" height="44" rx="10" fill="#f0f2f5" stroke="#5c4938" stroke-width="3"/><rect x="26" y="12" width="58" height="16" rx="7" fill="#fff" stroke="#5c4938" stroke-width="3"/><rect x="34" y="42" width="42" height="14" rx="4" fill="#8fd16a"/></svg>`;
- if(k==='coke')return bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',30,52);
- if(k==='soda_green')return bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',30,52);
- if(k==='soda_orange')return bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',30,52);
- if(k==='buko')return bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',30,52);
- if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',30,52);
- if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',30,52);
- if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',30,52);
+ if(k==='coke')return bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',22,36);
+ if(k==='soda_green')return bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',22,36);
+ if(k==='soda_orange')return bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',22,36);
+ if(k==='buko')return bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',22,36);
+ if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',22,36);
+ if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',22,36);
+ if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',22,36);
  if(k==='cassava')return dessertSVG('cassava',84,58);
  if(k==='leche')return dessertSVG('leche',84,58);
  return dessertSVG('buko_pie',84,58);
@@ -254,7 +265,7 @@ function mountCalc(parent,onEqual){
 /* game */
 let day, raf=null, C;
 const stop=()=>cancelAnimationFrame(raf);
-const menu=()=>DISH.slice(0,Math.min(6,3+save.day));
+const menu=()=>DISH.slice(0,Math.min(DISH.length,5+save.day));
 
 function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
@@ -268,7 +279,7 @@ function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="p
 function startDay(){day={n:0,max:6,sales:0,served:0,lost:0};next()}
 function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  const wants=shuffle(menu()).slice(0,save.day>2&&Math.random()<.4?2:1).map(d=>d.n).concat('Kanin');
- if(Math.random()<.6)wants.push(pick(EXTRA.slice(1)).n);
+ if(Math.random()<.6)wants.push(pick(SODAS).n);
  C={name:pick(NAMES),look:look(),wants,sel:[],cooked:0,tray:[],mistakes:0};
  stage.innerHTML=scenery()+`
  <div class="abs" id="hud">
@@ -302,17 +313,19 @@ function add(html){const d=document.createElement('div');d.style.display='conten
 const pic=n=>{const d=DISH.find(d=>d.n==n);return d?trayDishSVG(d):extraSVG(EXTRA.find(e=>e.n==n).k)};
 const price=n=>(DISH.find(d=>d.n==n)||EXTRA.find(e=>e.n==n)).p;
 const cards=(list,p)=>`<div class="grid">${list.map((n,i)=>`<button class="card" id="${p}${i}" data-n="${n}">${pic(n)}<span><b>${n}</b> ₱${price(n)}</span></button>`).join('')}</div>`;
+const sodaStrip=(list,p)=>`<div class="soda-strip">${list.map((s,i)=>`<button type="button" class="soda-chip" id="${p}s${i}" data-n="${s.n}">${extraSVG(s.k)}<span><b>${s.n}</b> ₱${s.p}</span></button>`).join('')}</div>`;
 const same=(a,b)=>[...a].sort().join()==[...b].sort().join();
 const toggle=(a,n)=>a.includes(n)?a.splice(a.indexOf(n),1):a.push(n);
 const syncRice=(arr,station)=>{if(!station)return;station.classList.toggle('on',arr.includes('Kanin'))};
 
 function orderStep(){say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
- const list=menu().map(d=>d.n).concat(EXTRA.slice(1,5).map(e=>e.n));
- add(cards(list,'o')+'<button class="go" id="ok">Confirm order</button>');
+ const dishes=menu().map(d=>d.n);
+ add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
  const rice=$('riceStation');
  syncRice(C.sel,rice);
  if(rice)rice.onclick=()=>{toggle(C.sel,'Kanin');syncRice(C.sel,rice);beep(520)};
- list.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');beep(520)});
+ dishes.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');beep(520)});
+ SODAS.forEach((s,i)=>{const el=$('os'+i);el.onclick=()=>{toggle(C.sel,s.n);el.classList.toggle('on');beep(520)}});
  $('abotBtn').onclick=()=>$('ok').click();
  $('ok').onclick=()=>{if(same(C.sel,C.wants)){beep(780);calcOrderStep()}else{C.mistakes++;beep(180);$('ok').textContent='Not quite, check the order!'}}}
 
@@ -346,13 +359,14 @@ function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
  $('off').onclick=()=>{if(v>=lo&&v<=hi){cancelAnimationFrame(raf);beep(990,.3);C.cooked++;C.cooked<todo.length?cookStep():serveStep()}else{C.mistakes++;beep(180);$('msg').innerHTML=`<b>${v<lo?'Still raw!':'Too long!'} Try again.</b>`;t0=performance.now()}}}
 
 function serveStep(){cancelAnimationFrame(raf);say('It smells so good!');head('🍽️ Serve the order');
- const pool=shuffle(C.wants.concat(shuffle(menu().map(d=>d.n).concat(EXTRA.map(e=>e.n)).filter(n=>!C.wants.includes(n))).slice(0,3)));
- add(cards(pool,'s'));
+ const dishes=menu().map(d=>d.n);
+ add(cards(dishes,'s')+sodaStrip(SODAS,'s'));
  const rice=$('riceStation');
  syncRice(C.tray,rice);
  const refreshTray=()=>$('pinkTray').textContent=C.tray.length?C.tray.join(' • '):'🍃 Pink Tray · Tap items to serve';
  if(rice)rice.onclick=()=>{toggle(C.tray,'Kanin');syncRice(C.tray,rice);refreshTray();beep(520)};
- pool.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');refreshTray();beep(520)});
+ dishes.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');refreshTray();beep(520)});
+ SODAS.forEach((s,i)=>{const el=$('ss'+i);el.onclick=()=>{toggle(C.tray,s.n);el.classList.toggle('on');refreshTray();beep(520)}});
  $('abotBtn').onclick=()=>{if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}}}
 
 function payStep(){const total=C.wants.reduce((s,n)=>s+price(n),0), paid=[50,100,200,500].find(x=>x>=total+1)||1000, change=paid-total, M=[1,5,10,20,50,100,200,500];let given=0;
