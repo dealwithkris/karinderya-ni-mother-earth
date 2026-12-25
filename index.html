@@ -25,7 +25,7 @@ button:disabled{opacity:.45}
 
 /* Counter & panel matching photo proportions with Rice right beside ulam */
 #counterFrame{position:absolute;left:10px;top:148px;width:1004px;height:212px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:8px;display:flex;gap:8px;z-index:2}
-#panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:5px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;overflow:hidden}
+#panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;gap:2px;align-items:center;overflow:hidden}
 #riceStation{width:136px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:13px;padding:6px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
 #riceStation.on{background:#c6ee9f;outline:4px solid #3f8f3a}
 #riceStation:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
@@ -39,15 +39,16 @@ button:disabled{opacity:.45}
 .rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
 #pinkTray{flex:1;height:82px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
 
-h2{font-size:16px;text-align:center;line-height:1.1}
+h2{font-size:15px;text-align:center;line-height:1.05}
 .bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
 .grid{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:center;width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 4px;touch-action:pan-x;scrollbar-width:auto;flex:1 1 auto}
-.soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;height:50px;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:2px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;flex:none}
-.soda-chip{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff;height:38px}
+.soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;height:46px;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:2px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;flex:none}
+.soda-chip{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff;height:36px}
 .soda-chip.on{background:#c6ee9f;outline:3px solid #3f8f3a}
-.card{width:142px;height:92px;padding:3px 4px;font-size:10.5px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed;flex:0 0 auto}
-.card svg{display:block;max-width:130px;max-height:54px}
+.card{width:142px;height:96px;padding:3px 4px;font-size:10.5px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed;flex:0 0 auto}
+.card svg{display:block;max-width:130px;max-height:58px}
 .card.on{background:#c6ee9f;outline:4px solid #3f8f3a}
+#ok.go{padding:2px 12px;font-size:12px;border-radius:11px;box-shadow:0 2px 0 #1f6e34}
 
 #bubble{left:195px;top:38px;width:545px;min-height:98px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
@@ -127,7 +128,7 @@ const pick=a=>a[Math.random()*a.length|0];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 
 /* Larger rectangular tray artwork matching screenshot */
-function trayDishSVG(d,w=128,h=52){
+function trayDishSVG(d,w=132,h=58){
  let bits='';
  for(let r=0;r<2;r++)for(let c=0;c<5;c++){
   const x=22+c*28+((r%2)*7), y=24+r*24;
@@ -331,7 +332,7 @@ const syncRice=(arr,station)=>{if(!station)return;station.classList.toggle('on',
 
 function orderStep(){say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
  const dishes=menu().map(d=>d.n);
- add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok" style="padding:3px 14px;font-size:13px">Confirm order</button>');
+ add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
  const rice=$('riceStation');
  syncRice(C.sel,rice);
  if(rice)rice.onclick=()=>{toggle(C.sel,'Kanin');syncRice(C.sel,rice);beep(520)};
