@@ -26,11 +26,13 @@ button:disabled{opacity:.45}
 /* Counter & panel matching photo proportions with Rice right beside ulam */
 #counterFrame{position:absolute;left:10px;top:148px;width:1004px;height:212px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:8px;display:flex;gap:8px;z-index:2}
 #panel{position:relative;flex:1;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;gap:5px;align-items:center;overflow:hidden}
-#riceStation{width:136px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:13px;padding:6px;text-align:center;flex:none}
+#riceStation{width:136px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:13px;padding:6px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
+#riceStation.on{background:#c6ee9f;outline:4px solid #3f8f3a}
+#riceStation:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 
 /* Bottom bar like photo */
-#bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:8px;z-index:3}
-#bottleRack{display:flex;gap:3px;align-items:flex-end;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:4px 6px;height:82px;flex:none}
+#bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:8px;z-index:5}
+#bottleRack{display:flex;gap:4px;align-items:flex-end;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:4px 8px;height:82px;flex:none;z-index:6}
 #pinkTray{flex:1;height:82px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
 
 h2{font-size:16px;text-align:center;line-height:1.1}
@@ -187,13 +189,13 @@ function scenery(){
 
 function bottleRackHTML(){
  return `<div id="bottleRack" title="Bottles">
-  ${bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',24,44)}
-  ${bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',24,44)}
-  ${bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',24,44)}
-  ${bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',24,44)}
-  ${bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',24,44)}
-  ${bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',24,44)}
-  ${bottleSVG('TOYO','#222','#3b2518','#f5d08a',24,44)}
+  ${bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',26,52)}
+  ${bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',26,52)}
+  ${bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',26,52)}
+  ${bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',26,52)}
+  ${bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',26,52)}
+  ${bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',26,52)}
+  ${bottleSVG('TOYO','#222','#3b2518','#f5d08a',26,52)}
  </div>`;
 }
 
@@ -275,7 +277,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  <div class="abs" id="bubble"></div>
  <div id="counterFrame">
   <div class="abs" id="panel"></div>
-  <div id="riceStation">${extraSVG('rice')}<div>Kanin ₱15</div><div style="font-size:11px;color:#6b4a2f">Beside ulam</div></div>
+  <button type="button" id="riceStation">${extraSVG('rice')}<div>Kanin ₱15</div><div style="font-size:11px;color:#6b4a2f">Tap to add</div></button>
  </div>
  ${bottomBarHTML()}
  <div id="calcPop"></div>`;
@@ -295,10 +297,14 @@ const price=n=>(DISH.find(d=>d.n==n)||EXTRA.find(e=>e.n==n)).p;
 const cards=(list,p)=>`<div class="grid">${list.map((n,i)=>`<button class="card" id="${p}${i}" data-n="${n}">${pic(n)}<span><b>${n}</b> ₱${price(n)}</span></button>`).join('')}</div>`;
 const same=(a,b)=>[...a].sort().join()==[...b].sort().join();
 const toggle=(a,n)=>a.includes(n)?a.splice(a.indexOf(n),1):a.push(n);
+const syncRice=(arr,station)=>{if(!station)return;station.classList.toggle('on',arr.includes('Kanin'))};
 
 function orderStep(){say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
  const list=menu().map(d=>d.n).concat(EXTRA.slice(1,5).map(e=>e.n));
  add(cards(list,'o')+'<button class="go" id="ok">Confirm order</button>');
+ const rice=$('riceStation');
+ syncRice(C.sel,rice);
+ if(rice)rice.onclick=()=>{toggle(C.sel,'Kanin');syncRice(C.sel,rice);beep(520)};
  list.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');beep(520)});
  $('abotBtn').onclick=()=>$('ok').click();
  $('ok').onclick=()=>{if(same(C.sel,C.wants)){beep(780);calcOrderStep()}else{C.mistakes++;beep(180);$('ok').textContent='Not quite, check the order!'}}}
@@ -335,7 +341,11 @@ function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
 function serveStep(){cancelAnimationFrame(raf);say('It smells so good!');head('🍽️ Serve the order');
  const pool=shuffle(C.wants.concat(shuffle(menu().map(d=>d.n).concat(EXTRA.map(e=>e.n)).filter(n=>!C.wants.includes(n))).slice(0,3)));
  add(cards(pool,'s'));
- pool.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');$('pinkTray').textContent=C.tray.length?C.tray.join(' • '):'🍃 Pink Tray · Tap items to serve';beep(520)});
+ const rice=$('riceStation');
+ syncRice(C.tray,rice);
+ const refreshTray=()=>$('pinkTray').textContent=C.tray.length?C.tray.join(' • '):'🍃 Pink Tray · Tap items to serve';
+ if(rice)rice.onclick=()=>{toggle(C.tray,'Kanin');syncRice(C.tray,rice);refreshTray();beep(520)};
+ pool.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');refreshTray();beep(520)});
  $('abotBtn').onclick=()=>{if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}}}
 
 function payStep(){const total=C.wants.reduce((s,n)=>s+price(n),0), paid=[50,100,200,500].find(x=>x>=total+1)||1000, change=paid-total, M=[1,5,10,20,50,100,200,500];let given=0;
