@@ -32,9 +32,8 @@ button:disabled{opacity:.45}
 
 /* Bottom bar like photo */
 #bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:5px 10px;display:flex;align-items:center;gap:8px;z-index:5}
-#bottleRack{display:flex;gap:6px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 6px;height:86px;width:445px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
-.rack-group{display:flex;flex-direction:column;gap:2px;height:100%;flex:0 0 auto;padding:0 4px;border-right:2px dashed #c8a97e}
-.rack-group:last-child{border-right:none}
+#bottleRack{display:flex;gap:6px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 6px;height:86px;width:300px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
+.rack-group{display:flex;flex-direction:column;gap:2px;height:100%;flex:1 1 auto;padding:0 4px;min-width:0}
 .rack-title{font-size:9px;font-weight:bold;text-transform:uppercase;color:#6b4a2f;letter-spacing:.3px}
 .rack-row{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:2px}
 .rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
@@ -214,19 +213,7 @@ function rackItemHTML(name,svg){
 }
 
 function bottleRackHTML(){
- return `<div id="bottleRack" title="Scroll bottles">
-  <div class="rack-group">
-   <div class="rack-title">Sodas & Drinks</div>
-   <div class="rack-row">
-    ${rackItemHTML('Coke Bottle',bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',24,38))}
-    ${rackItemHTML('Sprite Bottle',bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',24,38))}
-    ${rackItemHTML('Royal Bottle',bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',24,38))}
-    ${rackItemHTML('Buko Juice',bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',24,38))}
-    ${rackItemHTML('Calamansi',bottleSVG('KAL','#8fd16a','#e9f79c','#fff',24,38))}
-    ${rackItemHTML('Kape Bottle',bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',24,38))}
-    ${rackItemHTML('Choco Bottle',bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',24,38))}
-   </div>
-  </div>
+ return `<div id="bottleRack" title="Scroll cooking helpers">
   <div class="rack-group">
    <div class="rack-title">Vinegar & Cooking Helpers</div>
    <div class="rack-row">
