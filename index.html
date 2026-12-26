@@ -54,6 +54,8 @@ button:disabled{opacity:.45}
 .rack-row{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:2px}
 .rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
 #pinkTray{flex:1;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
+.tray-act{border-radius:10px;padding:3px 10px;font-size:12px;box-shadow:0 2px 0 #6b4a2f}
+.tray-act.on{background:#c6ee9f;outline:3px solid #3f8f3a}
 
 h2{font-size:15px;text-align:center;line-height:1.05}
 .bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
@@ -74,6 +76,12 @@ h2{font-size:15px;text-align:center;line-height:1.05}
 #cust.out{transform:translateX(-140px);opacity:0}
 #mom{position:absolute;left:24px;bottom:108px;z-index:2}
 #turn{display:none;position:fixed;inset:0;background:#2a1b12;color:#fff;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:30px}
+
+/* Kwaderno popover */
+#kwadernoPop{position:absolute;right:16px;bottom:108px;width:248px;background:#fff9ea;border:4px solid #6b4a2f;border-radius:16px;padding:8px 10px;z-index:8;display:none;flex-direction:column;gap:5px;box-shadow:0 6px 0 rgba(0,0,0,.3);font-size:12px}
+#kwadernoPop.on{display:flex}
+.kw-list{max-height:96px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.kw-row{background:#fff;border:1.5px solid #d5bc96;border-radius:7px;padding:3px 6px;display:flex;justify-content:space-between;font-size:11px;font-weight:bold}
 
 /* Calculator */
 .calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:236px}
@@ -167,6 +175,7 @@ const UPS=[{k:'time',n:'🕰️ Wall clock',d:'Relaxed kitchen vibe',p:250},{k:'
 let save={day:1,coins:0,time:0,pot:0,tip:0};
 try{save={...save,...JSON.parse(localStorage.getItem('kme')||'{}')}}catch(e){}
 const store=()=>{try{localStorage.setItem('kme',JSON.stringify(save))}catch(e){}};
+let utangLog=[];
 
 let ac;function beep(f,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 
@@ -316,11 +325,11 @@ function bottomBarHTML(trayText='🍃 Pink Tray · Tap items to serve',extraBtn=
   ${bottleRackHTML()}
   <div id="pinkTray">${trayText}</div>
   <div style="display:flex;flex-direction:column;gap:4px">
-   <div class="pill" style="border-radius:8px;padding:2px 8px">Supot</div>
-   <div class="pill" style="border-radius:8px;padding:2px 8px">Sabaw</div>
+   <button type="button" class="tray-act" id="supotBtn">Supot</button>
+   <button type="button" class="tray-act" id="sabawBtn">Sabaw</button>
   </div>
   <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
-   <div class="pill" style="border-radius:8px;padding:2px 8px">Kwaderno</div>
+   <button type="button" class="tray-act" id="kwadernoBtn">Kwaderno</button>
    <div style="display:flex;gap:6px">${extraBtn}<button class="go" id="abotBtn" style="padding:8px 18px;font-size:17px">Abot</button></div>
   </div>
  </div>`;
@@ -372,12 +381,26 @@ function openTambayBubble(idx){
  $('tbCls').onclick=()=>tb.classList.remove('on');
 }
 
+function syncTrayButtons(){
+ if($('supotBtn'))$('supotBtn').classList.toggle('on',!!(C&&C.supot));
+ if($('sabawBtn'))$('sabawBtn').classList.toggle('on',!!(C&&C.sabaw));
+}
+
+function renderKwaderno(){
+ const pop=$('kwadernoPop');if(!pop||!C)return;
+ const total=C.wants.reduce((s,n)=>s+price(n),0);
+ const rows=utangLog.length?utangLog.map(u=>`<div class="kw-row"><span>${u.name}</span><span>₱${u.amt}</span></div>`).join(''):'<div class="kw-row"><span>Wala pang utang</span><span>₱0</span></div>';
+ pop.innerHTML=`<div style="font-weight:bold;text-align:center">📓 Kwaderno</div><div class="kw-list">${rows}</div><button type="button" class="warm" id="kwAdd" style="padding:3px 6px;font-size:11px">Log ${C.name.split(' ')[0]} (₱${total})</button><button type="button" id="kwClose" style="padding:3px 6px;font-size:11px">Close</button>`;
+ $('kwAdd').onclick=()=>{utangLog.push({name:C.name,amt:total});beep(640,.08);renderKwaderno()};
+ $('kwClose').onclick=()=>pop.classList.remove('on');
+}
+
 function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
 <div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
  $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how}
-function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> watch out for budol scammers, use 🧮 Calc & give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
+function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, use <b>Supot</b> for take-out, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> watch out for budol scammers, use 🧮 Calc & give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
 function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="pill">🪙 ₱${save.coins}</div>${UPS.map(u=>`<button id="u_${u.k}" style="width:460px" ${save[u.k]||save.coins<u.p?'disabled':''}>${u.n} · ${u.d} · ${save[u.k]?'Owned ✔':'₱'+u.p}</button>`).join('')}<button class="go" id="b">Back</button></div>`;
  UPS.forEach(u=>$('u_'+u.k).onclick=()=>{save.coins-=u.p;save[u.k]=1;store();beep(880);shop()});$('b').onclick=title}
 
@@ -386,6 +409,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  const roll=Math.random();
  const mode=day.n>1 && roll<.22 ? 'scam' : day.n>1 && roll<.42 ? 'gossip' : 'order';
  const profile=pick(CUSTOMERS);
+ const takeOut=profile.age==='senior'||profile.age==='kid'||Math.random()<.45;
  const dishCount=profile.age==='kid'?1:(save.day>2&&Math.random()<.4?2:1);
  const wants=shuffle(menu()).slice(0,dishCount).map(d=>d.n);
  if(profile.age!=='kid'||Math.random()<.4)wants.push('Kanin');
@@ -396,6 +420,9 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
   name:mode==='scam'?scam.name:mode==='gossip'?gossip.name:profile.name,
   role:mode==='order'?profile.role:(mode==='gossip'?'Chismis Neighbor':'Budol Visitor'),
   greet:profile.greet,
+  takeOut,
+  supot:false,
+  sabaw:false,
   look:look(mode==='order'?profile.age:(mode==='gossip'?'senior':'adult')),
   wants,sel:[],cooked:0,tray:[],mistakes:0,phase:mode,scam,gossip,gossipIdx:0
  };
@@ -417,11 +444,16 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
   <button type="button" id="riceStation">${extraSVG('rice')}<div>Kanin ₱15</div><div style="font-size:11px;color:#6b4a2f">Tap to add</div></button>
  </div>
  ${bottomBarHTML()}
+ <div id="kwadernoPop"></div>
  <div id="calcPop"></div>`;
  $('quit').onclick=title;
  $('kusinaBtn').onclick=()=>say('Kusina trays are ready right on the counter!');
  if($('tbL'))$('tbL').onclick=()=>openTambayBubble(0);
  if($('tbR'))$('tbR').onclick=()=>openTambayBubble(1);
+ $('supotBtn').onclick=()=>{C.supot=!C.supot;syncTrayButtons();refreshTray();beep(540)};
+ $('sabawBtn').onclick=()=>{C.sabaw=!C.sabaw;syncTrayButtons();refreshTray();beep(580)};
+ $('kwadernoBtn').onclick=()=>{renderKwaderno();$('kwadernoPop').classList.toggle('on');beep(520)};
+ syncTrayButtons();
  syncTambayBubbles();
  renderOrderList();
  setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);
@@ -442,6 +474,13 @@ const sodaStrip=(list,p)=>`<div class="soda-strip">${list.map((s,i)=>`<button ty
 const same=(a,b)=>[...a].sort().join()==[...b].sort().join();
 const toggle=(a,n)=>a.includes(n)?a.splice(a.indexOf(n),1):a.push(n);
 const syncRice=(arr,station)=>{if(!station)return;station.classList.toggle('on',arr.includes('Kanin'))};
+function refreshTray(){
+ const el=$('pinkTray');if(!el||!C)return;
+ const parts=[...C.tray];
+ if(C.sabaw)parts.push('Sabaw');
+ if(C.supot)parts.push('🛍️ Supot');
+ el.textContent=parts.length?parts.join(' • '):'🍃 Pink Tray · Tap items to serve';
+}
 
 function renderOrderList(){
  const box=$('orderList');if(!box||!C)return;
@@ -464,7 +503,8 @@ function renderOrderList(){
   const mark=done?'✔':'•';
   return `<div class="order-row${done?' done':''}"><span>${mark} ${n}</span><span>₱${price(n)}</span></div>`;
  }).join('');
- box.innerHTML=`<div class="order-head">📋 Order · ${C.name.split(' ')[0]}</div><div class="order-items">${rows}</div><div class="order-total">Total: ₱${total}</div>`;
+ const tag=C.takeOut?'<div class="order-row"><span>🛍️ Take-out (Supot)</span><span>REQ</span></div>':'';
+ box.innerHTML=`<div class="order-head">📋 Order · ${C.name.split(' ')[0]}</div><div class="order-items">${rows}${tag}</div><div class="order-total">Total: ₱${total}</div>`;
 }
 
 function gossipStep(){
@@ -515,7 +555,7 @@ function scamStep(){
  $('abotBtn').onclick=()=>$('rejectScam').click();
 }
 
-function orderStep(){C.phase='order';renderOrderList();say(`${C.greet} <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
+function orderStep(){C.phase='order';renderOrderList();say(`${C.greet} <u>${C.wants.join('</u>, <u>')}</u>?${C.takeOut?' <b>(Take-out!)</b>':''}`);head('📝 Take the order');
  const dishes=menu().map(d=>d.n);
  add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
  const rice=$('riceStation');
@@ -538,16 +578,19 @@ function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
  let t0=performance.now(),v=0;const tick=t=>{if(!$('pin'))return;v=(Math.max(0,t-t0)/32)%100;$('pin').style.left=v+'%';raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
  $('off').onclick=()=>{if(v>=lo&&v<=hi){cancelAnimationFrame(raf);beep(990,.3);C.cooked++;renderOrderList();C.cooked<todo.length?cookStep():serveStep()}else{C.mistakes++;beep(180);$('msg').innerHTML=`<b>${v<lo?'Still raw!':'Too long!'} Try again.</b>`;t0=performance.now()}}}
 
-function serveStep(){C.phase='serve';renderOrderList();cancelAnimationFrame(raf);say('It smells so good!');head('🍽️ Serve the order');
+function serveStep(){C.phase='serve';renderOrderList();cancelAnimationFrame(raf);say(C.takeOut?'It smells so good! Pakilagay sa Supot ha.':'It smells so good!');head('🍽️ Serve the order');
  const dishes=menu().map(d=>d.n);
  add(cards(dishes,'s')+sodaStrip(SODAS,'s'));
  const rice=$('riceStation');
  syncRice(C.tray,rice);
- const refreshTray=()=>$('pinkTray').textContent=C.tray.length?C.tray.join(' • '):'🍃 Pink Tray · Tap items to serve';
+ refreshTray();
  if(rice)rice.onclick=()=>{toggle(C.tray,'Kanin');syncRice(C.tray,rice);refreshTray();renderOrderList();beep(520)};
  dishes.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');refreshTray();renderOrderList();beep(520)});
  SODAS.forEach((s,i)=>{const el=$('ss'+i);el.onclick=()=>{toggle(C.tray,s.n);el.classList.toggle('on');refreshTray();renderOrderList();beep(520)}});
- $('abotBtn').onclick=()=>{if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}}}
+ $('abotBtn').onclick=()=>{
+  if(C.takeOut&&!C.supot){C.mistakes++;beep(180);say('Take-out po ito—paki-lagay muna sa Supot bago Abot!');return}
+  if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}
+ }}
 
 function payStep(){C.phase='pay';renderOrderList();const total=C.wants.reduce((s,n)=>s+price(n),0), paid=[50,100,200,500].find(x=>x>=total+1)||1000, change=paid-total, M=[1,5,10,20,50,100,200,500];let given=0;
  say(`Yummy! Here is ₱${paid}. 💵`);head('🪙 Give the change');
