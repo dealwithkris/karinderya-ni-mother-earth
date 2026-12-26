@@ -25,23 +25,28 @@ button:disabled{opacity:.45}
 .sales-box{background:#2e8b4e;color:#e8ffcf;border:3px solid #1d5c33;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
 
 /* Wall-mounted colored flat-screen TV in top-right street band */
-#wallTv{position:absolute;right:12px;top:36px;width:118px;height:66px;background:linear-gradient(135deg,#ff6b9d,#ffc857,#4ecdc4);border:4px solid #3b2d22;border-radius:10px;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px;box-shadow:0 3px 0 rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s,filter .25s}
-#wallTv.idle-glow{box-shadow:0 0 0 3px #fff6dc,0 4px 10px rgba(255,200,87,.65)}
-#wallTv.tv-dim{opacity:.28;filter:grayscale(.6)}
-.tv-screen{flex:1;background:rgba(20,16,32,.78);border-radius:6px;color:#fff;font-size:8.5px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:2px}
-.tv-bar{display:flex;justify-content:space-between;align-items:center;gap:3px;margin-top:3px}
-.tv-mini-btn{padding:0 5px;font-size:8.5px;border-width:1.5px;border-radius:6px;box-shadow:none;line-height:1.3}
+#wallTv{position:absolute;right:12px;top:36px;width:124px;height:68px;background:linear-gradient(135deg,#ff6b9d,#ffc857,#4ecdc4);border:4px solid #3b2d22;border-radius:10px;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px;box-shadow:0 3px 0 rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s,filter .25s}
+#wallTv.idle-glow{box-shadow:0 0 0 3px #fff6dc,0 4px 12px rgba(255,200,87,.75)}
+#wallTv.tv-dim{opacity:.38;filter:grayscale(.45)}
+.tv-screen{position:relative;flex:1;background:linear-gradient(135deg,#1d1633,#2c4a6e);border-radius:6px;color:#fff;font-size:8px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.12;padding:2px;overflow:hidden}
+.tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.tv-badge{position:relative;z-index:2;background:rgba(15,12,26,.72);padding:1px 4px;border-radius:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-bar{display:flex;justify-content:space-between;align-items:center;gap:2px;margin-top:3px}
+.tv-mini-btn{padding:0 4px;font-size:8px;border-width:1.5px;border-radius:6px;box-shadow:none;line-height:1.3}
 
 /* Dismissible YouTube Lounge popover */
-#ytPop{position:absolute;right:14px;top:108px;width:320px;background:#fff9ea;border:4px solid #6b4a2f;border-radius:16px;padding:8px 10px;z-index:9;display:none;flex-direction:column;gap:6px;box-shadow:0 6px 0 rgba(0,0,0,.35);font-size:12px}
+#ytPop{position:absolute;right:14px;top:108px;width:348px;background:#fff9ea;border:4px solid #6b4a2f;border-radius:16px;padding:8px 10px;z-index:9;display:none;flex-direction:column;gap:5px;box-shadow:0 6px 0 rgba(0,0,0,.35);font-size:11.5px}
 #ytPop.on{display:flex}
-#ytPop iframe{width:100%;height:152px;border:2px solid #6b4a2f;border-radius:10px;background:#111}
+#ytPop iframe{width:100%;height:146px;border:2px solid #6b4a2f;border-radius:10px;background:#111}
+.yt-controls{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.yt-controls select,.yt-controls button{padding:2px 6px;font-size:10.5px;border-radius:8px;box-shadow:none}
+.yt-controls select{background:#fff;border:2px solid #6b4a2f;font-weight:bold;color:#4a2f1f;max-width:155px}
 
 /* Tambay bystanders along the street */
 .tambay{position:absolute;top:40px;z-index:1;cursor:pointer;opacity:.96;transition:transform .2s;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 .tambay:hover{transform:translateY(-3px) scale(1.03);opacity:1}
 .tb-mini{position:absolute;top:24px;max-width:132px;background:#fffdf4;border:2px solid #6b4a2f;border-radius:9px;padding:2px 6px;font-size:9.5px;font-weight:bold;line-height:1.12;color:#4a2f1f;z-index:3;pointer-events:none;box-shadow:0 2px 0 rgba(0,0,0,.16);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tambayBubble{position:absolute;right:142px;top:42px;width:250px;background:#fffdf4;border:3px solid #6b4a2f;border-radius:14px;padding:7px 10px;z-index:7;display:none;flex-direction:column;gap:5px;box-shadow:0 4px 0 rgba(0,0,0,.22);font-size:12px;line-height:1.25}
+#tambayBubble{position:absolute;right:148px;top:42px;width:245px;background:#fffdf4;border:3px solid #6b4a2f;border-radius:14px;padding:7px 10px;z-index:7;display:none;flex-direction:column;gap:5px;box-shadow:0 4px 0 rgba(0,0,0,.22);font-size:12px;line-height:1.25}
 #tambayBubble.on{display:flex}
 #tambayBubble .tb-acts{display:flex;gap:6px;justify-content:flex-end}
 #tambayBubble button{padding:2px 8px;font-size:11px;border-radius:9px;box-shadow:0 2px 0 #6b4a2f}
@@ -84,7 +89,7 @@ h2{font-size:15px;text-align:center;line-height:1.05}
 .card.on{background:#c6ee9f;outline:4px solid #3f8f3a}
 #ok.go{padding:2px 14px;font-size:12px;border-radius:11px;box-shadow:0 2px 0 #1f6e34;flex:none}
 
-#bubble{left:195px;top:36px;width:535px;min-height:92px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+#bubble{left:195px;top:36px;width:530px;min-height:92px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
 .box{background:#fff6dc;border:4px solid #6b4a2f;border-radius:22px;padding:12px 24px}
 #cust{position:absolute;left:56px;top:30px;transition:transform .5s,opacity .5s;z-index:2}
@@ -122,10 +127,104 @@ const $=id=>document.getElementById(id), stage=$('stage');
 function fit(){const s=Math.min(innerWidth/1024,innerHeight/472);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 
-const YT_ID='Vj-JE5IbdCw';
-const YT_URL='https://youtu.be/Vj-JE5IbdCw?si=mymnAyWkGoG6SpZ3';
-const YT_TITLE='Everytime — Chen & Punch (KDrama OST)';
-let tvOn=true, tvMuted=true, ytPopOpen=false;
+const YT_ALBUMS=[
+ {
+  album:'KDrama OST',
+  tracks:[
+   {id:'Vj-JE5IbdCw',title:'Everytime — Chen & Punch',url:'https://youtu.be/Vj-JE5IbdCw?si=mymnAyWkGoG6SpZ3'},
+   {id:'W0cs6ciCt_k',title:'Stand by Me — SHINee',url:'https://youtu.be/W0cs6ciCt_k?si=xzuud0Cpkqf058By'},
+   {id:'f0EoRGFcMc4',title:'Crush',url:'https://youtu.be/f0EoRGFcMc4?si=-1ji-Co4GrNxbq9C'},
+   {id:'pcKR0LPwoYs',title:'Say Yes — Loco, Punch',url:'https://youtu.be/pcKR0LPwoYs?si=SdWFf_wAEOFcvqd0'},
+   {id:'6GC8JF2FOgA',title:'Talk Love — K.Will',url:'https://youtu.be/6GC8JF2FOgA?si=8E8cze_kWayrjwdV'},
+   {id:'elHxX3Qj27w',title:'Stay with Me — Chanyeol & Punch',url:'https://youtu.be/elHxX3Qj27w?si=fgsLgNilqpQbNFW9'}
+  ]
+ },
+ {
+  album:'BTS',
+  tracks:[
+   {id:'gdZLi9oWNZg',title:'Dynamite',url:'https://youtu.be/gdZLi9oWNZg?si=0o2JsTgfAyleAIIz'},
+   {id:'WMweEpGlu_U',title:'Butter',url:'https://youtu.be/WMweEpGlu_U?si=zbjQkiOOKdjw9t4m'},
+   {id:'AVXvYqP_BKA',title:'Permission to Dance',url:'https://youtu.be/AVXvYqP_BKA?si=AvXYIKAjC7RFVFLC'},
+   {id:'PCupTKYKpmE',title:'For Youth',url:'https://youtu.be/PCupTKYKpmE?si=Kp1w54khEOmD4akJ'}
+  ]
+ },
+ {
+  album:'Jungkook',
+  tracks:[
+   {id:'uOFIcm-L0po',title:'Yes or No',url:'https://youtu.be/uOFIcm-L0po?si=a_uBdhtF9UvQAUDo'},
+   {id:'Shz9iLeE6i4',title:"Please Don't Change",url:'https://youtu.be/Shz9iLeE6i4?si=9imhrloHVji3fCfz'},
+   {id:'B1kJ9RnHZ9o',title:'3D',url:'https://youtu.be/B1kJ9RnHZ9o?si=VeAX5BBa5HYTr9bR'},
+   {id:'BksBNbTIoPE',title:'Still With You',url:'https://youtu.be/BksBNbTIoPE?si=YQoMPJD3jsoLLtH4'},
+   {id:'sn0viUbmUVU',title:'Standing Next to You',url:'https://youtu.be/sn0viUbmUVU?si=lI8HJjJhbWEBtLUo'},
+   {id:'6qI-va1F5ck',title:'Dreamers',url:'https://youtu.be/6qI-va1F5ck?si=Uaf1AGhF55KobZIj'},
+   {id:'SZzbWTXSGB8',title:'Closer to You',url:'https://youtu.be/SZzbWTXSGB8?si=xP7CmnZm3WdYes1-'}
+  ]
+ },
+ {
+  album:'A.N. Jell',
+  tracks:[
+   {id:'c_nkE-wWcmI',title:'Still',url:'https://youtu.be/c_nkE-wWcmI?si=aNI2YOVLFGqofUSl'},
+   {id:'FfzfdBVc3s0',title:'Coming Down from Heaven',url:'https://youtu.be/FfzfdBVc3s0?si=5P4oLp4anLJCfK5B'},
+   {id:'zRsN2LboBn0',title:'Promise',url:'https://youtu.be/zRsN2LboBn0?si=-iLn2kfbXaT27tdO'}
+  ]
+ },
+ {
+  album:'Bon Jovi',
+  tracks:[
+   {id:'vx2u5uUu3DE',title:"It's My Life",url:'https://youtu.be/vx2u5uUu3DE?si=uOltyxWXCCTM7Hvz'}
+  ]
+ },
+ {
+  album:'BGYO (P-pop)',
+  tracks:[
+   {id:'ynrj8jMD9tk',title:'Forever Tonight',url:'https://youtu.be/ynrj8jMD9tk?si=_KH0hmucjzPsV3iQ'},
+   {id:'-BVj5CSpilw',title:'Raindrop',url:'https://youtu.be/-BVj5CSpilw?si=g7-fo1P9HjGrS_Yc'},
+   {id:'c_HFWa9tvTQ',title:'All These Ladies',url:'https://youtu.be/c_HFWa9tvTQ?si=a0YVQKnycLTFs3BC'},
+   {id:'9sCvlAaiTQc',title:'Fresh',url:'https://youtu.be/9sCvlAaiTQc?si=X_F5fDMeo6vuLy6j'},
+   {id:'LxeAJU9zRww',title:'Candlelit',url:'https://youtu.be/LxeAJU9zRww?si=a9-mRGJgVbdFpL9-'},
+   {id:'2RGeLiC0oeg',title:'Tumitigil Ang Mundo',url:'https://youtu.be/2RGeLiC0oeg?si=cPNml9N91Ox1PHyI'},
+   {id:'9Qi6wCqSjwM',title:"When I'm With You",url:'https://youtu.be/9Qi6wCqSjwM?si=SrUMbRyzwBZakiwc'},
+   {id:'y2un_yj1IEU',title:'The Light',url:'https://youtu.be/y2un_yj1IEU?si=aP31BVyApQ-QVmiA'},
+   {id:'cSW-BGxTrkI',title:'Patintero',url:'https://youtu.be/cSW-BGxTrkI?si=Q8KCgmZDQwSvZ-tt'},
+   {id:'agdwpfF4-as',title:'Andito Lang',url:'https://youtu.be/agdwpfF4-as?si=edOAA1gM3qQIaz9M'},
+   {id:'X0tc4yJLiJM',title:'Trash',url:'https://youtu.be/X0tc4yJLiJM?si=7GaYDM4ywKqO5cjg'},
+   {id:'jZ3R08goeDM',title:'Headlines',url:'https://youtu.be/jZ3R08goeDM?si=Zd4VFSGnZFPOSNMv'},
+   {id:'2EA-nTXU0Qc',title:'Gigil',url:'https://youtu.be/2EA-nTXU0Qc?si=u5RNwGxv_JQcEX5i'},
+   {id:'gQG_1dkYyTY',title:'Divine',url:'https://youtu.be/gQG_1dkYyTY?si=QSDA1idDRDTkScw0'},
+   {id:'WW-pBZobEg0',title:'Headlines (Alt)',url:'https://youtu.be/WW-pBZobEg0?si=CgTttEdG0nILuyY9'},
+   {id:'ELXZOO5iCNQ',title:'Aloe Vera',url:'https://youtu.be/ELXZOO5iCNQ?si=WZ0r1nUS87nbh6uI'},
+   {id:'8tBcJzAkc_Y',title:'Dance With Me',url:'https://youtu.be/8tBcJzAkc_Y?si=Jen_15lmshJOflfH'},
+   {id:'ulUDOedd3go',title:'Sinta',url:'https://youtu.be/ulUDOedd3go?si=8PxIIwEZis1M3QEZ'},
+   {id:'4guW7ZdvJrQ',title:'Magnet',url:'https://youtu.be/4guW7ZdvJrQ?si=ijnAltV8bBqXaR0O'},
+   {id:'bQje1yJXGvg',title:'Bulalakaw',url:'https://youtu.be/bQje1yJXGvg?si=s1-0FL9l1VIvzF6j'}
+  ]
+ },
+ {
+  album:'Michael Sager',
+  tracks:[
+   {id:'caENZuHBfWQ',title:'Paano Ba Sasabihin',url:'https://youtu.be/caENZuHBfWQ?si=09Mtkof7EwoMD1lB'},
+   {id:'b7tjEkYzk10',title:'May Gusto Na Ko Sayo',url:'https://youtu.be/b7tjEkYzk10?si=BuhvDm11wYlfFciQ'}
+  ]
+ },
+ {
+  album:'Ricky Martin',
+  tracks:[
+   {id:'p47fEXGabaY',title:'Livin’ La Vida Loca',url:'https://youtu.be/p47fEXGabaY?si=pL7qJZqJ9PzA0ro2'},
+   {id:'5ihtX86JzmA',title:'She Bangs',url:'https://youtu.be/5ihtX86JzmA?si=1adU-UiilJxdt0Hr'},
+   {id:'dZDj2CnG5dE',title:'The Cup of Life',url:'https://youtu.be/dZDj2CnG5dE?si=SnAmIdHAU8Xyiv__'},
+   {id:'vCEvCXuglqo',title:'María',url:'https://youtu.be/vCEvCXuglqo?si=0wLIaH9jgPk9PMxr'},
+   {id:'e1EYqDOHIYo',title:'Shake Your Bon-Bon',url:'https://youtu.be/e1EYqDOHIYo?si=Mhsj3ELvQtdEhYHM'},
+   {id:'Q6AOfdPhOHo',title:'Come With Me',url:'https://youtu.be/Q6AOfdPhOHo?si=Q0TWyctQvS1vOZ0r'}
+  ]
+ },
+ {
+  album:'Bruno Mars ft. ROSÉ',
+  tracks:[
+   {id:'ekr2nIex040',title:'APT.',url:'https://youtu.be/ekr2nIex040?si=8oTzLPFi7_ZlO9qO'}
+  ]
+ }
+];
+let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, activeYtKey='';
 
 const ING={
  chicken:'🍗 Chicken',pork:'🥩 Pork',soy:'Soy Bottle',vinegar:'Vinegar Bottle',
@@ -220,7 +319,7 @@ const store=()=>{try{localStorage.setItem('kme',JSON.stringify(save))}catch(e){}
 let utangLog=[], introShown=false, substituteOn=false;
 
 /* Cheerful Warm Music Loop + Instant Opening Voice Prompt */
-let ac, bgmTimer=null, bgmOn=true, bgmStep=0, bgmTrackIdx=0, voiceSpoken=false, pendingAutoVoice=false;
+let ac, bgmTimer=null, bgmOn=false, bgmStep=0, bgmTrackIdx=0, voiceSpoken=false, pendingAutoVoice=false;
 const INTRO_RULES_VOICE='Maligayang pagdating sa Karinderya ni Mother Earth. Una, piliin ang ulam, kanin, at inumin na gusto ng customer. Pangalawa, lutuin ito sa tamang sangkap, i-ahon sa berdeng bahagi, at gumamit ng Supot para sa take-out bago mag-Abot. Pangatlo, makipag-kwentuhan sa tambay at chismis, mag-ingat sa budol, at gamitin ang Calc para sakto ang sukli.';
 const CHEERFUL_TRACKS=[
  {name:'Cheerful Morning',tempo:360,chord:[261.63,329.63,392.0],notes:[523.25,659.25,783.99,659.25,587.33,659.25,783.99,880.0,783.99,659.25,587.33,523.25]},
@@ -286,7 +385,7 @@ function syncBgmBtn(){
 }
 
 function playBgmTick(){
- if(!bgmOn||!ac||ac.state==='suspended')return;
+ if(!bgmOn||tvOn||!ac||ac.state==='suspended')return;
  try{
   const pack=CHEERFUL_TRACKS[bgmTrackIdx], t=ac.currentTime, step=bgmStep%pack.notes.length;
   if(step===0){
@@ -315,20 +414,29 @@ function playBgmTick(){
  }catch(e){}
 }
 
+function stopBgm(){
+ bgmOn=false;
+ if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
+ syncBgmBtn();
+}
 function restartBgmTimer(){
  if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
- if(!bgmOn)return;
+ if(!bgmOn||tvOn)return;
  bgmTimer=setInterval(playBgmTick,CHEERFUL_TRACKS[bgmTrackIdx].tempo);
 }
-function startBgm(){if(bgmTimer)return;restartBgmTimer()}
+function startBgm(){if(tvOn){stopBgm();return}bgmOn=true;if(bgmTimer)return;restartBgmTimer();syncBgmBtn();}
 function toggleBgm(){
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}
- if(!bgmOn){bgmOn=true;startBgm();}
- else{bgmTrackIdx=(bgmTrackIdx+1)%CHEERFUL_TRACKS.length;bgmStep=0;restartBgmTimer();}
+ if(!bgmOn){
+  if(tvOn){tvOn=false;activeYtKey='';ytPopOpen=false;if($('ytPop'))$('ytPop').classList.remove('on');syncTvState();}
+  bgmOn=true;restartBgmTimer();
+ }else{
+  bgmTrackIdx=(bgmTrackIdx+1)%CHEERFUL_TRACKS.length;bgmStep=0;restartBgmTimer();
+ }
  syncBgmBtn();
 }
 addEventListener('pointerdown',()=>{
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();startBgm();}catch(e){}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!tvOn)startBgm();}catch(e){}
  if(!introShown&&pendingAutoVoice&&!voiceSpoken)speakRules(INTRO_RULES_VOICE,true);
 },{once:true});
 
@@ -490,6 +598,14 @@ function scenery(){
  </svg>`;
 }
 
+function currentAlbum(){return YT_ALBUMS[tvAlbumIdx]||YT_ALBUMS[0]}
+function currentTrack(){const a=currentAlbum();return a.tracks[tvTrackIdx%a.tracks.length]||a.tracks[0]}
+function ytEmbedSrc(muteOverride){
+ const tr=currentTrack();
+ const mute=(muteOverride!==undefined?muteOverride:tvMuted)?1:0;
+ return `https://www.youtube.com/embed/${tr.id}?autoplay=1&mute=${mute}&loop=1&playlist=${tr.id}&rel=0&playsinline=1`;
+}
+
 function tambayHTML(){
  return `
   <div class="tb-mini" id="tbBubbleL" style="left:640px"></div>
@@ -509,27 +625,48 @@ function tambayHTML(){
  `;
 }
 
-function ytEmbedSrc(){
- const mute=tvMuted?1:0;
- return `https://www.youtube.com/embed/${YT_ID}?autoplay=1&mute=${mute}&loop=1&playlist=${YT_ID}&rel=0`;
-}
-
 function renderYtPop(){
  const pop=$('ytPop');if(!pop)return;
+ const alb=currentAlbum(), tr=currentTrack();
  pop.innerHTML=`
   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-   <b style="font-size:11.5px">📺 ${YT_TITLE}</b>
+   <b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📺 ${alb.album} · ${tr.title}</b>
    <button type="button" id="ytClose" style="padding:1px 7px;font-size:11px;border-radius:8px;box-shadow:none">✕</button>
   </div>
-  ${tvOn
-   ?`<iframe src="${ytEmbedSrc()}" allow="autoplay; encrypted-media" allowfullscreen title="${YT_TITLE}"></iframe>`
-   :`<div style="height:152px;background:#222;color:#ddd;border-radius:10px;display:flex;align-items:center;justify-content:center">TV is OFF</div>`}
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px">
-   <a href="${YT_URL}" target="_blank" rel="noopener" style="color:#2f7a3b;font-weight:bold">Open in YouTube ↗</a>
-   <button type="button" id="ytMuteToggle" style="padding:2px 8px;font-size:11px;border-radius:8px;box-shadow:none">${tvMuted?'Unmute':'Mute'}</button>
+  <iframe id="ytLargeFrame" src="${ytEmbedSrc(tvMuted)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${tr.title}"></iframe>
+  <div class="yt-controls">
+   <select id="ytAlbumSel">${YT_ALBUMS.map((a,i)=>`<option value="${i}"${i===tvAlbumIdx?' selected':''}>${a.album}</option>`).join('')}</select>
+   <select id="ytTrackSel">${alb.tracks.map((t,i)=>`<option value="${i}"${i===tvTrackIdx?' selected':''}>${t.title}</option>`).join('')}</select>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10.5px">
+   <div style="display:flex;gap:4px">
+    <button type="button" id="ytPrev" style="padding:2px 7px;font-size:10.5px;border-radius:8px;box-shadow:none">⏮</button>
+    <button type="button" id="ytNext" style="padding:2px 7px;font-size:10.5px;border-radius:8px;box-shadow:none">⏭</button>
+    <button type="button" id="ytMuteToggle" style="padding:2px 7px;font-size:10.5px;border-radius:8px;box-shadow:none">${tvMuted?'Unmute':'Mute'}</button>
+   </div>
+   <a href="${tr.url}" target="_blank" rel="noopener" style="color:#2f7a3b;font-weight:bold">YouTube ↗</a>
   </div>`;
- $('ytClose').onclick=()=>{ytPopOpen=false;pop.classList.remove('on')};
- $('ytMuteToggle').onclick=()=>{tvMuted=!tvMuted;syncTvState();renderYtPop()};
+ $('ytClose').onclick=()=>{ytPopOpen=false;pop.classList.remove('on');syncTvState()};
+ $('ytAlbumSel').onchange=e=>{tvAlbumIdx=+e.target.value;tvTrackIdx=0;activeYtKey='';setTvPower(true,true)};
+ $('ytTrackSel').onchange=e=>{tvTrackIdx=+e.target.value;activeYtKey='';setTvPower(true,true)};
+ $('ytPrev').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx-1+len)%len;activeYtKey='';setTvPower(true,true)};
+ $('ytNext').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx+1)%len;activeYtKey='';setTvPower(true,true)};
+ $('ytMuteToggle').onclick=()=>{tvMuted=!tvMuted;activeYtKey='';syncTvState();if(ytPopOpen)renderYtPop()};
+}
+
+function setTvPower(on, forceReload=false){
+ tvOn=!!on;
+ if(tvOn){
+  stopBgm();
+  if(forceReload)activeYtKey='';
+ }else{
+  activeYtKey='';
+  ytPopOpen=false;
+  if($('ytPop'))$('ytPop').classList.remove('on');
+  startBgm();
+ }
+ syncTvState();
+ if(ytPopOpen)renderYtPop();
 }
 
 function syncTvState(){
@@ -540,16 +677,19 @@ function syncTvState(){
  if(isBusy&&ytPopOpen){ytPopOpen=false;if(pop)pop.classList.remove('on')}
  tv.classList.toggle('tv-dim',!!isBusy||!tvOn);
  tv.classList.toggle('idle-glow',!!isIdle&&tvOn);
- if(!tvOn){
-  scr.innerHTML='<span>OFF</span>';
- }else if(isBusy){
-  scr.innerHTML='<span>⏸️ Cooking/Sukli</span>';
- }else{
-  scr.innerHTML=`<span>▶ KDrama OST</span><span>${tvMuted?'Muted':'Playing'}</span>`;
+ const tr=currentTrack();
+ const key=tvOn?`${tr.id}|${tvMuted?1:0}|${isBusy?1:0}`:'OFF';
+ if(key!==activeYtKey){
+  activeYtKey=key;
+  if(!tvOn){
+   scr.innerHTML='<span class="tv-badge">OFF</span>';
+  }else{
+   scr.innerHTML=`<iframe src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media" title="Wall TV"></iframe><span class="tv-badge">${isBusy?'⏸️ '+tr.title:'▶ '+tr.title}</span>`;
+  }
  }
  if($('tvPowerBtn'))$('tvPowerBtn').textContent=tvOn?'ON':'OFF';
  if($('tvMuteBtn'))$('tvMuteBtn').textContent=tvMuted?'🔇':'🔊';
- if(pill)pill.classList.toggle('on',ytPopOpen);
+ if(pill)pill.classList.toggle('on',ytPopOpen&&tvOn);
 }
 
 function bindTvControls(){
@@ -557,17 +697,19 @@ function bindTvControls(){
  if(tv){
   tv.onclick=()=>{
    if(C&&(C.phase==='cook'||C.phase==='pay'))return;
+   if(!tvOn)setTvPower(true);
    ytPopOpen=!ytPopOpen;
    if(ytPopOpen){renderYtPop();$('ytPop').classList.add('on')}
    else if($('ytPop'))$('ytPop').classList.remove('on');
    syncTvState();
   };
  }
- if($('tvPowerBtn'))$('tvPowerBtn').onclick=e=>{e.stopPropagation();tvOn=!tvOn;if(!tvOn){ytPopOpen=false;if($('ytPop'))$('ytPop').classList.remove('on')}else if(ytPopOpen)renderYtPop();syncTvState()};
- if($('tvMuteBtn'))$('tvMuteBtn').onclick=e=>{e.stopPropagation();tvMuted=!tvMuted;if(ytPopOpen)renderYtPop();syncTvState()};
- if($('tvOpenBtn'))$('tvOpenBtn').onclick=e=>{e.stopPropagation();if(C&&(C.phase==='cook'||C.phase==='pay'))return;ytPopOpen=true;renderYtPop();$('ytPop').classList.add('on');syncTvState()};
+ if($('tvPowerBtn'))$('tvPowerBtn').onclick=e=>{e.stopPropagation();setTvPower(!tvOn,true)};
+ if($('tvMuteBtn'))$('tvMuteBtn').onclick=e=>{e.stopPropagation();tvMuted=!tvMuted;activeYtKey='';syncTvState();if(ytPopOpen)renderYtPop()};
+ if($('tvOpenBtn'))$('tvOpenBtn').onclick=e=>{e.stopPropagation();if(C&&(C.phase==='cook'||C.phase==='pay'))return;setTvPower(true);ytPopOpen=true;renderYtPop();$('ytPop').classList.add('on');syncTvState()};
  if($('ytPill'))$('ytPill').onclick=()=>{
   if(C&&(C.phase==='cook'||C.phase==='pay'))return;
+  setTvPower(true);
   ytPopOpen=!ytPopOpen;
   if(ytPopOpen){renderYtPop();$('ytPop').classList.add('on')}
   else if($('ytPop'))$('ytPop').classList.remove('on');
@@ -755,13 +897,13 @@ function renderIntroOverlay(){
  $('startIntroBtn').onclick=()=>{
   introShown=true;
   stopSpeech();
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();startBgm();}catch(e){}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!tvOn)startBgm();}catch(e){}
   beep(780,.14);
   ov.remove();
  };
 }
 
-function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
+function title(){stop();activeYtKey='';stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
 <div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${bgmOn?`🎵 ${CHEERFUL_TRACKS[bgmTrackIdx].name}`:'🔇 Music Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
@@ -780,7 +922,7 @@ function startDay(){
  next();
  if(collected>0&&$('hudSales'))$('hudSales').textContent=day.sales;
 }
-function next(){stop();if(day.n>=day.max)return endDay();day.n++;
+function next(){stop();activeYtKey='';if(day.n>=day.max)return endDay();day.n++;
  if(day.n===3)substituteOn=!substituteOn;
  const roll=Math.random();
  const mode=day.n>1 && roll<.18 ? 'scam' : day.n>1 && roll<.36 ? 'gossip' : 'order';
@@ -839,6 +981,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  $('sabawBtn').onclick=()=>{C.sabaw=!C.sabaw;syncTrayButtons();refreshTray();beep(580)};
  $('kwadernoBtn').onclick=()=>{renderKwaderno();$('kwadernoPop').classList.toggle('on');beep(520)};
  bindTvControls();
+ if(tvOn){stopBgm();if(ytPopOpen){renderYtPop();$('ytPop').classList.add('on')}}
  bindJunkRack();
  syncTrayButtons();
  syncTambayBubbles();
