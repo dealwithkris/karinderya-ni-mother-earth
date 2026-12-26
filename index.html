@@ -25,8 +25,13 @@ button:disabled{opacity:.45}
 .sales-box{background:#2e8b4e;color:#e8ffcf;border:3px solid #1d5c33;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
 
 /* Tambay bystanders along the street */
-.tambay{position:absolute;top:40px;z-index:1;cursor:pointer;opacity:.92;transition:transform .2s;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.tambay{position:absolute;top:40px;z-index:1;cursor:pointer;opacity:.96;transition:transform .2s;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 .tambay:hover{transform:translateY(-3px) scale(1.03);opacity:1}
+.tb-mini{position:absolute;top:24px;max-width:132px;background:#fffdf4;border:2px solid #6b4a2f;border-radius:9px;padding:2px 6px;font-size:9.5px;font-weight:bold;line-height:1.12;color:#4a2f1f;z-index:3;pointer-events:none;box-shadow:0 2px 0 rgba(0,0,0,.16);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tambayBubble{position:absolute;right:14px;top:42px;width:265px;background:#fffdf4;border:3px solid #6b4a2f;border-radius:14px;padding:7px 10px;z-index:7;display:none;flex-direction:column;gap:5px;box-shadow:0 4px 0 rgba(0,0,0,.22);font-size:12px;line-height:1.25}
+#tambayBubble.on{display:flex}
+#tambayBubble .tb-acts{display:flex;gap:6px;justify-content:flex-end}
+#tambayBubble button{padding:2px 8px;font-size:11px;border-radius:9px;box-shadow:0 2px 0 #6b4a2f}
 
 /* Counter & panel with Order List & Rice right beside ulam */
 #counterFrame{position:absolute;left:10px;top:138px;width:1004px;height:224px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:6px;display:flex;gap:6px;z-index:2}
@@ -127,11 +132,27 @@ const EXTRA=[
  {n:'Leche Flan',p:25,k:'leche'},
  {n:'Buko Pie',p:30,k:'buko_pie'}
 ];
-const NAMES=['Aling Nena','Mang Isko','Bea','Jun-Jun','Ate Luz','Lolo Ben','Teacher May','Kuya Rodel','Lola Sita','Carlo'];
+const CUSTOMERS=[
+ {name:'Bunso Leo',role:'Kid',age:'kid',greet:'Ate/Nanay, pinabili po ako ni Mama ng'},
+ {name:'Maya',role:'School Kid',age:'kid',greet:'Po! Pabili po ng'},
+ {name:'Lolo Ben',role:'Senior Citizen',age:'senior',greet:'Hija, masarap ba ngayon ang'},
+ {name:'Lola Sita',role:'Senior Citizen',age:'senior',greet:'Apo, paki-balot nga ng'},
+ {name:'Mang Isko',role:'Tricycle Driver',age:'worker',greet:'Nay, pang-biyahe lang—'},
+ {name:'Ate Luz',role:'Market Vendor',age:'vendor',greet:'Sis, break muna sa pwesto: '},
+ {name:'Teacher May',role:'Teacher',age:'pro',greet:'Good morning po! May'},
+ {name:'Carlo',role:'Delivery Rider',age:'rider',greet:'Boss, mabilisang kuha lang ng'}
+];
 const TAMBAY=[
- {name:'Kanto Boy Totoy',lines:['Pre, mabango ulam ni Mother Earth!','Wala munang ambag, nakikisilong lang 😅','May natira pa bang sabaw diyan?']},
- {name:'Tito Ding',lines:['Kape muna habang naghihintay ng jeep.','Baka humina benta pag di ngumiti si Nanay!','Pahiram nga lighter, char!']},
- {name:'Nene Tambay',lines:['Ang init sa kalsada, sarap ng malamig na Coke.','Kita mo yun? Dumaan na naman si crush.']}
+ {
+  name:'Kanto Boy Totoy',
+  lines:['Pre, mabango ulam ni Mother Earth!','Wala munang ambag, nakikisilong lang 😅','May natira pa bang sabaw diyan?'],
+  replies:['Hala ka Totoy, hindi libre ang amoy—bumili ka rin! 😂','Sige, silong lang pero wag harangan ang daan.','Sabaw lang? Mag-kanin ka muna!']
+ },
+ {
+  name:'Tito Ding',
+  lines:['Kape muna habang naghihintay ng jeep.','Baka humina benta pag di ngumiti si Nanay!','Pahiram nga lighter, char!'],
+  replies:['Ngiti palagi Tito, basta may pambayad sa kape! ☕','Walang lighter dito, kalan lang!']
+ }
 ];
 const CHISMIS=[
  {name:'Mareng Tessie',lines:['Hoy Mare! Narinig mo ba yung kapitbahay sa kanto?','Nag-away daw sila kagabi dahil sa ₱50 sukli!','Sabi ko na nga ba, di nagbabayad ng utang yun.'],reply:'Ay naku Mare, wag mo ko idamay sa chismis—may nagluluto pa! 😂'},
@@ -221,8 +242,28 @@ function extraSVG(k){
 
 function face(y){return `<circle cx="62" cy="${y}" r="4" fill="#3a2418"/><circle cx="98" cy="${y}" r="4" fill="#3a2418"/><ellipse cx="52" cy="${y+12}" rx="8" ry="5" fill="#f28c8c" opacity=".6"/><ellipse cx="108" cy="${y+12}" rx="8" ry="5" fill="#f28c8c" opacity=".6"/><path d="M70 ${y+12}q10 11 20 0" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>`}
 function mother(){return `<svg width="130" height="150" viewBox="0 0 160 210"><path d="M25 90Q10 20 80 18T135 90Q150 130 118 135H42Q10 130 25 90" fill="#4d2f22"/><path d="M40 210Q40 128 80 128T120 210Z" fill="#4e9d57"/><circle cx="80" cy="85" r="47" fill="#c98e65"/>${face(88)}</svg>`}
-function person(l,w=128,h=118){return `<svg width="${w}" height="${h}" viewBox="0 0 160 155"><path d="M38 155Q38 108 80 108T122 155Z" fill="${l.shirt}" stroke="#5a3320" stroke-width="3"/><circle cx="80" cy="72" r="44" fill="${l.skin}" stroke="#5a3320" stroke-width="3"/><path d="M36 68Q36 22 80 26T124 68Q102 44 80 48T36 68" fill="${l.hair}"/>${face(76)}${l.glass?'<g fill="none" stroke="#333" stroke-width="3"><circle cx="62" cy="76" r="10"/><circle cx="98" cy="76" r="10"/><path d="M72 76h16"/></g>':''}</svg>`}
-const look=()=>({skin:pick(['#f1c9a0','#dca77a','#b97f55','#9c6844']),hair:pick(['#2d1c14','#5b3621','#8a8a8a','#1f2230']),shirt:pick(['#f08a7e','#7cb8e8','#b79ae0','#ffcf5c','#6fc6b2']),style:Math.random()*4|0,glass:Math.random()<.25});
+function person(l,w=128,h=118){
+ const isKid=l.age==='kid', isSenior=l.age==='senior';
+ const hair=isSenior?'#cfd4dc':l.hair;
+ const cap=isKid?`<path d="M38 56Q80 14 122 56Z" fill="#f2b84b" stroke="#5a3320" stroke-width="3"/>`:'';
+ const glasses=(l.glass||isSenior)?'<g fill="none" stroke="#333" stroke-width="3"><circle cx="62" cy="76" r="10"/><circle cx="98" cy="76" r="10"/><path d="M72 76h16"/></g>':'';
+ const yOff=isKid?16:0;
+ return `<svg width="${w}" height="${h}" viewBox="0 0 160 155">
+  <g transform="translate(0,${yOff}) scale(${isKid?.88:1})">
+   <path d="M38 155Q38 108 80 108T122 155Z" fill="${l.shirt}" stroke="#5a3320" stroke-width="3"/>
+   <circle cx="80" cy="72" r="44" fill="${l.skin}" stroke="#5a3320" stroke-width="3"/>
+   <path d="M36 68Q36 22 80 26T124 68Q102 44 80 48T36 68" fill="${hair}"/>
+   ${cap}${face(76)}${glasses}
+  </g>
+ </svg>`;
+}
+const look=(age='adult')=>({
+ age,
+ skin:pick(['#f1c9a0','#dca77a','#b97f55','#9c6844']),
+ hair:pick(['#2d1c14','#5b3621','#8a8a8a','#1f2230']),
+ shirt:pick(['#f08a7e','#7cb8e8','#b79ae0','#ffcf5c','#6fc6b2']),
+ glass:age==='senior'||Math.random()<.25
+});
 
 function scenery(){
  return `<svg class="abs" width="1024" height="472" viewBox="0 0 1024 472">
@@ -235,11 +276,19 @@ function scenery(){
 }
 
 function tambayHTML(){
- const left=TAMBAY[0], right=TAMBAY[1];
  return `
-  <div class="tambay" id="tbL" style="left:754px" title="Tap tambay">${person({skin:'#dca77a',hair:'#1f2230',shirt:'#5d8aa8',glass:false},76,72)}</div>
-  <div class="tambay" id="tbR" style="left:822px" title="Tap tambay">${person({skin:'#b97f55',hair:'#5b3621',shirt:'#d9825b',glass:true},76,72)}</div>
+  <div class="tb-mini" id="tbBubbleL" style="left:748px"></div>
+  <div class="tambay" id="tbL" style="left:754px" title="Tap tambay">${person({age:'adult',skin:'#dca77a',hair:'#1f2230',shirt:'#5d8aa8',glass:false},76,72)}</div>
+  <div class="tb-mini" id="tbBubbleR" style="left:878px"></div>
+  <div class="tambay" id="tbR" style="left:886px" title="Tap tambay">${person({age:'senior',skin:'#b97f55',hair:'#5b3621',shirt:'#d9825b',glass:true},76,72)}</div>
+  <div id="tambayBubble"></div>
  `;
+}
+
+function syncTambayBubbles(){
+ const l=$('tbBubbleL'), r=$('tbBubbleR');
+ if(l)l.textContent=`Totoy: "${pick(TAMBAY[0].lines)}"`;
+ if(r)r.textContent=`Ding: "${pick(TAMBAY[1].lines)}"`;
 }
 
 function rackItemHTML(name,svg){
@@ -312,6 +361,17 @@ let day, raf=null, C;
 const stop=()=>cancelAnimationFrame(raf);
 const menu=()=>DISH.slice(0,Math.min(DISH.length,6+save.day));
 
+function openTambayBubble(idx){
+ const t=TAMBAY[idx], tb=$('tambayBubble');
+ if(!t||!tb)return;
+ const line=pick(t.lines), reply=pick(t.replies);
+ tb.innerHTML=`<div><b style="color:#8a5a2b">${t.name}:</b> "${line}"</div><div id="tbReply" style="color:#2f7a3b;font-size:11px"></div><div class="tb-acts"><button class="go" id="tbAns">Sagutin</button><button id="tbCls">Close</button></div>`;
+ tb.classList.add('on');
+ beep(470,.08);
+ $('tbAns').onclick=()=>{beep(680,.1);$('tbReply').textContent=`Mother Earth: "${reply}"`};
+ $('tbCls').onclick=()=>tb.classList.remove('on');
+}
+
 function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
@@ -325,11 +385,20 @@ function startDay(){day={n:0,max:6,sales:0,served:0,lost:0};next()}
 function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  const roll=Math.random();
  const mode=day.n>1 && roll<.22 ? 'scam' : day.n>1 && roll<.42 ? 'gossip' : 'order';
- const wants=shuffle(menu()).slice(0,save.day>2&&Math.random()<.4?2:1).map(d=>d.n).concat('Kanin');
+ const profile=pick(CUSTOMERS);
+ const dishCount=profile.age==='kid'?1:(save.day>2&&Math.random()<.4?2:1);
+ const wants=shuffle(menu()).slice(0,dishCount).map(d=>d.n);
+ if(profile.age!=='kid'||Math.random()<.4)wants.push('Kanin');
  if(Math.random()<.6)wants.push(pick(SODAS).n);
  const scam=pick(SCAMMERS);
  const gossip=pick(CHISMIS);
- C={name:mode==='scam'?scam.name:mode==='gossip'?gossip.name:pick(NAMES),look:look(),wants,sel:[],cooked:0,tray:[],mistakes:0,phase:mode,scam,gossip,gossipIdx:0};
+ C={
+  name:mode==='scam'?scam.name:mode==='gossip'?gossip.name:profile.name,
+  role:mode==='order'?profile.role:(mode==='gossip'?'Chismis Neighbor':'Budol Visitor'),
+  greet:profile.greet,
+  look:look(mode==='order'?profile.age:(mode==='gossip'?'senior':'adult')),
+  wants,sel:[],cooked:0,tray:[],mistakes:0,phase:mode,scam,gossip,gossipIdx:0
+ };
  stage.innerHTML=scenery()+tambayHTML()+`
  <div class="abs" id="hud">
   <button id="quit" style="padding:2px 10px">🏠 Mesa</button>
@@ -351,15 +420,16 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  <div id="calcPop"></div>`;
  $('quit').onclick=title;
  $('kusinaBtn').onclick=()=>say('Kusina trays are ready right on the counter!');
- if($('tbL'))$('tbL').onclick=()=>{const t=TAMBAY[0];say(`<span style="color:#8a5a2b">[Tambay]</span> ${t.name}: "${pick(t.lines)}"`);beep(460,.08)};
- if($('tbR'))$('tbR').onclick=()=>{const t=TAMBAY[1];say(`<span style="color:#8a5a2b">[Tambay]</span> ${t.name}: "${pick(t.lines)}"`);beep(490,.08)};
+ if($('tbL'))$('tbL').onclick=()=>openTambayBubble(0);
+ if($('tbR'))$('tbR').onclick=()=>openTambayBubble(1);
+ syncTambayBubbles();
  renderOrderList();
  setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);
  if(mode==='scam')scamStep();
  else if(mode==='gossip')gossipStep();
  else orderStep();
 }
-const say=t=>$('bubble').innerHTML=`<span style="color:#2f7a3b">${C.name}</span><br>${t}`;
+const say=t=>$('bubble').innerHTML=`<span style="color:#2f7a3b">${C.name}</span> <span style="font-size:11px;background:#f4d9a6;border:1.5px solid #6b4a2f;border-radius:99px;padding:0 7px;color:#4a2f1f">${C.role}</span><br>${t}`;
 function head(title){
  $('panel').innerHTML=`<div style="width:100%;display:flex;justify-content:center;align-items:center"><h2>${title}</h2></div>`;
 }
@@ -445,7 +515,7 @@ function scamStep(){
  $('abotBtn').onclick=()=>$('rejectScam').click();
 }
 
-function orderStep(){C.phase='order';renderOrderList();say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
+function orderStep(){C.phase='order';renderOrderList();say(`${C.greet} <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
  const dishes=menu().map(d=>d.n);
  add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
  const rice=$('riceStation');
