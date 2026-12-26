@@ -33,7 +33,7 @@ button:disabled{opacity:.45}
 #tambayBubble .tb-acts{display:flex;gap:6px;justify-content:flex-end}
 #tambayBubble button{padding:2px 8px;font-size:11px;border-radius:9px;box-shadow:0 2px 0 #6b4a2f}
 
-/* Counter & panel with Order List & Rice right beside ulam */
+/* Counter & panel with Order List right beside ulam */
 #counterFrame{position:absolute;left:10px;top:138px;width:1004px;height:224px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:6px;display:flex;gap:6px;z-index:2}
 #panel{position:relative;flex:1;min-width:0;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:4px 8px;display:flex;flex-direction:column;gap:2px;align-items:center;overflow:hidden}
 #orderList{width:150px;height:100%;background:#fff9ea;border:3px solid #6b4a2f;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;flex:none;overflow:hidden;box-shadow:inset 0 0 0 2px #f2dfc0}
@@ -42,9 +42,6 @@ button:disabled{opacity:.45}
 .order-row{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;font-weight:bold;background:#fff;border:1.5px solid #d5bc96;border-radius:7px;padding:3px 5px;line-height:1.05}
 .order-row.done{background:#d9f5d6;border-color:#4b9a46;color:#205c27}
 .order-total{font-size:11.5px;font-weight:bold;text-align:right;color:#2f7a3b;border-top:2px solid #c8a97e;padding-top:3px}
-#riceStation{width:116px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:12.5px;padding:5px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
-#riceStation.on{background:#c6ee9f;outline:4px solid #3f8f3a}
-#riceStation:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 
 /* Bottom bar */
 #bottomBar{position:absolute;left:10px;top:368px;width:1004px;height:96px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:5px 10px;display:flex;align-items:center;gap:8px;z-index:5}
@@ -56,6 +53,9 @@ button:disabled{opacity:.45}
 .rack-item:active{transform:translateY(1px);box-shadow:none}
 .rack-item.on{background:#c6ee9f;outline:2.5px solid #3f8f3a}
 #pinkTray{flex:0 0 28%;width:28%;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:12px;line-height:1.15;overflow:hidden}
+#trayRice{width:84px;height:80px;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:bold;font-size:10.5px;line-height:1.05;padding:3px 4px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
+#trayRice.on{background:#c6ee9f;outline:3px solid #3f8f3a}
+#trayRice:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 .tray-act{border-radius:10px;padding:3px 10px;font-size:12px;box-shadow:0 2px 0 #6b4a2f}
 .tray-act.on{background:#c6ee9f;outline:3px solid #3f8f3a}
 
@@ -507,6 +507,7 @@ function bottomBarHTML(trayText='🍃 Pink Tray · Tap items to serve',extraBtn=
  return `<div id="bottomBar">
   ${bottleRackHTML()}
   <div id="pinkTray">${trayText}</div>
+  <button type="button" id="trayRice" title="Tap to add Kanin ₱15">${extraSVG('rice').replace('width="88" height="62"','width="58" height="40"')}<span>Kanin ₱15</span></button>
   <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;gap:10px">
    <div style="display:flex;flex-direction:column;gap:4px">
     <button type="button" class="tray-act" id="supotBtn">Supot</button>
@@ -729,7 +730,6 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  <div id="counterFrame">
   <div id="orderList"></div>
   <div class="abs" id="panel"></div>
-  <button type="button" id="riceStation">${extraSVG('rice')}<div>Kanin ₱15</div><div style="font-size:11px;color:#6b4a2f">Tap to add</div></button>
  </div>
  ${bottomBarHTML()}
  <div id="kwadernoPop"></div>
@@ -854,7 +854,7 @@ function orderStep(){
  head('📝 Take the order');
  const dishes=menu().map(d=>d.n);
  add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
- const rice=$('riceStation');
+ const rice=$('trayRice');
  syncRice(C.sel,rice);
  if(rice)rice.onclick=()=>{toggle(C.sel,'Kanin');syncRice(C.sel,rice);renderOrderList();beep(520)};
  dishes.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');syncJunkRack();renderOrderList();beep(520)});
@@ -878,7 +878,7 @@ function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
 function serveStep(){C.phase='serve';renderOrderList();syncJunkRack();cancelAnimationFrame(raf);say(C.takeOut?'It smells so good! Pakilagay sa Supot ha.':'It smells so good!');head('🍽️ Serve the order');
  const dishes=menu().map(d=>d.n);
  add(cards(dishes,'s')+sodaStrip(SODAS,'s'));
- const rice=$('riceStation');
+ const rice=$('trayRice');
  syncRice(C.tray,rice);
  refreshTray();
  if(rice)rice.onclick=()=>{toggle(C.tray,'Kanin');syncRice(C.tray,rice);refreshTray();renderOrderList();beep(520)};
