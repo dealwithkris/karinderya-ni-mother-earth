@@ -14,6 +14,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 button:disabled{opacity:.45}
 .go{background:#34a853;color:#fff;border-color:#1f6e34;box-shadow:0 3px 0 #1f6e34}
 .warm{background:#ffc65c}
+.warn{background:#e5533d;color:#fff;border-color:#8e2416;box-shadow:0 3px 0 #8e2416}
 .abs{position:absolute}
 
 /* Top street & HUD bar */
@@ -22,6 +23,10 @@ button:disabled{opacity:.45}
 .pill{background:#fff6dc;border:3px solid #6b4a2f;border-radius:99px;padding:2px 11px;font-weight:bold;font-size:13px}
 .clock-box{background:#3b3e45;color:#fff;border:3px solid #222;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
 .sales-box{background:#2e8b4e;color:#e8ffcf;border:3px solid #1d5c33;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
+
+/* Tambay bystanders along the street */
+.tambay{position:absolute;top:40px;z-index:1;cursor:pointer;opacity:.92;transition:transform .2s;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.tambay:hover{transform:translateY(-3px) scale(1.03);opacity:1}
 
 /* Counter & panel with Order List & Rice right beside ulam */
 #counterFrame{position:absolute;left:10px;top:138px;width:1004px;height:224px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:6px;display:flex;gap:6px;z-index:2}
@@ -123,6 +128,19 @@ const EXTRA=[
  {n:'Buko Pie',p:30,k:'buko_pie'}
 ];
 const NAMES=['Aling Nena','Mang Isko','Bea','Jun-Jun','Ate Luz','Lolo Ben','Teacher May','Kuya Rodel','Lola Sita','Carlo'];
+const TAMBAY=[
+ {name:'Kanto Boy Totoy',lines:['Pre, mabango ulam ni Mother Earth!','Wala munang ambag, nakikisilong lang 😅','May natira pa bang sabaw diyan?']},
+ {name:'Tito Ding',lines:['Kape muna habang naghihintay ng jeep.','Baka humina benta pag di ngumiti si Nanay!','Pahiram nga lighter, char!']},
+ {name:'Nene Tambay',lines:['Ang init sa kalsada, sarap ng malamig na Coke.','Kita mo yun? Dumaan na naman si crush.']}
+];
+const CHISMIS=[
+ {name:'Mareng Tessie',lines:['Hoy Mare! Narinig mo ba yung kapitbahay sa kanto?','Nag-away daw sila kagabi dahil sa ₱50 sukli!','Sabi ko na nga ba, di nagbabayad ng utang yun.'],reply:'Ay naku Mare, wag mo ko idamay sa chismis—may nagluluto pa! 😂'},
+ {name:'Tita Marites',lines:['Psst! May bagong lipat daw sa dulo ng eskinita.','Naka-motor pa pero nangungutang ng Adobo!','Ingat ka diyan, baka budol-budol.'],reply:'Salamat sa heads-up Tita! Mataas na radar ko ngayon. 😉'}
+];
+const SCAMMERS=[
+ {name:'Kuya "VIP" Budol',pitch:'"Ma\'am, nag-GCash na ko—screenshot lang ito, pa-abot ng ₱500 cash sukli at 2 Lechon Kawali!"',clue:'Fake screenshot / cash-out scam',loss:120,reward:50},
+ {name:'Manong Pabili',pitch:'"Ate, pautang muna ng ₱300 load at ulam, bukas ko bayaran doble—promise may proyekto ako!"',clue:'Utang-lure / never pays back',loss:100,reward:45}
+];
 const UPS=[{k:'time',n:'🕰️ Wall clock',d:'Relaxed kitchen vibe',p:250},{k:'pot',n:'🍲 Clay pot',d:'Wider cooking zone',p:300},{k:'tip',n:'🫙 Tip jar',d:'Bigger tips',p:350}];
 
 let save={day:1,coins:0,time:0,pot:0,tip:0};
@@ -203,7 +221,7 @@ function extraSVG(k){
 
 function face(y){return `<circle cx="62" cy="${y}" r="4" fill="#3a2418"/><circle cx="98" cy="${y}" r="4" fill="#3a2418"/><ellipse cx="52" cy="${y+12}" rx="8" ry="5" fill="#f28c8c" opacity=".6"/><ellipse cx="108" cy="${y+12}" rx="8" ry="5" fill="#f28c8c" opacity=".6"/><path d="M70 ${y+12}q10 11 20 0" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>`}
 function mother(){return `<svg width="130" height="150" viewBox="0 0 160 210"><path d="M25 90Q10 20 80 18T135 90Q150 130 118 135H42Q10 130 25 90" fill="#4d2f22"/><path d="M40 210Q40 128 80 128T120 210Z" fill="#4e9d57"/><circle cx="80" cy="85" r="47" fill="#c98e65"/>${face(88)}</svg>`}
-function person(l){return `<svg width="128" height="118" viewBox="0 0 160 155"><path d="M38 155Q38 108 80 108T122 155Z" fill="${l.shirt}" stroke="#5a3320" stroke-width="3"/><circle cx="80" cy="72" r="44" fill="${l.skin}" stroke="#5a3320" stroke-width="3"/><path d="M36 68Q36 22 80 26T124 68Q102 44 80 48T36 68" fill="${l.hair}"/>${face(76)}${l.glass?'<g fill="none" stroke="#333" stroke-width="3"><circle cx="62" cy="76" r="10"/><circle cx="98" cy="76" r="10"/><path d="M72 76h16"/></g>':''}</svg>`}
+function person(l,w=128,h=118){return `<svg width="${w}" height="${h}" viewBox="0 0 160 155"><path d="M38 155Q38 108 80 108T122 155Z" fill="${l.shirt}" stroke="#5a3320" stroke-width="3"/><circle cx="80" cy="72" r="44" fill="${l.skin}" stroke="#5a3320" stroke-width="3"/><path d="M36 68Q36 22 80 26T124 68Q102 44 80 48T36 68" fill="${l.hair}"/>${face(76)}${l.glass?'<g fill="none" stroke="#333" stroke-width="3"><circle cx="62" cy="76" r="10"/><circle cx="98" cy="76" r="10"/><path d="M72 76h16"/></g>':''}</svg>`}
 const look=()=>({skin:pick(['#f1c9a0','#dca77a','#b97f55','#9c6844']),hair:pick(['#2d1c14','#5b3621','#8a8a8a','#1f2230']),shirt:pick(['#f08a7e','#7cb8e8','#b79ae0','#ffcf5c','#6fc6b2']),style:Math.random()*4|0,glass:Math.random()<.25});
 
 function scenery(){
@@ -214,6 +232,14 @@ function scenery(){
   <rect width="1024" height="22" fill="#c99b52" stroke="#5c3d22" stroke-width="3"/>
   <rect x="0" y="136" width="1024" height="336" fill="#8f5a32"/>
  </svg>`;
+}
+
+function tambayHTML(){
+ const left=TAMBAY[0], right=TAMBAY[1];
+ return `
+  <div class="tambay" id="tbL" style="left:754px" title="Tap tambay">${person({skin:'#dca77a',hair:'#1f2230',shirt:'#5d8aa8',glass:false},76,72)}</div>
+  <div class="tambay" id="tbR" style="left:822px" title="Tap tambay">${person({skin:'#b97f55',hair:'#5b3621',shirt:'#d9825b',glass:true},76,72)}</div>
+ `;
 }
 
 function rackItemHTML(name,svg){
@@ -291,16 +317,20 @@ function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</di
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
 <div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
  $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how}
-function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> use 🧮 Calc if needed and give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
+function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> watch out for budol scammers, use 🧮 Calc & give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
 function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="pill">🪙 ₱${save.coins}</div>${UPS.map(u=>`<button id="u_${u.k}" style="width:460px" ${save[u.k]||save.coins<u.p?'disabled':''}>${u.n} · ${u.d} · ${save[u.k]?'Owned ✔':'₱'+u.p}</button>`).join('')}<button class="go" id="b">Back</button></div>`;
  UPS.forEach(u=>$('u_'+u.k).onclick=()=>{save.coins-=u.p;save[u.k]=1;store();beep(880);shop()});$('b').onclick=title}
 
 function startDay(){day={n:0,max:6,sales:0,served:0,lost:0};next()}
 function next(){stop();if(day.n>=day.max)return endDay();day.n++;
+ const roll=Math.random();
+ const mode=day.n>1 && roll<.22 ? 'scam' : day.n>1 && roll<.42 ? 'gossip' : 'order';
  const wants=shuffle(menu()).slice(0,save.day>2&&Math.random()<.4?2:1).map(d=>d.n).concat('Kanin');
  if(Math.random()<.6)wants.push(pick(SODAS).n);
- C={name:pick(NAMES),look:look(),wants,sel:[],cooked:0,tray:[],mistakes:0,phase:'order'};
- stage.innerHTML=scenery()+`
+ const scam=pick(SCAMMERS);
+ const gossip=pick(CHISMIS);
+ C={name:mode==='scam'?scam.name:mode==='gossip'?gossip.name:pick(NAMES),look:look(),wants,sel:[],cooked:0,tray:[],mistakes:0,phase:mode,scam,gossip,gossipIdx:0};
+ stage.innerHTML=scenery()+tambayHTML()+`
  <div class="abs" id="hud">
   <button id="quit" style="padding:2px 10px">🏠 Mesa</button>
   <span class="pill">📅 Day ${save.day}</span>
@@ -321,9 +351,13 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  <div id="calcPop"></div>`;
  $('quit').onclick=title;
  $('kusinaBtn').onclick=()=>say('Kusina trays are ready right on the counter!');
+ if($('tbL'))$('tbL').onclick=()=>{const t=TAMBAY[0];say(`<span style="color:#8a5a2b">[Tambay]</span> ${t.name}: "${pick(t.lines)}"`);beep(460,.08)};
+ if($('tbR'))$('tbR').onclick=()=>{const t=TAMBAY[1];say(`<span style="color:#8a5a2b">[Tambay]</span> ${t.name}: "${pick(t.lines)}"`);beep(490,.08)};
  renderOrderList();
  setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);
- orderStep();
+ if(mode==='scam')scamStep();
+ else if(mode==='gossip')gossipStep();
+ else orderStep();
 }
 const say=t=>$('bubble').innerHTML=`<span style="color:#2f7a3b">${C.name}</span><br>${t}`;
 function head(title){
@@ -341,6 +375,14 @@ const syncRice=(arr,station)=>{if(!station)return;station.classList.toggle('on',
 
 function renderOrderList(){
  const box=$('orderList');if(!box||!C)return;
+ if(C.phase==='scam'){
+  box.innerHTML=`<div class="order-head">🚨 Budol Alert</div><div class="order-items"><div class="order-row"><span>⚠️ ${C.scam.clue}</span></div></div><div class="order-total">Careful!</div>`;
+  return;
+ }
+ if(C.phase==='gossip'){
+  box.innerHTML=`<div class="order-head">💬 Chismis</div><div class="order-items"><div class="order-row"><span>🗣️ Kwentuhan muna</span></div></div><div class="order-total">Libre!</div>`;
+  return;
+ }
  const todoDishes=C.wants.filter(n=>DISH.some(d=>d.n==n));
  const total=C.wants.reduce((s,n)=>s+price(n),0);
  const rows=C.wants.map((n)=>{
@@ -353,6 +395,54 @@ function renderOrderList(){
   return `<div class="order-row${done?' done':''}"><span>${mark} ${n}</span><span>₱${price(n)}</span></div>`;
  }).join('');
  box.innerHTML=`<div class="order-head">📋 Order · ${C.name.split(' ')[0]}</div><div class="order-items">${rows}</div><div class="order-total">Total: ₱${total}</div>`;
+}
+
+function gossipStep(){
+ C.phase='gossip';renderOrderList();
+ const line=C.gossip.lines[C.gossipIdx]||C.gossip.lines[0];
+ say(`${line} <span style="color:#6b4a2f">(Chismis time!)</span>`);
+ head('💬 Kwentuhan sa Karinderya');
+ add(`<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;flex:1">
+  <div style="font-size:14px;background:#fff6dc;border:2px solid #6b4a2f;border-radius:12px;padding:8px 14px;max-width:520px;text-align:center">
+   <b>Mother Earth:</b> "${C.gossip.reply}"
+  </div>
+  <div style="display:flex;gap:10px">
+   <button class="warm" id="moreGossip">🗣️ Sabayan sa chismis</button>
+   <button class="go" id="nextGossip">Tapos na chismis →</button>
+  </div>
+ </div>`);
+ $('moreGossip').onclick=()=>{C.gossipIdx=(C.gossipIdx+1)%C.gossip.lines.length;beep(640,.08);gossipStep()};
+ $('nextGossip').onclick=()=>{beep(780,.12);next()};
+ $('abotBtn').onclick=()=>$('nextGossip').click();
+}
+
+function scamStep(){
+ C.phase='scam';renderOrderList();
+ say(`${C.scam.pitch} <span style="color:#b81d24">(Budol?)</span>`);
+ head('🚨 Scam / Budol Check');
+ add(`<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;flex:1">
+  <div style="font-size:13px;background:#ffe9e4;border:2px solid #b81d24;border-radius:12px;padding:8px 14px;max-width:540px;text-align:center">
+   <b>Red Flag:</b> ${C.scam.clue}. Do you fall for the lure or call them out?
+  </div>
+  <div style="display:flex;gap:12px">
+   <button class="warn" id="rejectScam">🛑 Hindi pwede! Palayasin</button>
+   <button class="warm" id="fallScam">💸 Sige na nga, abutan</button>
+  </div>
+ </div>`);
+ $('rejectScam').onclick=()=>{
+  beep(960,.25);save.coins+=C.scam.reward;day.sales+=C.scam.reward;day.served++;store();
+  if($('hudSales'))$('hudSales').textContent=day.sales;
+  say('Hala, bistado! Alis na nga ako! 🏃');
+  $('panel').innerHTML=`<h2 style="margin-top:34px">🛡️ Budol Dodged!</h2><h2>Saved ₱${C.scam.loss} + Bonus ₱${C.scam.reward}</h2><button class="go" id="n">Next customer</button>`;
+  $('n').onclick=next;
+ };
+ $('fallScam').onclick=()=>{
+  beep(170,.35);save.coins=Math.max(0,save.coins-C.scam.loss);day.lost++;store();
+  say('Haha salamat sa libre! Bye! 😈');
+  $('panel').innerHTML=`<h2 style="margin-top:34px">💸 Na-budol!</h2><h2>Lost ₱${C.scam.loss} — double-check next time!</h2><button class="go" id="n">Next customer</button>`;
+  $('n').onclick=next;
+ };
+ $('abotBtn').onclick=()=>$('rejectScam').click();
 }
 
 function orderStep(){C.phase='order';renderOrderList();say(`Hello po! May I have <u>${C.wants.join('</u>, <u>')}</u>?`);head('📝 Take the order');
