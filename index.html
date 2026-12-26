@@ -48,14 +48,14 @@ button:disabled{opacity:.45}
 
 /* Bottom bar */
 #bottomBar{position:absolute;left:10px;top:368px;width:1004px;height:96px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:5px 10px;display:flex;align-items:center;gap:8px;z-index:5}
-#bottleRack{display:flex;gap:6px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 6px;height:84px;width:300px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
+#bottleRack{display:flex;gap:6px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 6px;height:84px;width:240px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
 .rack-group{display:flex;flex-direction:column;gap:2px;height:100%;flex:1 1 auto;padding:0 4px;min-width:0}
 .rack-title{font-size:9px;font-weight:bold;text-transform:uppercase;color:#6b4a2f;letter-spacing:.3px}
 .rack-row{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:2px}
 .rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap;background:transparent;border:none;box-shadow:none;padding:2px 4px;border-radius:8px}
 .rack-item:active{transform:translateY(1px);box-shadow:none}
 .rack-item.on{background:#c6ee9f;outline:2.5px solid #3f8f3a}
-#pinkTray{flex:1;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
+#pinkTray{flex:0 0 28%;width:28%;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:12px;line-height:1.15;overflow:hidden}
 .tray-act{border-radius:10px;padding:3px 10px;font-size:12px;box-shadow:0 2px 0 #6b4a2f}
 .tray-act.on{background:#c6ee9f;outline:3px solid #3f8f3a}
 
@@ -507,13 +507,15 @@ function bottomBarHTML(trayText='🍃 Pink Tray · Tap items to serve',extraBtn=
  return `<div id="bottomBar">
   ${bottleRackHTML()}
   <div id="pinkTray">${trayText}</div>
-  <div style="display:flex;flex-direction:column;gap:4px">
-   <button type="button" class="tray-act" id="supotBtn">Supot</button>
-   <button type="button" class="tray-act" id="sabawBtn">Sabaw</button>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
-   <button type="button" class="tray-act" id="kwadernoBtn">Kwaderno</button>
-   <div style="display:flex;gap:6px">${extraBtn}<button class="go" id="abotBtn" style="padding:8px 18px;font-size:17px">Abot</button></div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;gap:10px">
+   <div style="display:flex;flex-direction:column;gap:4px">
+    <button type="button" class="tray-act" id="supotBtn">Supot</button>
+    <button type="button" class="tray-act" id="sabawBtn">Sabaw</button>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+    <button type="button" class="tray-act" id="kwadernoBtn">Kwaderno</button>
+    <div style="display:flex;gap:6px">${extraBtn}<button class="go" id="abotBtn" style="padding:8px 18px;font-size:17px">Abot</button></div>
+   </div>
   </div>
  </div>`;
 }
