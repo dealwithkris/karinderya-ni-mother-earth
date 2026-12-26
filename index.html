@@ -77,6 +77,12 @@ h2{font-size:15px;text-align:center;line-height:1.05}
 #mom{position:absolute;left:24px;bottom:108px;z-index:2}
 #turn{display:none;position:fixed;inset:0;background:#2a1b12;color:#fff;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:30px}
 
+/* Welcome intro overlay */
+#introOverlay{position:absolute;inset:0;background:rgba(42,27,18,.72);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+.intro-card{width:560px;max-width:94%;background:#fff6dc;border:4px solid #6b4a2f;border-radius:22px;padding:18px 24px;display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;text-align:left}
+.intro-tile{background:#fff;border:2px solid #d5bc96;border-radius:12px;padding:7px 9px}
+
 /* Kwaderno popover */
 #kwadernoPop{position:absolute;right:16px;bottom:108px;width:248px;background:#fff9ea;border:4px solid #6b4a2f;border-radius:16px;padding:8px 10px;z-index:8;display:none;flex-direction:column;gap:5px;box-shadow:0 6px 0 rgba(0,0,0,.3);font-size:12px}
 #kwadernoPop.on{display:flex}
@@ -175,9 +181,61 @@ const UPS=[{k:'time',n:'🕰️ Wall clock',d:'Relaxed kitchen vibe',p:250},{k:'
 let save={day:1,coins:0,time:0,pot:0,tip:0};
 try{save={...save,...JSON.parse(localStorage.getItem('kme')||'{}')}}catch(e){}
 const store=()=>{try{localStorage.setItem('kme',JSON.stringify(save))}catch(e){}};
-let utangLog=[];
+let utangLog=[], introShown=false;
 
-let ac;function beep(f,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+/* Web Audio SFX + karinderya BGM inspired by BGYO, Bon Jovi & BTS */
+let ac, bgmTimer=null, bgmOn=true, bgmStep=0, bgmTrackIdx=0;
+const BGM_PACKS=[
+ {name:'BGYO · Candlelit',tempo:340,notes:[523.25,659.25,783.99,987.77,880.0,783.99,659.25,587.33,493.88,659.25,783.99,880.0,783.99,659.25,587.33,523.25]},
+ {name:'Bon Jovi · It\'s My Life',tempo:250,notes:[440.0,440.0,523.25,587.33,659.25,587.33,523.25,440.0,392.0,392.0,493.88,587.33,659.25,587.33,493.88,440.0]},
+ {name:'BTS · Dynamite',tempo:270,notes:[587.33,783.99,880.0,987.77,880.0,783.99,659.25,783.99,587.33,783.99,880.0,1046.5,987.77,880.0,783.99,659.25]},
+ {name:'BTS · Butter',tempo:295,notes:[659.25,783.99,880.0,659.25,587.33,659.25,783.99,587.33,523.25,659.25,783.99,880.0,783.99,659.25,587.33,493.88]},
+ {name:'BTS · Permission to Dance',tempo:280,notes:[523.25,659.25,783.99,1046.5,880.0,783.99,659.25,783.99,587.33,783.99,880.0,987.77,880.0,783.99,659.25,523.25]}
+];
+function beep(f,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function syncBgmBtn(){
+ const t=BGM_PACKS[bgmTrackIdx];
+ if($('bgmBtn'))$('bgmBtn').textContent=bgmOn?`🎵 ${t.name}`:'🔇 BGM Off';
+}
+function playBgmTick(){
+ if(!bgmOn||!ac||ac.state==='suspended')return;
+ try{
+  const pack=BGM_PACKS[bgmTrackIdx];
+  const f=pack.notes[bgmStep%pack.notes.length];
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=bgmTrackIdx===1?'sawtooth':'sine';
+  o.frequency.value=f;
+  const peak=bgmTrackIdx===1?.014:.024;
+  g.gain.setValueAtTime(peak,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0008,ac.currentTime+.25);
+  o.connect(g).connect(ac.destination);
+  o.start();o.stop(ac.currentTime+.27);
+  bgmStep++;
+  if(bgmStep>0&&bgmStep%(pack.notes.length*2)===0){
+   bgmTrackIdx=(bgmTrackIdx+1)%BGM_PACKS.length;
+   syncBgmBtn();
+   restartBgmTimer();
+  }
+ }catch(e){}
+}
+function restartBgmTimer(){
+ if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
+ if(!bgmOn)return;
+ bgmTimer=setInterval(playBgmTick,BGM_PACKS[bgmTrackIdx].tempo);
+}
+function startBgm(){
+ if(bgmTimer)return;
+ restartBgmTimer();
+}
+function toggleBgm(){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}
+ if(!bgmOn){bgmOn=true;startBgm();}
+ else{bgmTrackIdx=(bgmTrackIdx+1)%BGM_PACKS.length;bgmStep=0;restartBgmTimer();}
+ syncBgmBtn();
+}
+addEventListener('pointerdown',()=>{
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();startBgm();}catch(e){}
+},{once:true});
 
 const pick=a=>a[Math.random()*a.length|0];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -395,11 +453,36 @@ function renderKwaderno(){
  $('kwClose').onclick=()=>pop.classList.remove('on');
 }
 
+function renderIntroOverlay(){
+ if(introShown)return;
+ const ov=document.createElement('div');
+ ov.id='introOverlay';
+ ov.innerHTML=`<div class="intro-card">
+  <h1 style="font-size:26px;color:#2f7a3b">🌿 Karinderya ni Mother Earth</h1>
+  <div style="font-size:13px">Maligayang pagdating! Patakbuhin ang karinderya sa kanto—magluto, mag-sukli, makipag-kwentuhan, at umiwas sa budol.</div>
+  <div class="intro-grid">
+   <div class="intro-tile"><b>🍲 Luto & Tray</b><br>Piliin ang ulam, mag-<b>Supot</b> sa take-out, tapos <b>Abot</b>.</div>
+   <div class="intro-tile"><b>💬 Kanto Life</b><br>Basahin ang tambay, sagutin ang chismis, at bantayan ang scammer.</div>
+   <div class="intro-tile"><b>🪙 Sukli & Kwaderno</b><br>Gamitin ang Calc para sakto ang sukli at itala ang utang.</div>
+  </div>
+  <button class="go" id="startIntroBtn" style="font-size:17px;padding:8px 28px;align-self:center">Buksan ang Karinderya ▶</button>
+ </div>`;
+ stage.appendChild(ov);
+ $('startIntroBtn').onclick=()=>{
+  introShown=true;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();startBgm();}catch(e){}
+  beep(780,.14);
+  ov.remove();
+ };
+}
+
 function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
-<div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
- $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how}
+<div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${bgmOn?`🎵 ${BGM_PACKS[bgmTrackIdx].name}`:'🔇 BGM Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
+ $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how;$('bgmBtn').onclick=toggleBgm;
+ renderIntroOverlay();
+}
 function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, use <b>Supot</b> for take-out, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> watch out for budol scammers, use 🧮 Calc & give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
 function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="pill">🪙 ₱${save.coins}</div>${UPS.map(u=>`<button id="u_${u.k}" style="width:460px" ${save[u.k]||save.coins<u.p?'disabled':''}>${u.n} · ${u.d} · ${save[u.k]?'Owned ✔':'₱'+u.p}</button>`).join('')}<button class="go" id="b">Back</button></div>`;
  UPS.forEach(u=>$('u_'+u.k).onclick=()=>{save.coins-=u.p;save[u.k]=1;store();beep(880);shop()});$('b').onclick=title}
@@ -431,6 +514,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
   <button id="quit" style="padding:2px 10px">🏠 Mesa</button>
   <span class="pill">📅 Day ${save.day}</span>
   <span class="pill">🙂 ${day.n}/${day.max}</span>
+  <button id="bgmBtn" style="padding:2px 10px;font-size:12px">${bgmOn?`🎵 ${BGM_PACKS[bgmTrackIdx].name}`:'🔇 BGM Off'}</button>
   <span style="flex:1"></span>
   <div class="sales-box">Benta ngayon<br>🪙 ₱<span id="hudSales">${day.sales}</span></div>
   <div class="clock-box">10:40<br>AM</div>
@@ -447,6 +531,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  <div id="kwadernoPop"></div>
  <div id="calcPop"></div>`;
  $('quit').onclick=title;
+ $('bgmBtn').onclick=toggleBgm;
  $('kusinaBtn').onclick=()=>say('Kusina trays are ready right on the counter!');
  if($('tbL'))$('tbL').onclick=()=>openTambayBubble(0);
  if($('tbR'))$('tbR').onclick=()=>openTambayBubble(1);
