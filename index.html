@@ -183,50 +183,123 @@ try{save={...save,...JSON.parse(localStorage.getItem('kme')||'{}')}}catch(e){}
 const store=()=>{try{localStorage.setItem('kme',JSON.stringify(save))}catch(e){}};
 let utangLog=[], introShown=false;
 
-/* Web Audio SFX + karinderya BGM inspired by BGYO, Bon Jovi & BTS */
-let ac, bgmTimer=null, bgmOn=true, bgmStep=0, bgmTrackIdx=0;
+/* Web Audio SFX + Warm Lo-Fi / Rhodes Karinderya BGM + Opening Voice Prompt */
+let ac, bgmTimer=null, bgmOn=true, voiceOn=true, bgmStep=0, bgmTrackIdx=0, noiseBuf=null;
+const INTRO_SCRIPT='Maligayang pagdating sa Karinderya ni Mother Earth. Piliin ang ulam, mag-Supot para sa take-out bago mag-Abot, basahin ang tambay at sagutin ang chismis, mag-ingat sa budol, at gamitin ang Calc para sakto ang sukli.';
 const BGM_PACKS=[
- {name:'BGYO · Candlelit',tempo:340,notes:[523.25,659.25,783.99,987.77,880.0,783.99,659.25,587.33,493.88,659.25,783.99,880.0,783.99,659.25,587.33,523.25]},
- {name:'Bon Jovi · It\'s My Life',tempo:250,notes:[440.0,440.0,523.25,587.33,659.25,587.33,523.25,440.0,392.0,392.0,493.88,587.33,659.25,587.33,493.88,440.0]},
- {name:'BTS · Dynamite',tempo:270,notes:[587.33,783.99,880.0,987.77,880.0,783.99,659.25,783.99,587.33,783.99,880.0,1046.5,987.77,880.0,783.99,659.25]},
- {name:'BTS · Butter',tempo:295,notes:[659.25,783.99,880.0,659.25,587.33,659.25,783.99,587.33,523.25,659.25,783.99,880.0,783.99,659.25,587.33,493.88]},
- {name:'BTS · Permission to Dance',tempo:280,notes:[523.25,659.25,783.99,1046.5,880.0,783.99,659.25,783.99,587.33,783.99,880.0,987.77,880.0,783.99,659.25,523.25]}
+ {name:'Warm Lo-Fi · Candlelit',tempo:460,chord:[261.63,329.63,392.0,493.88],bass:130.81,notes:[523.25,659.25,783.99,659.25,587.33,493.88,587.33,659.25]},
+ {name:'Groove Keys · Streetlife',tempo:410,chord:[293.66,349.23,440.0,523.25],bass:146.83,notes:[587.33,659.25,783.99,880.0,783.99,659.25,587.33,523.25]},
+ {name:'Sunny Rhodes · Afternoon',tempo:430,chord:[220.0,261.63,329.63,392.0],bass:110.0,notes:[440.0,523.25,659.25,587.33,523.25,493.88,523.25,659.25]}
 ];
-function beep(f,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+function speakRules(text=INTRO_SCRIPT){
+ if(!voiceOn||!('speechSynthesis' in window))return;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='fil-PH';
+  u.rate=0.98;
+  u.pitch=1.02;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function stopSpeech(){
+ try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+}
+
+function getNoiseBuffer(ctx){
+ if(noiseBuf)return noiseBuf;
+ const buf=ctx.createBuffer(1,ctx.sampleRate*1.5,ctx.sampleRate);
+ const data=buf.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*0.12;
+ noiseBuf=buf;
+ return buf;
+}
+
+function beep(f,d=.12){
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime;
+  const o=ac.createOscillator(), lp=ac.createBiquadFilter(), g=ac.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(f,t);
+  lp.type='lowpass'; lp.frequency.setValueAtTime(1800,t);
+  g.gain.setValueAtTime(.001,t);
+  g.gain.exponentialRampToValueAtTime(.08,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  o.connect(lp); lp.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t+d+.02);
+ }catch(e){}
+}
+
+function playWarmPad(ctx,freqs,dur,vol=.016){
+ const t=ctx.currentTime;
+ freqs.forEach((f,i)=>{
+  const o=ctx.createOscillator(), lp=ctx.createBiquadFilter(), g=ctx.createGain();
+  o.type='triangle';
+  o.frequency.setValueAtTime(f,t);
+  o.detune.setValueAtTime((i%2===0?-5:5),t);
+  lp.type='lowpass'; lp.frequency.setValueAtTime(920,t);
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.linearRampToValueAtTime(vol,t+.08);
+  g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+  o.connect(lp); lp.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t+dur+.04);
+ });
+}
+
+function playSoftVinyl(ctx){
+ const n=ctx.createBufferSource();
+ n.buffer=getNoiseBuffer(ctx);
+ const bp=ctx.createBiquadFilter(), g=ctx.createGain();
+ bp.type='bandpass'; bp.frequency.setValueAtTime(1350,ctx.currentTime); bp.Q.setValueAtTime(.9,ctx.currentTime);
+ g.gain.setValueAtTime(.008,ctx.currentTime);
+ n.connect(bp); bp.connect(g); g.connect(ctx.destination);
+ n.start(); n.stop(ctx.currentTime+.42);
+}
+
 function syncBgmBtn(){
  const t=BGM_PACKS[bgmTrackIdx];
- if($('bgmBtn'))$('bgmBtn').textContent=bgmOn?`🎵 ${t.name}`:'🔇 BGM Off';
+ if($('bgmBtn'))$('bgmBtn').textContent=bgmOn?`🎧 ${t.name}`:'🔇 BGM Off';
 }
+
 function playBgmTick(){
  if(!bgmOn||!ac||ac.state==='suspended')return;
  try{
-  const pack=BGM_PACKS[bgmTrackIdx];
-  const f=pack.notes[bgmStep%pack.notes.length];
-  const o=ac.createOscillator(),g=ac.createGain();
-  o.type=bgmTrackIdx===1?'sawtooth':'sine';
-  o.frequency.value=f;
-  const peak=bgmTrackIdx===1?.014:.024;
-  g.gain.setValueAtTime(peak,ac.currentTime);
-  g.gain.exponentialRampToValueAtTime(.0008,ac.currentTime+.25);
-  o.connect(g).connect(ac.destination);
-  o.start();o.stop(ac.currentTime+.27);
+  const pack=BGM_PACKS[bgmTrackIdx], t=ac.currentTime, step=bgmStep%pack.notes.length;
+  if(step===0){
+   playWarmPad(ac,pack.chord,pack.tempo*pack.notes.length/1000,.018);
+   const bo=ac.createOscillator(), blp=ac.createBiquadFilter(), bg=ac.createGain();
+   bo.type='sine'; bo.frequency.setValueAtTime(pack.bass,t);
+   blp.type='lowpass'; blp.frequency.setValueAtTime(260,t);
+   bg.gain.setValueAtTime(.001,t); bg.gain.linearRampToValueAtTime(.045,t+.04); bg.gain.exponentialRampToValueAtTime(.001,t+1.4);
+   bo.connect(blp); blp.connect(bg); bg.connect(ac.destination);
+   bo.start(t); bo.stop(t+1.45);
+  }
+  const f=pack.notes[step];
+  const o=ac.createOscillator(), lp=ac.createBiquadFilter(), g=ac.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(f,t);
+  lp.type='lowpass'; lp.frequency.setValueAtTime(1250,t);
+  g.gain.setValueAtTime(.0005,t);
+  g.gain.linearRampToValueAtTime(.026,t+.02);
+  g.gain.exponentialRampToValueAtTime(.0006,t+.36);
+  o.connect(lp); lp.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t+.38);
+  if(step%2===0)playSoftVinyl(ac);
   bgmStep++;
-  if(bgmStep>0&&bgmStep%(pack.notes.length*2)===0){
+  if(bgmStep>0&&bgmStep%(pack.notes.length*3)===0){
    bgmTrackIdx=(bgmTrackIdx+1)%BGM_PACKS.length;
    syncBgmBtn();
    restartBgmTimer();
   }
  }catch(e){}
 }
+
 function restartBgmTimer(){
  if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
  if(!bgmOn)return;
  bgmTimer=setInterval(playBgmTick,BGM_PACKS[bgmTrackIdx].tempo);
 }
-function startBgm(){
- if(bgmTimer)return;
- restartBgmTimer();
-}
+function startBgm(){if(bgmTimer)return;restartBgmTimer()}
 function toggleBgm(){
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}
  if(!bgmOn){bgmOn=true;startBgm();}
@@ -465,11 +538,19 @@ function renderIntroOverlay(){
    <div class="intro-tile"><b>💬 Kanto Life</b><br>Basahin ang tambay, sagutin ang chismis, at bantayan ang scammer.</div>
    <div class="intro-tile"><b>🪙 Sukli & Kwaderno</b><br>Gamitin ang Calc para sakto ang sukli at itala ang utang.</div>
   </div>
-  <button class="go" id="startIntroBtn" style="font-size:17px;padding:8px 28px;align-self:center">Buksan ang Karinderya ▶</button>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+   <button class="warm" id="readRulesBtn" style="font-size:14px;padding:7px 14px">🔊 Read Rules</button>
+   <button id="toggleVoiceBtn" style="font-size:14px;padding:7px 14px">${voiceOn?'🎙️ Voice On':'🔇 Voice Off'}</button>
+   <button class="go" id="startIntroBtn" style="font-size:16px;padding:7px 24px">Buksan ang Karinderya ▶</button>
+  </div>
  </div>`;
  stage.appendChild(ov);
+ setTimeout(()=>speakRules(),240);
+ $('readRulesBtn').onclick=()=>{voiceOn=true;$('toggleVoiceBtn').textContent='🎙️ Voice On';speakRules()};
+ $('toggleVoiceBtn').onclick=()=>{voiceOn=!voiceOn;$('toggleVoiceBtn').textContent=voiceOn?'🎙️ Voice On':'🔇 Voice Off';if(!voiceOn)stopSpeech();else speakRules()};
  $('startIntroBtn').onclick=()=>{
   introShown=true;
+  stopSpeech();
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();startBgm();}catch(e){}
   beep(780,.14);
   ov.remove();
@@ -479,15 +560,15 @@ function renderIntroOverlay(){
 function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
-<div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${bgmOn?`🎵 ${BGM_PACKS[bgmTrackIdx].name}`:'🔇 BGM Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
+<div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${bgmOn?`🎧 ${BGM_PACKS[bgmTrackIdx].name}`:'🔇 BGM Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
  $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how;$('bgmBtn').onclick=toggleBgm;
  renderIntroOverlay();
 }
-function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, use <b>Supot</b> for take-out, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> watch out for budol scammers, use 🧮 Calc & give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=title}
+function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, use <b>Supot</b> for take-out, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> watch out for budol scammers, use 🧮 Calc & give exact change</div><div style="display:flex;gap:10px"><button class="warm" id="voiceHow">🔊 Read Rules</button><button class="go" id="b">Got it!</button></div></div>`;$('voiceHow').onclick=()=>speakRules();$('b').onclick=()=>{stopSpeech();title()}}
 function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="pill">🪙 ₱${save.coins}</div>${UPS.map(u=>`<button id="u_${u.k}" style="width:460px" ${save[u.k]||save.coins<u.p?'disabled':''}>${u.n} · ${u.d} · ${save[u.k]?'Owned ✔':'₱'+u.p}</button>`).join('')}<button class="go" id="b">Back</button></div>`;
  UPS.forEach(u=>$('u_'+u.k).onclick=()=>{save.coins-=u.p;save[u.k]=1;store();beep(880);shop()});$('b').onclick=title}
 
-function startDay(){day={n:0,max:6,sales:0,served:0,lost:0};next()}
+function startDay(){stopSpeech();day={n:0,max:6,sales:0,served:0,lost:0};next()}
 function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  const roll=Math.random();
  const mode=day.n>1 && roll<.22 ? 'scam' : day.n>1 && roll<.42 ? 'gossip' : 'order';
@@ -514,7 +595,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
   <button id="quit" style="padding:2px 10px">🏠 Mesa</button>
   <span class="pill">📅 Day ${save.day}</span>
   <span class="pill">🙂 ${day.n}/${day.max}</span>
-  <button id="bgmBtn" style="padding:2px 10px;font-size:12px">${bgmOn?`🎵 ${BGM_PACKS[bgmTrackIdx].name}`:'🔇 BGM Off'}</button>
+  <button id="bgmBtn" style="padding:2px 10px;font-size:12px">${bgmOn?`🎧 ${BGM_PACKS[bgmTrackIdx].name}`:'🔇 BGM Off'}</button>
   <span style="flex:1"></span>
   <div class="sales-box">Benta ngayon<br>🪙 ₱<span id="hudSales">${day.sales}</span></div>
   <div class="clock-box">10:40<br>AM</div>
