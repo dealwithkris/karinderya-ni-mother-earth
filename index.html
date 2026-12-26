@@ -52,7 +52,9 @@ button:disabled{opacity:.45}
 .rack-group{display:flex;flex-direction:column;gap:2px;height:100%;flex:1 1 auto;padding:0 4px;min-width:0}
 .rack-title{font-size:9px;font-weight:bold;text-transform:uppercase;color:#6b4a2f;letter-spacing:.3px}
 .rack-row{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:2px}
-.rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
+.rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap;background:transparent;border:none;box-shadow:none;padding:2px 4px;border-radius:8px}
+.rack-item:active{transform:translateY(1px);box-shadow:none}
+.rack-item.on{background:#c6ee9f;outline:2.5px solid #3f8f3a}
 #pinkTray{flex:1;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
 .tray-act{border-radius:10px;padding:3px 10px;font-size:12px;box-shadow:0 2px 0 #6b4a2f}
 .tray-act.on{background:#c6ee9f;outline:3px solid #3f8f3a}
@@ -139,9 +141,18 @@ const SODAS=[
  {n:'Kape Bottle',p:20,k:'kape'},
  {n:'Choco Bottle',p:25,k:'choco'}
 ];
+const JUNK_SNACKS=[
+ {name:'Candy',tag:'CANDY',bg:'#ff7eb6',accent:'#fff0f7',kind:'candy'},
+ {name:'Chichirya',tag:'CHIPS',bg:'#ffc857',accent:'#fff7db',kind:'chips'},
+ {name:'Wafer',tag:'WAFER',bg:'#d9825b',accent:'#fff3ea',kind:'wafer'},
+ {name:'Gummies',tag:'GUMMY',bg:'#6fd69b',accent:'#ebfff3',kind:'gummy'},
+ {name:'Choco Bar',tag:'CHOCO',bg:'#6b3e26',accent:'#f5e2cf',kind:'choco'},
+ {name:'Lollipop',tag:'SWIRL',bg:'#ff6b6b',accent:'#fff0f0',kind:'lollipop'}
+];
 const EXTRA=[
  {n:'Kanin',p:15,k:'rice'},
  ...SODAS,
+ ...JUNK_SNACKS.map(j=>({n:j.name,p:15,k:'junk_'+j.kind})),
  {n:'Cassava Cake',p:20,k:'cassava'},
  {n:'Leche Flan',p:25,k:'leche'},
  {n:'Buko Pie',p:30,k:'buko_pie'}
@@ -325,6 +336,53 @@ function bottleSVG(label,capColor,bodyColor,stripeColor='#fff',w=28,h=44){
  </svg>`;
 }
 
+/* Kids & kids-at-heart junk food SVG artwork */
+function junkSVG(item,w=36,h=42){
+ if(item.kind==='candy'){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 56 64">
+   <polygon points="3,18 15,26 15,38 3,46" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <polygon points="53,18 41,26 41,38 53,46" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <ellipse cx="28" cy="32" rx="15" ry="12" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <path d="M18 32 Q28 24 38 32" stroke="${item.accent}" stroke-width="3" fill="none"/>
+  </svg>`;
+ }
+ if(item.kind==='chips'){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 56 64">
+   <rect x="10" y="7" width="36" height="50" rx="5" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <rect x="10" y="7" width="36" height="9" fill="#e5533d" stroke="#3a2418" stroke-width="1.5"/>
+   <circle cx="28" cy="37" r="9" fill="${item.accent}" stroke="#3a2418" stroke-width="1.5"/>
+  </svg>`;
+ }
+ if(item.kind==='wafer'){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 56 64">
+   <rect x="12" y="10" width="32" height="44" rx="5" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <rect x="15" y="21" width="26" height="22" rx="3" fill="${item.accent}" stroke="#3a2418" stroke-width="1.2"/>
+   <line x1="17" y1="28" x2="39" y2="28" stroke="#8b4513" stroke-width="2"/>
+   <line x1="17" y1="36" x2="39" y2="36" stroke="#8b4513" stroke-width="2"/>
+  </svg>`;
+ }
+ if(item.kind==='gummy'){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 56 64">
+   <circle cx="28" cy="18" r="9" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <rect x="16" y="26" width="24" height="24" rx="9" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <circle cx="24" cy="34" r="2" fill="#fff"/><circle cx="32" cy="34" r="2" fill="#fff"/>
+  </svg>`;
+ }
+ if(item.kind==='choco'){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 56 64">
+   <rect x="11" y="10" width="34" height="44" rx="4" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+   <rect x="15" y="16" width="26" height="16" rx="2" fill="#f5c65f" stroke="#3a2418" stroke-width="1.2"/>
+   <rect x="15" y="36" width="26" height="12" rx="2" fill="${item.accent}"/>
+  </svg>`;
+ }
+ return `<svg width="${w}" height="${h}" viewBox="0 0 56 64">
+  <rect x="25" y="34" width="6" height="24" rx="3" fill="#fff" stroke="#3a2418" stroke-width="2"/>
+  <circle cx="28" cy="23" r="15" fill="${item.bg}" stroke="#3a2418" stroke-width="2"/>
+  <circle cx="28" cy="23" r="8" fill="${item.accent}" stroke="#3a2418" stroke-width="1.5"/>
+  <circle cx="28" cy="23" r="3" fill="${item.bg}"/>
+ </svg>`;
+}
+
 function dessertSVG(kind,w=78,h=64){
  if(kind==='cassava'){
   return `<svg width="${w}" height="${h}" viewBox="0 0 90 72">
@@ -361,6 +419,11 @@ function extraSVG(k){
  if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',20,28);
  if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',20,28);
  if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',20,28);
+ if(k&&k.startsWith('junk_')){
+  const kind=k.slice(5);
+  const item=JUNK_SNACKS.find(j=>j.kind===kind)||JUNK_SNACKS[0];
+  return junkSVG(item,34,34);
+ }
  if(k==='cassava')return dessertSVG('cassava',84,58);
  if(k==='leche')return dessertSVG('leche',84,58);
  return dessertSVG('buko_pie',84,58);
@@ -418,20 +481,15 @@ function syncTambayBubbles(){
 }
 
 function rackItemHTML(name,svg){
- return `<div class="rack-item">${svg}<span>${name}</span></div>`;
+ return `<button type="button" class="rack-item" data-snack="${name}" title="Tap to add ${name} to tray">${svg}<span>${name}</span></button>`;
 }
 
 function bottleRackHTML(){
- return `<div id="bottleRack" title="Scroll cooking helpers">
+ return `<div id="bottleRack" title="Scroll kids & kids-at-heart junk foods">
   <div class="rack-group">
-   <div class="rack-title">Vinegar & Cooking Helpers</div>
+   <div class="rack-title">Kids & Kids-at-Heart Junk Foods</div>
    <div class="rack-row">
-    ${rackItemHTML('Vinegar',bottleSVG('SUKA','#fff','#e6f4f1','#cde8e2',24,38))}
-    ${rackItemHTML('Soy Sauce',bottleSVG('TOYO','#222','#3b2518','#f5d08a',24,38))}
-    ${rackItemHTML('Patis',bottleSVG('PATIS','#f5e6c8','#e6be7a','#fff6e0',24,38))}
-    ${rackItemHTML('Bagoong',bottleSVG('BAGO','#6b2d26','#a84438','#ffe4d6',24,38))}
-    ${rackItemHTML('Cooking Oil',bottleSVG('OIL','#f4c430','#fff0a8','#fff',24,38))}
-    ${rackItemHTML('Gata',bottleSVG('GATA','#d8e2dc','#f8f9fa','#fff',24,38))}
+    ${JUNK_SNACKS.map(j=>rackItemHTML(j.name,junkSVG(j,32,42))).join('')}
    </div>
   </div>
  </div>`;
@@ -501,6 +559,29 @@ function openTambayBubble(idx){
 function syncTrayButtons(){
  if($('supotBtn'))$('supotBtn').classList.toggle('on',!!(C&&C.supot));
  if($('sabawBtn'))$('sabawBtn').classList.toggle('on',!!(C&&C.sabaw));
+}
+
+function syncJunkRack(){
+ const rack=$('bottleRack');if(!rack||!C)return;
+ const active=C.phase==='order'?C.sel:C.tray;
+ rack.querySelectorAll('.rack-item').forEach(btn=>{
+  btn.classList.toggle('on',active.includes(btn.dataset.snack));
+ });
+}
+
+function bindJunkRack(){
+ const rack=$('bottleRack');if(!rack)return;
+ rack.querySelectorAll('.rack-item').forEach(btn=>{
+  btn.onclick=()=>{
+   if(!C)return;
+   const n=btn.dataset.snack;
+   if(C.phase==='order'){toggle(C.sel,n);renderOrderList();}
+   else{toggle(C.tray,n);refreshTray();renderOrderList();}
+   syncJunkRack();
+   beep(560);
+  };
+ });
+ syncJunkRack();
 }
 
 function renderKwaderno(){
@@ -599,6 +680,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  $('supotBtn').onclick=()=>{C.supot=!C.supot;syncTrayButtons();refreshTray();beep(540)};
  $('sabawBtn').onclick=()=>{C.sabaw=!C.sabaw;syncTrayButtons();refreshTray();beep(580)};
  $('kwadernoBtn').onclick=()=>{renderKwaderno();$('kwadernoPop').classList.toggle('on');beep(520)};
+ bindJunkRack();
  syncTrayButtons();
  syncTambayBubbles();
  renderOrderList();
@@ -654,7 +736,7 @@ function renderOrderList(){
 }
 
 function gossipStep(){
- C.phase='gossip';renderOrderList();
+ C.phase='gossip';renderOrderList();syncJunkRack();
  const line=C.gossip.lines[C.gossipIdx]||C.gossip.lines[0];
  say(`${line} <span style="color:#6b4a2f">(Chismis time!)</span>`);
  head('💬 Kwentuhan sa Karinderya');
@@ -673,7 +755,7 @@ function gossipStep(){
 }
 
 function scamStep(){
- C.phase='scam';renderOrderList();
+ C.phase='scam';renderOrderList();syncJunkRack();
  say(`${C.scam.pitch} <span style="color:#b81d24">(Budol?)</span>`);
  head('🚨 Scam / Budol Check');
  add(`<div style="display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;flex:1">
@@ -701,18 +783,18 @@ function scamStep(){
  $('abotBtn').onclick=()=>$('rejectScam').click();
 }
 
-function orderStep(){C.phase='order';renderOrderList();say(`${C.greet} <u>${C.wants.join('</u>, <u>')}</u>?${C.takeOut?' <b>(Take-out!)</b>':''}`);head('📝 Take the order');
+function orderStep(){C.phase='order';renderOrderList();syncJunkRack();say(`${C.greet} <u>${C.wants.join('</u>, <u>')}</u>?${C.takeOut?' <b>(Take-out!)</b>':''}`);head('📝 Take the order');
  const dishes=menu().map(d=>d.n);
  add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
  const rice=$('riceStation');
  syncRice(C.sel,rice);
  if(rice)rice.onclick=()=>{toggle(C.sel,'Kanin');syncRice(C.sel,rice);renderOrderList();beep(520)};
- dishes.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');renderOrderList();beep(520)});
- SODAS.forEach((s,i)=>{const el=$('os'+i);el.onclick=()=>{toggle(C.sel,s.n);el.classList.toggle('on');renderOrderList();beep(520)}});
+ dishes.forEach((n,i)=>$('o'+i).onclick=()=>{toggle(C.sel,n);$('o'+i).classList.toggle('on');syncJunkRack();renderOrderList();beep(520)});
+ SODAS.forEach((s,i)=>{const el=$('os'+i);el.onclick=()=>{toggle(C.sel,s.n);el.classList.toggle('on');syncJunkRack();renderOrderList();beep(520)}});
  $('abotBtn').onclick=()=>$('ok').click();
  $('ok').onclick=()=>{if(same(C.sel,C.wants)){beep(780);cookStep()}else{C.mistakes++;beep(180);$('ok').textContent='Not quite, check the order!'}}}
 
-function cookStep(){C.phase='cook';renderOrderList();const todo=C.wants.filter(n=>DISH.some(d=>d.n==n)), d=DISH.find(x=>x.n==todo[C.cooked]);
+function cookStep(){C.phase='cook';renderOrderList();syncJunkRack();const todo=C.wants.filter(n=>DISH.some(d=>d.n==n)), d=DISH.find(x=>x.n==todo[C.cooked]);
  say(`I'm excited for the ${d.n}! 😋`);head(`🔥 Cook ${d.n}`);
  const list=shuffle(d.i.concat(shuffle(Object.keys(ING).filter(k=>!d.i.includes(k))).slice(0,5)));let got=0;
  add(`<div style="font-size:13px"><b>Recipe:</b> ${d.i.map(k=>ING[k]).join(' + ')}</div><div class="grid">${list.map((k,i)=>`<button id="g${i}" data-k="${k}" style="width:128px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px">${ingSVG(k)}<span>${ING[k]}</span></button>`).join('')}</div>`);
@@ -724,21 +806,21 @@ function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
  let t0=performance.now(),v=0;const tick=t=>{if(!$('pin'))return;v=(Math.max(0,t-t0)/32)%100;$('pin').style.left=v+'%';raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
  $('off').onclick=()=>{if(v>=lo&&v<=hi){cancelAnimationFrame(raf);beep(990,.3);C.cooked++;renderOrderList();C.cooked<todo.length?cookStep():serveStep()}else{C.mistakes++;beep(180);$('msg').innerHTML=`<b>${v<lo?'Still raw!':'Too long!'} Try again.</b>`;t0=performance.now()}}}
 
-function serveStep(){C.phase='serve';renderOrderList();cancelAnimationFrame(raf);say(C.takeOut?'It smells so good! Pakilagay sa Supot ha.':'It smells so good!');head('🍽️ Serve the order');
+function serveStep(){C.phase='serve';renderOrderList();syncJunkRack();cancelAnimationFrame(raf);say(C.takeOut?'It smells so good! Pakilagay sa Supot ha.':'It smells so good!');head('🍽️ Serve the order');
  const dishes=menu().map(d=>d.n);
  add(cards(dishes,'s')+sodaStrip(SODAS,'s'));
  const rice=$('riceStation');
  syncRice(C.tray,rice);
  refreshTray();
  if(rice)rice.onclick=()=>{toggle(C.tray,'Kanin');syncRice(C.tray,rice);refreshTray();renderOrderList();beep(520)};
- dishes.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');refreshTray();renderOrderList();beep(520)});
- SODAS.forEach((s,i)=>{const el=$('ss'+i);el.onclick=()=>{toggle(C.tray,s.n);el.classList.toggle('on');refreshTray();renderOrderList();beep(520)}});
+ dishes.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');syncJunkRack();refreshTray();renderOrderList();beep(520)});
+ SODAS.forEach((s,i)=>{const el=$('ss'+i);el.onclick=()=>{toggle(C.tray,s.n);el.classList.toggle('on');syncJunkRack();refreshTray();renderOrderList();beep(520)}});
  $('abotBtn').onclick=()=>{
   if(C.takeOut&&!C.supot){C.mistakes++;beep(180);say('Take-out po ito—paki-lagay muna sa Supot bago Abot!');return}
   if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}
  }}
 
-function payStep(){C.phase='pay';renderOrderList();const total=C.wants.reduce((s,n)=>s+price(n),0), paid=[50,100,200,500].find(x=>x>=total+1)||1000, change=paid-total, M=[1,5,10,20,50,100,200,500];let given=0;
+function payStep(){C.phase='pay';renderOrderList();syncJunkRack();const total=C.wants.reduce((s,n)=>s+price(n),0), paid=[50,100,200,500].find(x=>x>=total+1)||1000, change=paid-total, M=[1,5,10,20,50,100,200,500];let given=0;
  say(`Yummy! Here is ₱${paid}. 💵`);head('🪙 Give the change');
  add(`<div style="font-size:17px">Total <b>₱${total}</b> · Paid <b>₱${paid}</b> · Change: <b id="sum">₱0</b></div><div class="grid">${M.map(v=>`<button class="warm" id="m${v}" style="width:94px;font-size:16px">₱${v}</button>`).join('')}</div><div style="display:flex;gap:10px"><button id="clr">Clear</button><button id="cbtn">🧮 Calc</button><button class="go" id="ok">Give change</button></div>`);
  const pop=$('calcPop');pop.innerHTML=`<div style="font-weight:bold;font-size:13px">🧮 Change Calculator</div>`;
