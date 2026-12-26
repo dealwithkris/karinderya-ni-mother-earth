@@ -16,50 +16,51 @@ button:disabled{opacity:.45}
 .warm{background:#ffc65c}
 .abs{position:absolute}
 
-/* Top street & HUD bar like photo */
+/* Top street & HUD bar */
 #hud{left:8px;top:6px;right:8px;display:flex;gap:6px;align-items:center;z-index:4;pointer-events:none}
 #hud>*{pointer-events:auto}
 .pill{background:#fff6dc;border:3px solid #6b4a2f;border-radius:99px;padding:2px 11px;font-weight:bold;font-size:13px}
 .clock-box{background:#3b3e45;color:#fff;border:3px solid #222;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
 .sales-box{background:#2e8b4e;color:#e8ffcf;border:3px solid #1d5c33;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
 
-/* Counter & panel matching photo proportions with Order List & Rice right beside ulam */
-#counterFrame{position:absolute;left:10px;top:148px;width:1004px;height:212px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:7px;display:flex;gap:7px;z-index:2}
+/* Counter & panel with Order List & Rice right beside ulam */
+#counterFrame{position:absolute;left:10px;top:138px;width:1004px;height:224px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:6px;display:flex;gap:6px;z-index:2}
 #panel{position:relative;flex:1;min-width:0;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:4px 8px;display:flex;flex-direction:column;gap:2px;align-items:center;overflow:hidden}
-#orderList{width:154px;height:100%;background:#fff9ea;border:3px solid #6b4a2f;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;flex:none;overflow:hidden;box-shadow:inset 0 0 0 2px #f2dfc0}
+#orderList{width:150px;height:100%;background:#fff9ea;border:3px solid #6b4a2f;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;flex:none;overflow:hidden;box-shadow:inset 0 0 0 2px #f2dfc0}
 .order-head{font-size:12px;font-weight:bold;text-align:center;color:#4a2f1f;border-bottom:2px dashed #c8a97e;padding-bottom:3px}
 .order-items{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding-right:2px;scrollbar-width:thin}
 .order-row{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;font-weight:bold;background:#fff;border:1.5px solid #d5bc96;border-radius:7px;padding:3px 5px;line-height:1.05}
 .order-row.done{background:#d9f5d6;border-color:#4b9a46;color:#205c27}
 .order-total{font-size:11.5px;font-weight:bold;text-align:right;color:#2f7a3b;border-top:2px solid #c8a97e;padding-top:3px}
-#riceStation{width:118px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:12.5px;padding:5px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
+#riceStation{width:116px;height:100%;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:12.5px;padding:5px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
 #riceStation.on{background:#c6ee9f;outline:4px solid #3f8f3a}
 #riceStation:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 
-/* Bottom bar like photo */
-#bottomBar{position:absolute;left:10px;top:366px;width:1004px;height:98px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:5px 10px;display:flex;align-items:center;gap:8px;z-index:5}
-#bottleRack{display:flex;gap:6px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 6px;height:86px;width:300px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
+/* Bottom bar */
+#bottomBar{position:absolute;left:10px;top:368px;width:1004px;height:96px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:5px 10px;display:flex;align-items:center;gap:8px;z-index:5}
+#bottleRack{display:flex;gap:6px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 6px;height:84px;width:300px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
 .rack-group{display:flex;flex-direction:column;gap:2px;height:100%;flex:1 1 auto;padding:0 4px;min-width:0}
 .rack-title{font-size:9px;font-weight:bold;text-transform:uppercase;color:#6b4a2f;letter-spacing:.3px}
 .rack-row{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:2px}
 .rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:68px;font-size:9.5px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap}
-#pinkTray{flex:1;height:82px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
+#pinkTray{flex:1;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:14px;overflow:hidden}
 
 h2{font-size:15px;text-align:center;line-height:1.05}
 .bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
-.grid{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:flex-start;width:100%;overflow:auto;padding:2px 4px;touch-action:pan-x pan-y;scrollbar-width:auto;flex:1 1 auto}
-.soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;height:46px;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:2px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;flex:none}
-.soda-chip{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff;height:36px}
+.grid{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:stretch;width:100%;min-height:0;overflow-x:auto;overflow-y:hidden;padding:2px 4px;touch-action:pan-x;scrollbar-width:auto;flex:1 1 auto}
+.soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;height:40px;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:2px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;flex:none}
+.soda-chip{display:flex;align-items:center;gap:4px;padding:1px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff;height:30px}
 .soda-chip.on{background:#c6ee9f;outline:3px solid #3f8f3a}
-.card{width:142px;height:108px;padding:3px 4px;font-size:10.5px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed;flex:0 0 auto}
-.card svg{display:block;max-width:130px;max-height:66px}
+.card{width:148px;height:100%;min-height:0;padding:3px 4px;font-size:10.5px;line-height:1.05;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f7f4ed;flex:0 0 auto}
+.card svg{display:block;width:134px;height:auto;max-height:74px;flex:0 1 auto}
+.card span{display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;padding-top:1px}
 .card.on{background:#c6ee9f;outline:4px solid #3f8f3a}
-#ok.go{padding:2px 12px;font-size:12px;border-radius:11px;box-shadow:0 2px 0 #1f6e34}
+#ok.go{padding:2px 14px;font-size:12px;border-radius:11px;box-shadow:0 2px 0 #1f6e34;flex:none}
 
-#bubble{left:195px;top:38px;width:545px;min-height:98px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+#bubble{left:195px;top:36px;width:545px;min-height:92px;background:#fff;border:3px solid #6b4a2f;border-radius:18px;padding:8px 14px;font-weight:bold;font-size:15px;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
 .box{background:#fff6dc;border:4px solid #6b4a2f;border-radius:22px;padding:12px 24px}
-#cust{position:absolute;left:56px;top:34px;transition:transform .5s,opacity .5s;z-index:2}
+#cust{position:absolute;left:56px;top:30px;transition:transform .5s,opacity .5s;z-index:2}
 #cust.out{transform:translateX(-140px);opacity:0}
 #mom{position:absolute;left:24px;bottom:108px;z-index:2}
 #turn{display:none;position:fixed;inset:0;background:#2a1b12;color:#fff;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:30px}
@@ -133,8 +134,8 @@ let ac;function beep(f,d=.12){try{ac=ac||new (window.AudioContext||window.webkit
 const pick=a=>a[Math.random()*a.length|0];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 
-/* Larger rectangular tray artwork matching screenshot */
-function trayDishSVG(d,w=132,h=66){
+/* Big rectangular tray artwork fitted cleanly */
+function trayDishSVG(d,w=134,h=72){
  let bits='';
  for(let r=0;r<2;r++)for(let c=0;c<5;c++){
   const x=22+c*28+((r%2)*7), y=24+r*24;
@@ -188,13 +189,13 @@ function ingSVG(k){
 
 function extraSVG(k){
  if(k==='rice')return `<svg width="88" height="62" viewBox="0 0 110 76"><rect x="16" y="24" width="78" height="44" rx="10" fill="#f0f2f5" stroke="#5c4938" stroke-width="3"/><rect x="26" y="12" width="58" height="16" rx="7" fill="#fff" stroke="#5c4938" stroke-width="3"/><rect x="34" y="42" width="42" height="14" rx="4" fill="#8fd16a"/></svg>`;
- if(k==='coke')return bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',22,34);
- if(k==='soda_green')return bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',22,34);
- if(k==='soda_orange')return bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',22,34);
- if(k==='buko')return bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',22,34);
- if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',22,34);
- if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',22,34);
- if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',22,34);
+ if(k==='coke')return bottleSVG('COKE','#b81d24','#3a1414','#ff4d5a',20,28);
+ if(k==='soda_green')return bottleSVG('SODA','#2e9e5b','#9be8b8','#eafff0',20,28);
+ if(k==='soda_orange')return bottleSVG('COLA','#e67e22','#ffb366','#fff3e0',20,28);
+ if(k==='buko')return bottleSVG('BUKO','#6fc25a','#e8f7e4','#fff',20,28);
+ if(k==='calamansi')return bottleSVG('KAL','#8fd16a','#e9f79c','#fff',20,28);
+ if(k==='kape')return bottleSVG('KAPE','#6b3e26','#d99b66','#fff1d6',20,28);
+ if(k==='choco')return bottleSVG('CHOCO','#4a2511','#8c5230','#ffe4c4',20,28);
  if(k==='cassava')return dessertSVG('cassava',84,58);
  if(k==='leche')return dessertSVG('leche',84,58);
  return dessertSVG('buko_pie',84,58);
@@ -207,11 +208,11 @@ const look=()=>({skin:pick(['#f1c9a0','#dca77a','#b97f55','#9c6844']),hair:pick(
 
 function scenery(){
  return `<svg class="abs" width="1024" height="472" viewBox="0 0 1024 472">
-  <rect width="1024" height="150" fill="#d9eef5"/>
-  <rect y="114" width="1024" height="32" fill="#8b8f96"/>
-  <line x1="0" y1="130" x2="1024" y2="130" stroke="#fff" stroke-dasharray="18 14" stroke-width="3"/>
+  <rect width="1024" height="140" fill="#d9eef5"/>
+  <rect y="106" width="1024" height="32" fill="#8b8f96"/>
+  <line x1="0" y1="122" x2="1024" y2="122" stroke="#fff" stroke-dasharray="18 14" stroke-width="3"/>
   <rect width="1024" height="22" fill="#c99b52" stroke="#5c3d22" stroke-width="3"/>
-  <rect x="0" y="144" width="1024" height="328" fill="#8f5a32"/>
+  <rect x="0" y="136" width="1024" height="336" fill="#8f5a32"/>
  </svg>`;
 }
 
