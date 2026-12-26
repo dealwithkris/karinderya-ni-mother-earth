@@ -183,39 +183,40 @@ try{save={...save,...JSON.parse(localStorage.getItem('kme')||'{}')}}catch(e){}
 const store=()=>{try{localStorage.setItem('kme',JSON.stringify(save))}catch(e){}};
 let utangLog=[], introShown=false;
 
-/* Cheerful Chimes (No BGM) + Instant Filipino Girl Voice-Over */
-let ac, chimeOn=true, voiceSpoken=false, pendingAutoVoice=false;
-const INTRO_RULES_VOICE='Maligayang pagdating sa Karinderya ni Mother Earth. Narito ang mga patakaran: Una, piliin ang ulam, kanin, at inumin na gusto ng customer. Pangalawa, lutuin ito sa tamang sangkap at i-ahon sa berdeng bahagi, tapos gumamit ng Supot para sa take-out bago mag-Abot. Pangatlo, makipag-kwentuhan sa tambay at chismis, mag-ingat sa budol, at gamitin ang Calc para sakto ang sukli. Handa ka na bang magbenta?';
+/* Cheerful Warm Music Loop + Instant Opening Voice Prompt */
+let ac, bgmTimer=null, bgmOn=true, bgmStep=0, bgmTrackIdx=0, voiceSpoken=false, pendingAutoVoice=false;
+const INTRO_RULES_VOICE='Maligayang pagdating sa Karinderya ni Mother Earth. Una, piliin ang ulam, kanin, at inumin na gusto ng customer. Pangalawa, lutuin ito sa tamang sangkap, i-ahon sa berdeng bahagi, at gumamit ng Supot para sa take-out bago mag-Abot. Pangatlo, makipag-kwentuhan sa tambay at chismis, mag-ingat sa budol, at gamitin ang Calc para sakto ang sukli.';
+const CHEERFUL_TRACKS=[
+ {name:'Cheerful Morning',tempo:360,chord:[261.63,329.63,392.0],notes:[523.25,659.25,783.99,659.25,587.33,659.25,783.99,880.0,783.99,659.25,587.33,523.25]},
+ {name:'Sunny Kanto',tempo:330,chord:[293.66,369.99,440.0],notes:[587.33,739.99,880.0,739.99,659.25,739.99,880.0,987.77,880.0,739.99,659.25,587.33]}
+];
 
-function pickFilipinoGirlVoice(){
+function pickVoice(){
  if(!('speechSynthesis' in window))return null;
  const voices=speechSynthesis.getVoices()||[];
  if(!voices.length)return null;
- const femaleHints=/(female|woman|girl|maria|rosa|blessie|sofia|clara|ana|angel|hazel|zira|aria|jenny|kurumi|fil|tl|ph)/i;
- const isPh=v=>/^(fil|tl)(-|_|$)/i.test(v.lang||'');
- const phFemale=voices.find(v=>isPh(v)&&femaleHints.test(v.name));
- if(phFemale)return phFemale;
- const phAny=voices.find(isPh);
- if(phAny)return phAny;
- return voices.find(v=>femaleHints.test(v.name))||voices[0];
+ const femaleHints=/(female|woman|girl|maria|rosa|blessie|sofia|clara|ana|angel|hazel|zira|aria|jenny|fil|tl|ph)/i;
+ return voices.find(v=>/^(fil|tl)(-|_|$)/i.test(v.lang||'')&&femaleHints.test(v.name))
+  ||voices.find(v=>/^(fil|tl)(-|_|$)/i.test(v.lang||''))
+  ||voices.find(v=>femaleHints.test(v.name))
+  ||voices[0];
 }
 
-function speakFilipinoRules(text=INTRO_RULES_VOICE, markSpoken=false){
+function speakRules(text=INTRO_RULES_VOICE, markPending=false){
  if(!('speechSynthesis' in window))return;
  try{
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
-  const v=pickFilipinoGirlVoice();
+  const v=pickVoice();
   if(v)u.voice=v;
   u.lang=(v&&v.lang)||'fil-PH';
   u.rate=1.0;
-  u.pitch=1.22;
-  u.volume=1.0;
+  u.pitch=1.2;
   u.onstart=()=>{voiceSpoken=true;pendingAutoVoice=false};
-  u.onerror=()=>{if(markSpoken)pendingAutoVoice=true};
+  u.onerror=()=>{if(markPending)pendingAutoVoice=true};
   speechSynthesis.speak(u);
-  if(markSpoken)pendingAutoVoice=true;
- }catch(e){if(markSpoken)pendingAutoVoice=true}
+  if(markPending)pendingAutoVoice=true;
+ }catch(e){if(markPending)pendingAutoVoice=true}
 }
 
 function stopSpeech(){
@@ -225,53 +226,74 @@ function stopSpeech(){
 
 if('speechSynthesis' in window){
  speechSynthesis.addEventListener('voiceschanged',()=>{
-  if(!introShown&&pendingAutoVoice&&!voiceSpoken)speakFilipinoRules(INTRO_RULES_VOICE,true);
+  if(!introShown&&pendingAutoVoice&&!voiceSpoken)speakRules(INTRO_RULES_VOICE,true);
  });
 }
 
-/* Cheerful chime notes (C major pentatonic / bright bell) */
-function chime(freqs,stepMs=85,dur=.36,vol=.09){
- if(!chimeOn)return;
+function beep(f,d=.12){
  try{
   ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  if(ac.state==='suspended')ac.resume();
-  const now=ac.currentTime;
-  const list=Array.isArray(freqs)?freqs:[freqs];
-  list.forEach((f,i)=>{
-   const t=now+(i*stepMs)/1000;
-   const o=ac.createOscillator(), o2=ac.createOscillator(), g=ac.createGain();
-   o.type='sine'; o2.type='triangle';
-   o.frequency.setValueAtTime(f,t);
-   o2.frequency.setValueAtTime(f*2,t);
-   const g2=ac.createGain();
-   g2.gain.setValueAtTime(vol*.18,t);
-   g2.gain.exponentialRampToValueAtTime(.0005,t+dur*.45);
-   g.gain.setValueAtTime(.0008,t);
-   g.gain.exponentialRampToValueAtTime(vol,t+.012);
-   g.gain.exponentialRampToValueAtTime(.0005,t+dur);
-   o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ac.destination);
-   o.start(t); o2.start(t);
-   o.stop(t+dur+.04); o2.stop(t+dur+.04);
-  });
+  const t=ac.currentTime, o=ac.createOscillator(), lp=ac.createBiquadFilter(), g=ac.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(f,t);
+  lp.type='lowpass'; lp.frequency.setValueAtTime(2200,t);
+  g.gain.setValueAtTime(.001,t);
+  g.gain.exponentialRampToValueAtTime(.085,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  o.connect(lp); lp.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t+d+.02);
  }catch(e){}
 }
 
-function beep(f,d=.14){
- if(f>=950)chime([523.25,659.25,783.99,1046.5],75,Math.max(.28,d),.09);
- else if(f>=700)chime([659.25,783.99],70,.24,.08);
- else if(f<=220)chime([329.63,261.63],90,.22,.06);
- else chime([f,f*1.25],60,.2,.07);
+function syncBgmBtn(){
+ const t=CHEERFUL_TRACKS[bgmTrackIdx];
+ if($('bgmBtn'))$('bgmBtn').textContent=bgmOn?`🎵 ${t.name}`:'🔇 Music Off';
 }
 
-function toggleChime(){
- chimeOn=!chimeOn;
- if($('bgmBtn'))$('bgmBtn').textContent=chimeOn?'🔔 Chime On':'🔕 Chime Off';
- if(chimeOn)chime([523.25,659.25,783.99],70,.28,.08);
+function playBgmTick(){
+ if(!bgmOn||!ac||ac.state==='suspended')return;
+ try{
+  const pack=CHEERFUL_TRACKS[bgmTrackIdx], t=ac.currentTime, step=bgmStep%pack.notes.length;
+  if(step===0){
+   pack.chord.forEach((cf,i)=>{
+    const o=ac.createOscillator(), lp=ac.createBiquadFilter(), g=ac.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(cf,t); o.detune.setValueAtTime((i-1)*4,t);
+    lp.type='lowpass'; lp.frequency.setValueAtTime(1100,t);
+    g.gain.setValueAtTime(.0005,t); g.gain.linearRampToValueAtTime(.014,t+.06); g.gain.exponentialRampToValueAtTime(.0005,t+1.6);
+    o.connect(lp); lp.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t+1.65);
+   });
+  }
+  const f=pack.notes[step];
+  const o=ac.createOscillator(), lp=ac.createBiquadFilter(), g=ac.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(f,t);
+  lp.type='lowpass'; lp.frequency.setValueAtTime(1750,t);
+  g.gain.setValueAtTime(.0005,t); g.gain.linearRampToValueAtTime(.032,t+.015); g.gain.exponentialRampToValueAtTime(.0006,t+.32);
+  o.connect(lp); lp.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t+.34);
+  bgmStep++;
+  if(bgmStep>0&&bgmStep%(pack.notes.length*2)===0){
+   bgmTrackIdx=(bgmTrackIdx+1)%CHEERFUL_TRACKS.length;
+   syncBgmBtn();
+   restartBgmTimer();
+  }
+ }catch(e){}
 }
 
-addEventListener('pointerdown',()=>{
+function restartBgmTimer(){
+ if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
+ if(!bgmOn)return;
+ bgmTimer=setInterval(playBgmTick,CHEERFUL_TRACKS[bgmTrackIdx].tempo);
+}
+function startBgm(){if(bgmTimer)return;restartBgmTimer()}
+function toggleBgm(){
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}
- if(!introShown&&pendingAutoVoice&&!voiceSpoken)speakFilipinoRules(INTRO_RULES_VOICE,true);
+ if(!bgmOn){bgmOn=true;startBgm();}
+ else{bgmTrackIdx=(bgmTrackIdx+1)%CHEERFUL_TRACKS.length;bgmStep=0;restartBgmTimer();}
+ syncBgmBtn();
+}
+addEventListener('pointerdown',()=>{
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();startBgm();}catch(e){}
+ if(!introShown&&pendingAutoVoice&&!voiceSpoken)speakRules(INTRO_RULES_VOICE,true);
 },{once:true});
 
 const pick=a=>a[Math.random()*a.length|0];
@@ -505,11 +527,12 @@ function renderIntroOverlay(){
   <button class="go" id="startIntroBtn" style="font-size:17px;padding:8px 28px;align-self:center">Buksan ang Karinderya ▶</button>
  </div>`;
  stage.appendChild(ov);
- speakFilipinoRules(INTRO_RULES_VOICE,true);
+ speakRules(INTRO_RULES_VOICE,true);
  $('startIntroBtn').onclick=()=>{
   introShown=true;
   stopSpeech();
-  chime([523.25,659.25,783.99,1046.5],70,.32,.09);
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();startBgm();}catch(e){}
+  beep(780,.14);
   ov.remove();
  };
 }
@@ -517,15 +540,15 @@ function renderIntroOverlay(){
 function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
-<div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${chimeOn?'🔔 Chime On':'🔕 Chime Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
- $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how;$('bgmBtn').onclick=toggleChime;
+<div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${bgmOn?`🎵 ${CHEERFUL_TRACKS[bgmTrackIdx].name}`:'🔇 Music Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
+ $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how;$('bgmBtn').onclick=toggleBgm;
  renderIntroOverlay();
 }
 function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, use <b>Supot</b> for take-out, place on tray & tap <b>Abot</b><br>3️⃣ <b>Change:</b> watch out for budol scammers, use 🧮 Calc & give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=()=>{stopSpeech();title()}}
 function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="pill">🪙 ₱${save.coins}</div>${UPS.map(u=>`<button id="u_${u.k}" style="width:460px" ${save[u.k]||save.coins<u.p?'disabled':''}>${u.n} · ${u.d} · ${save[u.k]?'Owned ✔':'₱'+u.p}</button>`).join('')}<button class="go" id="b">Back</button></div>`;
  UPS.forEach(u=>$('u_'+u.k).onclick=()=>{save.coins-=u.p;save[u.k]=1;store();beep(880);shop()});$('b').onclick=title}
 
-function startDay(){stopSpeech();chime([523.25,659.25,783.99],75,.3,.08);day={n:0,max:6,sales:0,served:0,lost:0};next()}
+function startDay(){stopSpeech();day={n:0,max:6,sales:0,served:0,lost:0};next()}
 function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  const roll=Math.random();
  const mode=day.n>1 && roll<.22 ? 'scam' : day.n>1 && roll<.42 ? 'gossip' : 'order';
@@ -552,7 +575,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
   <button id="quit" style="padding:2px 10px">🏠 Mesa</button>
   <span class="pill">📅 Day ${save.day}</span>
   <span class="pill">🙂 ${day.n}/${day.max}</span>
-  <button id="bgmBtn" style="padding:2px 10px;font-size:12px">${chimeOn?'🔔 Chime On':'🔕 Chime Off'}</button>
+  <button id="bgmBtn" style="padding:2px 10px;font-size:12px">${bgmOn?`🎵 ${CHEERFUL_TRACKS[bgmTrackIdx].name}`:'🔇 Music Off'}</button>
   <span style="flex:1"></span>
   <div class="sales-box">Benta ngayon<br>🪙 ₱<span id="hudSales">${day.sales}</span></div>
   <div class="clock-box">10:40<br>AM</div>
@@ -569,7 +592,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  <div id="kwadernoPop"></div>
  <div id="calcPop"></div>`;
  $('quit').onclick=title;
- $('bgmBtn').onclick=toggleChime;
+ $('bgmBtn').onclick=toggleBgm;
  $('kusinaBtn').onclick=()=>say('Kusina trays are ready right on the counter!');
  if($('tbL'))$('tbL').onclick=()=>openTambayBubble(0);
  if($('tbR'))$('tbR').onclick=()=>openTambayBubble(1);
