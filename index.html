@@ -27,7 +27,7 @@ button:disabled{opacity:.45}
 /* Colored flat-screen TV positioned right beside Kanin, slightly angled for owner & customers */
 #wallTv{position:relative;width:124px;height:80px;flex:none;background:linear-gradient(135deg,#ff6b9d,#ffc857,#4ecdc4);border:4px solid #3b2d22;border-radius:10px;z-index:6;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px;box-shadow:0 3px 0 rgba(0,0,0,.28);transform:perspective(420px) rotateY(-12deg);cursor:pointer;transition:opacity .25s,filter .25s}
 #wallTv.idle-glow{box-shadow:0 0 0 3px #fff6dc,0 4px 12px rgba(255,200,87,.75)}
-#wallTv.tv-dim{opacity:.38;filter:grayscale(.45)}
+#wallTv.tv-dim{opacity:.45;filter:grayscale(.35)}
 .tv-screen{position:relative;flex:1;background:linear-gradient(135deg,#1d1633,#2c4a6e);border-radius:6px;color:#fff;font-size:8px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.12;padding:2px;overflow:hidden}
 .tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .tv-badge{position:relative;z-index:2;background:rgba(15,12,26,.72);padding:1px 4px;border-radius:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -41,6 +41,9 @@ button:disabled{opacity:.45}
 .yt-controls{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .yt-controls select,.yt-controls button{padding:2px 6px;font-size:10.5px;border-radius:8px;box-shadow:none}
 .yt-controls select{background:#fff;border:2px solid #6b4a2f;font-weight:bold;color:#4a2f1f;max-width:155px}
+
+/* Persistent background YouTube audio/video host (never reloaded on customer change) */
+#tvAudioHost{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px;overflow:hidden}
 
 /* Tambay bystanders along the street */
 .tambay{position:absolute;top:40px;z-index:1;cursor:pointer;opacity:.96;transition:transform .2s;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
@@ -121,6 +124,7 @@ h2{font-size:15px;text-align:center;line-height:1.05}
 </head>
 <body>
 <div id="stage"></div>
+<div id="tvAudioHost" aria-hidden="true"></div>
 <div id="turn">🌱<br>Please turn your phone sideways</div>
 <script>
 const $=id=>document.getElementById(id), stage=$('stage');
@@ -224,7 +228,7 @@ const YT_ALBUMS=[
   ]
  }
 ];
-let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, activeYtKey='';
+let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, mountedAudioKey='';
 
 const ING={
  chicken:'🍗 Chicken',pork:'🥩 Pork',soy:'Soy Bottle',vinegar:'Vinegar Bottle',
@@ -428,7 +432,7 @@ function startBgm(){if(tvOn){stopBgm();return}bgmOn=true;if(bgmTimer)return;rest
 function toggleBgm(){
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}
  if(!bgmOn){
-  if(tvOn){tvOn=false;activeYtKey='';ytPopOpen=false;if($('ytPop'))$('ytPop').classList.remove('on');syncTvState();}
+  if(tvOn)setTvPower(false);
   bgmOn=true;restartBgmTimer();
  }else{
   bgmTrackIdx=(bgmTrackIdx+1)%CHEERFUL_TRACKS.length;bgmStep=0;restartBgmTimer();
@@ -606,6 +610,21 @@ function ytEmbedSrc(muteOverride){
  return `https://www.youtube-nocookie.com/embed/${tr.id}?autoplay=1&mute=${mute}&loop=1&playlist=${tr.id}&rel=0&playsinline=1`;
 }
 
+function ensurePersistentAudioFrame(forceReload=false){
+ const host=$('tvAudioHost');if(!host)return;
+ if(!tvOn){
+  host.innerHTML='';
+  mountedAudioKey='';
+  return;
+ }
+ const tr=currentTrack();
+ const key=`${tr.id}|${tvMuted?1:0}`;
+ if(forceReload||key!==mountedAudioKey){
+  mountedAudioKey=key;
+  host.innerHTML=`<iframe id="ytAudioFrame" src="${ytEmbedSrc(tvMuted)}" allow="autoplay; encrypted-media" title="Persistent TV Audio"></iframe>`;
+ }
+}
+
 function wallTvHTML(){
  return `<div id="wallTv" title="Tap to open YouTube Lounge (angled for owner & customers)">
   <div class="tv-screen" id="tvScreen"></div>
@@ -636,7 +655,7 @@ function renderYtPop(){
    <b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📺 ${alb.album} · ${tr.title}</b>
    <button type="button" id="ytClose" style="padding:1px 7px;font-size:11px;border-radius:8px;box-shadow:none">✕</button>
   </div>
-  <iframe id="ytLargeFrame" src="${ytEmbedSrc(tvMuted)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${tr.title}"></iframe>
+  <iframe id="ytLargeFrame" src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${tr.title}"></iframe>
   <div class="yt-controls">
    <select id="ytAlbumSel">${YT_ALBUMS.map((a,i)=>`<option value="${i}"${i===tvAlbumIdx?' selected':''}>${a.album}</option>`).join('')}</select>
    <select id="ytTrackSel">${alb.tracks.map((t,i)=>`<option value="${i}"${i===tvTrackIdx?' selected':''}>${t.title}</option>`).join('')}</select>
@@ -650,22 +669,22 @@ function renderYtPop(){
    <a href="${tr.url}" target="_blank" rel="noopener" style="color:#2f7a3b;font-weight:bold">YouTube ↗</a>
   </div>`;
  $('ytClose').onclick=()=>{ytPopOpen=false;pop.classList.remove('on');syncTvState()};
- $('ytAlbumSel').onchange=e=>{tvAlbumIdx=+e.target.value;tvTrackIdx=0;activeYtKey='';setTvPower(true,true)};
- $('ytTrackSel').onchange=e=>{tvTrackIdx=+e.target.value;activeYtKey='';setTvPower(true,true)};
- $('ytPrev').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx-1+len)%len;activeYtKey='';setTvPower(true,true)};
- $('ytNext').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx+1)%len;activeYtKey='';setTvPower(true,true)};
- $('ytMuteToggle').onclick=()=>{tvMuted=!tvMuted;activeYtKey='';syncTvState();if(ytPopOpen)renderYtPop()};
+ $('ytAlbumSel').onchange=e=>{tvAlbumIdx=+e.target.value;tvTrackIdx=0;setTvPower(true,true)};
+ $('ytTrackSel').onchange=e=>{tvTrackIdx=+e.target.value;setTvPower(true,true)};
+ $('ytPrev').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx-1+len)%len;setTvPower(true,true)};
+ $('ytNext').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx+1)%len;setTvPower(true,true)};
+ $('ytMuteToggle').onclick=()=>{tvMuted=!tvMuted;ensurePersistentAudioFrame(true);syncTvState();if(ytPopOpen)renderYtPop()};
 }
 
 function setTvPower(on, forceReload=false){
  tvOn=!!on;
  if(tvOn){
   stopBgm();
-  if(forceReload)activeYtKey='';
+  ensurePersistentAudioFrame(forceReload);
  }else{
-  activeYtKey='';
   ytPopOpen=false;
   if($('ytPop'))$('ytPop').classList.remove('on');
+  ensurePersistentAudioFrame(false);
   startBgm();
  }
  syncTvState();
@@ -675,31 +694,31 @@ function setTvPower(on, forceReload=false){
 function syncTvState(){
  const tv=$('wallTv'), scr=$('tvScreen'), pop=$('ytPop'), pill=$('ytPill');
  if(!tv||!scr)return;
- const isBusy=C&&(C.phase==='cook'||C.phase==='pay');
  const isIdle=!C||C.phase==='gossip';
- if(isBusy&&ytPopOpen){ytPopOpen=false;if(pop)pop.classList.remove('on')}
- tv.classList.toggle('tv-dim',!!isBusy||!tvOn);
+ tv.classList.toggle('tv-dim',!tvOn);
  tv.classList.toggle('idle-glow',!!isIdle&&tvOn);
  const tr=currentTrack();
- const key=tvOn?`${tr.id}|${tvMuted?1:0}|${isBusy?1:0}`:'OFF';
- if(key!==activeYtKey){
-  activeYtKey=key;
-  if(!tvOn){
-   scr.innerHTML='<span class="tv-badge">OFF</span>';
+ if(!tvOn){
+  scr.innerHTML='<span class="tv-badge">OFF</span>';
+ }else{
+  if(!scr.querySelector('iframe')){
+   scr.innerHTML=`<iframe src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media" title="Kanin TV"></iframe><span class="tv-badge">▶ ${tr.title}</span>`;
   }else{
-   scr.innerHTML=`<iframe src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media" title="Kanin TV"></iframe><span class="tv-badge">${isBusy?'⏸️ '+tr.title:'▶ '+tr.title}</span>`;
+   const b=scr.querySelector('.tv-badge');
+   if(b)b.textContent=`▶ ${tr.title}`;
   }
+  ensurePersistentAudioFrame(false);
  }
  if($('tvPowerBtn'))$('tvPowerBtn').textContent=tvOn?'ON':'OFF';
  if($('tvMuteBtn'))$('tvMuteBtn').textContent=tvMuted?'🔇':'🔊';
  if(pill)pill.classList.toggle('on',ytPopOpen&&tvOn);
+ if(pop&&ytPopOpen&&tvOn)pop.classList.add('on');
 }
 
 function bindTvControls(){
  const tv=$('wallTv');
  if(tv){
   tv.onclick=()=>{
-   if(C&&(C.phase==='cook'||C.phase==='pay'))return;
    if(!tvOn)setTvPower(true);
    ytPopOpen=!ytPopOpen;
    if(ytPopOpen){renderYtPop();$('ytPop').classList.add('on')}
@@ -708,10 +727,9 @@ function bindTvControls(){
   };
  }
  if($('tvPowerBtn'))$('tvPowerBtn').onclick=e=>{e.stopPropagation();setTvPower(!tvOn,true)};
- if($('tvMuteBtn'))$('tvMuteBtn').onclick=e=>{e.stopPropagation();tvMuted=!tvMuted;activeYtKey='';syncTvState();if(ytPopOpen)renderYtPop()};
- if($('tvOpenBtn'))$('tvOpenBtn').onclick=e=>{e.stopPropagation();if(C&&(C.phase==='cook'||C.phase==='pay'))return;setTvPower(true);ytPopOpen=true;renderYtPop();$('ytPop').classList.add('on');syncTvState()};
+ if($('tvMuteBtn'))$('tvMuteBtn').onclick=e=>{e.stopPropagation();tvMuted=!tvMuted;ensurePersistentAudioFrame(true);syncTvState();if(ytPopOpen)renderYtPop()};
+ if($('tvOpenBtn'))$('tvOpenBtn').onclick=e=>{e.stopPropagation();setTvPower(true);ytPopOpen=true;renderYtPop();$('ytPop').classList.add('on');syncTvState()};
  if($('ytPill'))$('ytPill').onclick=()=>{
-  if(C&&(C.phase==='cook'||C.phase==='pay'))return;
   setTvPower(true);
   ytPopOpen=!ytPopOpen;
   if(ytPopOpen){renderYtPop();$('ytPop').classList.add('on')}
@@ -907,11 +925,12 @@ function renderIntroOverlay(){
  };
 }
 
-function title(){stop();activeYtKey='';stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
+function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
 <div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${bgmOn?`🎵 ${CHEERFUL_TRACKS[bgmTrackIdx].name}`:'🔇 Music Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
  $('play').onclick=startDay;$('shop').onclick=shop;$('how').onclick=how;$('bgmBtn').onclick=toggleBgm;
+ if(tvOn)ensurePersistentAudioFrame(false);
  renderIntroOverlay();
 }
 function how(){stage.innerHTML=scenery()+`<div class="scr center"><div class="box" style="font-size:17px;line-height:1.75">1️⃣ <b>Order:</b> tap what the customer wants<br>2️⃣ <b>Cook & Serve:</b> pick ingredients, boil in green, use <b>Supot</b> for take-out, place on tray & tap <b>Abot</b><br>3️⃣ <b>Utang & Bantay:</b> log credit terms in Kwaderno, let Ate Nena substitute when away, use 🧮 Calc & give exact change</div><button class="go" id="b">Got it!</button></div>`;$('b').onclick=()=>{stopSpeech();title()}}
@@ -926,7 +945,7 @@ function startDay(){
  next();
  if(collected>0&&$('hudSales'))$('hudSales').textContent=day.sales;
 }
-function next(){stop();activeYtKey='';if(day.n>=day.max)return endDay();day.n++;
+function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  if(day.n===3)substituteOn=!substituteOn;
  const roll=Math.random();
  const mode=day.n>1 && roll<.18 ? 'scam' : day.n>1 && roll<.36 ? 'gossip' : 'order';
