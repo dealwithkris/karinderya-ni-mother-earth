@@ -229,6 +229,7 @@ const YT_ALBUMS=[
  }
 ];
 let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, mountedAudioKey='';
+let ytApiReady=false, ytPlayer=null, ytPlayerReady=false;
 
 const ING={
  chicken:'🍗 Chicken',pork:'🥩 Pork',soy:'Soy Bottle',vinegar:'Vinegar Bottle',
@@ -607,18 +608,88 @@ function currentTrack(){const a=currentAlbum();return a.tracks[tvTrackIdx%a.trac
 function ytEmbedSrc(muteOverride){
  const tr=currentTrack();
  const mute=(muteOverride!==undefined?muteOverride:tvMuted)?1:0;
- return `https://www.youtube-nocookie.com/embed/${tr.id}?autoplay=1&mute=${mute}&loop=1&playlist=${tr.id}&rel=0&playsinline=1`;
+ return `https://www.youtube-nocookie.com/embed/${tr.id}?autoplay=1&mute=${mute}&enablejsapi=1&rel=0&playsinline=1`;
+}
+
+function advancePlaylistTrack(){
+ const alb=currentAlbum();
+ if(tvTrackIdx+1<alb.tracks.length){
+  tvTrackIdx++;
+ }else{
+  tvAlbumIdx=(tvAlbumIdx+1)%YT_ALBUMS.length;
+  tvTrackIdx=0;
+ }
+ if(tvOn)ensurePersistentAudioFrame(true);
+ syncTvState();
+ if(ytPopOpen)renderYtPop();
+}
+
+function ensureYtApiScript(){
+ if(window.YT&&window.YT.Player){ytApiReady=true;return;}
+ if(document.getElementById('ytIframeApiScript'))return;
+ const s=document.createElement('script');
+ s.id='ytIframeApiScript';
+ s.src='https://www.youtube.com/iframe_api';
+ document.head.appendChild(s);
+}
+
+window.onYouTubeIframeAPIReady=function(){
+ ytApiReady=true;
+ if(tvOn)ensurePersistentAudioFrame(true);
+};
+
+function applyPlayerMute(){
+ if(!ytPlayer||!ytPlayerReady)return;
+ try{
+  if(tvMuted)ytPlayer.mute();
+  else ytPlayer.unMute();
+ }catch(e){}
 }
 
 function ensurePersistentAudioFrame(forceReload=false){
  const host=$('tvAudioHost');if(!host)return;
  if(!tvOn){
-  host.innerHTML='';
   mountedAudioKey='';
+  if(ytPlayer&&ytPlayerReady){
+   try{ytPlayer.stopVideo();}catch(e){}
+  }
   return;
  }
+ ensureYtApiScript();
  const tr=currentTrack();
- const key=`${tr.id}|${tvMuted?1:0}`;
+ const key=`${tvAlbumIdx}:${tvTrackIdx}:${tr.id}`;
+ if(window.YT&&window.YT.Player){
+  if(!ytPlayer){
+   host.innerHTML='<div id="ytApiMount"></div>';
+   mountedAudioKey=key;
+   ytPlayerReady=false;
+   ytPlayer=new YT.Player('ytApiMount',{
+    width:'1',height:'1',videoId:tr.id,
+    playerVars:{autoplay:1,mute:tvMuted?1:0,rel:0,playsinline:1},
+    events:{
+     onReady:e=>{
+      ytPlayerReady=true;
+      applyPlayerMute();
+      try{e.target.playVideo();}catch(err){}
+     },
+     onStateChange:e=>{
+      if(e.data===YT.PlayerState.ENDED)advancePlaylistTrack();
+     }
+    }
+   });
+   return;
+  }
+  if(ytPlayerReady&&(forceReload||key!==mountedAudioKey)){
+   mountedAudioKey=key;
+   try{
+    ytPlayer.loadVideoById(tr.id);
+    applyPlayerMute();
+   }catch(e){}
+  }else if(ytPlayerReady){
+   applyPlayerMute();
+  }
+  return;
+ }
  if(forceReload||key!==mountedAudioKey){
   mountedAudioKey=key;
   host.innerHTML=`<iframe id="ytAudioFrame" src="${ytEmbedSrc(tvMuted)}" allow="autoplay; encrypted-media" title="Persistent TV Audio"></iframe>`;
@@ -652,7 +723,7 @@ function renderYtPop(){
  const alb=currentAlbum(), tr=currentTrack();
  pop.innerHTML=`
   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-   <b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📺 ${alb.album} · ${tr.title}</b>
+   <b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📺 ${alb.album} · ${tr.title} (${tvTrackIdx+1}/${alb.tracks.length})</b>
    <button type="button" id="ytClose" style="padding:1px 7px;font-size:11px;border-radius:8px;box-shadow:none">✕</button>
   </div>
   <iframe id="ytLargeFrame" src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${tr.title}"></iframe>
@@ -672,8 +743,8 @@ function renderYtPop(){
  $('ytAlbumSel').onchange=e=>{tvAlbumIdx=+e.target.value;tvTrackIdx=0;setTvPower(true,true)};
  $('ytTrackSel').onchange=e=>{tvTrackIdx=+e.target.value;setTvPower(true,true)};
  $('ytPrev').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx-1+len)%len;setTvPower(true,true)};
- $('ytNext').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx+1)%len;setTvPower(true,true)};
- $('ytMuteToggle').onclick=()=>{tvMuted=!tvMuted;ensurePersistentAudioFrame(true);syncTvState();if(ytPopOpen)renderYtPop()};
+ $('ytNext').onclick=()=>{advancePlaylistTrack()};
+ $('ytMuteToggle').onclick=()=>{tvMuted=!tvMuted;applyPlayerMute();syncTvState();if(ytPopOpen)renderYtPop()};
 }
 
 function setTvPower(on, forceReload=false){
@@ -697,7 +768,7 @@ function syncTvState(){
  const isIdle=!C||C.phase==='gossip';
  tv.classList.toggle('tv-dim',!tvOn);
  tv.classList.toggle('idle-glow',!!isIdle&&tvOn);
- const tr=currentTrack();
+ const alb=currentAlbum(), tr=currentTrack();
  if(!tvOn){
   scr.innerHTML='<span class="tv-badge">OFF</span>';
  }else{
@@ -705,7 +776,7 @@ function syncTvState(){
    scr.innerHTML=`<iframe src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media" title="Kanin TV"></iframe><span class="tv-badge">▶ ${tr.title}</span>`;
   }else{
    const b=scr.querySelector('.tv-badge');
-   if(b)b.textContent=`▶ ${tr.title}`;
+   if(b)b.textContent=`▶ ${tr.title} (${tvTrackIdx+1}/${alb.tracks.length})`;
   }
   ensurePersistentAudioFrame(false);
  }
@@ -727,7 +798,7 @@ function bindTvControls(){
   };
  }
  if($('tvPowerBtn'))$('tvPowerBtn').onclick=e=>{e.stopPropagation();setTvPower(!tvOn,true)};
- if($('tvMuteBtn'))$('tvMuteBtn').onclick=e=>{e.stopPropagation();tvMuted=!tvMuted;ensurePersistentAudioFrame(true);syncTvState();if(ytPopOpen)renderYtPop()};
+ if($('tvMuteBtn'))$('tvMuteBtn').onclick=e=>{e.stopPropagation();tvMuted=!tvMuted;applyPlayerMute();syncTvState();if(ytPopOpen)renderYtPop()};
  if($('tvOpenBtn'))$('tvOpenBtn').onclick=e=>{e.stopPropagation();setTvPower(true);ytPopOpen=true;renderYtPop();$('ytPop').classList.add('on');syncTvState()};
  if($('ytPill'))$('ytPill').onclick=()=>{
   setTvPower(true);
