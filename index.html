@@ -66,15 +66,15 @@ button:disabled{opacity:.45}
 
 /* Bottom bar */
 #bottomBar{position:absolute;left:10px;top:368px;width:1004px;height:96px;background:#f4d9a6;border:4px solid #6b4a2f;border-radius:12px;padding:5px 8px;display:flex;align-items:center;gap:6px;z-index:5}
-#bottleRack{display:flex;gap:4px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 4px;height:84px;width:156px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
+#bottleRack{display:flex;gap:4px;align-items:center;background:#fff6dc;border:3px solid #6b4a2f;border-radius:10px;padding:3px 4px;height:84px;width:146px;flex:none;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;z-index:6}
 .rack-group{display:flex;flex-direction:column;gap:2px;height:100%;flex:1 1 auto;padding:0 3px;min-width:0}
 .rack-title{font-size:8.5px;font-weight:bold;text-transform:uppercase;color:#6b4a2f;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rack-row{display:flex;gap:4px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:2px}
-.rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:60px;font-size:9px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap;background:transparent;border:none;box-shadow:none;padding:2px 3px;border-radius:8px}
+.rack-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;min-width:58px;font-size:9px;font-weight:bold;line-height:1.05;color:#4a2f1f;white-space:nowrap;background:transparent;border:none;box-shadow:none;padding:2px 3px;border-radius:8px}
 .rack-item:active{transform:translateY(1px);box-shadow:none}
 .rack-item.on{background:#c6ee9f;outline:2.5px solid #3f8f3a}
-#pinkTray{flex:1 1 auto;min-width:210px;max-width:270px;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:11.5px;line-height:1.15;overflow:hidden}
-#trayRice{width:104px;height:80px;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:bold;font-size:10.5px;line-height:1.05;padding:3px 6px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
+#pinkTray{flex:1 1 auto;min-width:185px;max-width:245px;height:80px;background:#ffd8e6;border:4px solid #e07aa0;border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a294b;text-align:center;font-size:11.5px;line-height:1.15;overflow:hidden}
+#trayRice{width:124px;height:80px;background:#f7e4c3;border:3px solid #6b4a2f;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:bold;font-size:10.5px;line-height:1.05;padding:3px 8px;text-align:center;flex:none;cursor:pointer;box-shadow:0 3px 0 #6b4a2f}
 #trayRice.on{background:#c6ee9f;outline:3px solid #3f8f3a}
 #trayRice:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 .tray-act{border-radius:10px;padding:3px 9px;font-size:11.5px;box-shadow:0 2px 0 #6b4a2f;white-space:nowrap}
@@ -82,6 +82,7 @@ button:disabled{opacity:.45}
 
 h2{font-size:15px;text-align:center;line-height:1.05}
 .bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#52b788,#ffd166,#e63946);transition:width .25s}
 .grid{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:stretch;width:100%;min-height:0;overflow-x:auto;overflow-y:hidden;padding:2px 4px;touch-action:pan-x;scrollbar-width:auto;flex:1 1 auto}
 .soda-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;width:100%;height:40px;background:#fff6dc;border:2px solid #6b4a2f;border-radius:10px;padding:2px 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:auto;flex:none}
 .soda-chip{display:flex;align-items:center;gap:4px;padding:1px 8px;border-radius:10px;font-size:11px;flex:0 0 auto;white-space:nowrap;background:#fff;height:30px}
@@ -825,7 +826,7 @@ function bottleRackHTML(){
   <div class="rack-group">
    <div class="rack-title">Kids & Kids-at-Heart Junk Foods</div>
    <div class="rack-row">
-    ${JUNK_SNACKS.map(j=>rackItemHTML(j.name,junkSVG(j,30,40))).join('')}
+    ${JUNK_SNACKS.map(j=>rackItemHTML(j.name,junkSVG(j,28,38))).join('')}
    </div>
   </div>
  </div>`;
@@ -834,7 +835,7 @@ function bottleRackHTML(){
 function bottomBarHTML(trayText='🍃 Pink Tray · Tap items to serve',extraBtn=''){
  return `<div id="bottomBar">
   ${bottleRackHTML()}
-  <button type="button" id="trayRice" title="Tap to add Kanin ₱15">${extraSVG('rice').replace('width="88" height="62"','width="72" height="40"')}<span>Kanin ₱15</span></button>
+  <button type="button" id="trayRice" title="Tap to add Kanin ₱15">${extraSVG('rice').replace('width="88" height="62"','width="92" height="40"')}<span>Kanin ₱15</span></button>
   <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0">
    <div id="pinkTray">${trayText}</div>
    ${wallTvHTML()}
@@ -881,8 +882,8 @@ function mountCalc(parent,onEqual){
 }
 
 /* game */
-let day, raf=null, C;
-const stop=()=>cancelAnimationFrame(raf);
+let day, raf=null, timerInt=null, C;
+const stop=()=>{cancelAnimationFrame(raf);if(timerInt){clearInterval(timerInt);timerInt=null}};
 const menu=()=>DISH.slice(0,Math.min(DISH.length,6+save.day));
 const ownerLabel=()=>substituteOn?'Ate Nena (Bantay)':'Mother Earth';
 const ownerSprite=()=>substituteOn?substituteOwner():mother();
@@ -1030,6 +1031,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  if(Math.random()<.6)wants.push(pick(SODAS).n);
  const scam=pick(SCAMMERS);
  const gossip=pick(CHISMIS);
+ const maxTime=save.time?95:75;
  C={
   name:mode==='scam'?scam.name:mode==='gossip'?gossip.name:profile.name,
   role:mode==='order'?(isUtang?`${profile.role} · Utang`:profile.role):(mode==='gossip'?'Chismis Neighbor':'Budol Visitor'),
@@ -1040,7 +1042,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
   supot:false,
   sabaw:false,
   look:look(mode==='order'?profile.age:(mode==='gossip'?'senior':'adult')),
-  wants,sel:[],cooked:0,tray:[],mistakes:0,phase:mode,scam,gossip,gossipIdx:0
+  wants,sel:[],cooked:0,tray:[],mistakes:0,phase:mode,scam,gossip,gossipIdx:0,maxTime,left:maxTime
  };
  stage.innerHTML=scenery()+tambayHTML()+`
  <div class="abs" id="hud">
@@ -1081,13 +1083,27 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  syncTambayBubbles();
  renderOrderList();
  setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);
+ timerInt=setInterval(()=>{
+  if(!C||C.phase==='done')return;
+  C.left--;
+  const bar=$('tbar'), lbl=$('tLbl');
+  if(bar)bar.style.width=Math.max(0,C.left/C.maxTime*100)+'%';
+  if(lbl)lbl.textContent=`⏳ ${Math.max(0,C.left)}s`;
+  if(C.left<=0){
+   stop();day.lost++;beep(200,.3);
+   say('Hala, ang tagal! Aalis na muna ako. 😔');
+   $('panel').innerHTML=`<h2 style="margin-top:34px">⏳ Time's up!</h2><button class="go" id="n">Next customer</button>`;
+   $('n').onclick=next;
+  }
+ },1000);
  if(mode==='scam')scamStep();
  else if(mode==='gossip')gossipStep();
  else orderStep();
 }
 const say=t=>$('bubble').innerHTML=`<span style="color:#2f7a3b">${C.name}</span> <span style="font-size:11px;background:#f4d9a6;border:1.5px solid #6b4a2f;border-radius:99px;padding:0 7px;color:#4a2f1f">${C.role}</span><br>${t}`;
 function head(title){
- $('panel').innerHTML=`<div style="width:100%;display:flex;justify-content:center;align-items:center"><h2>${title}</h2></div>`;
+ const pct=Math.max(0,C.left/C.maxTime*100);
+ $('panel').innerHTML=`<div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${title}</h2><span id="tLbl" style="font-size:11.5px;font-weight:bold;color:#6b4a2f;white-space:nowrap">⏳ ${Math.max(0,C.left)}s</span></div><div class="bar"><i id="tbar" style="width:${pct}%"></i></div>`;
 }
 function add(html){const d=document.createElement('div');d.style.display='contents';d.innerHTML=html;$('panel').append(...d.children)}
 
@@ -1165,14 +1181,14 @@ function scamStep(){
   </div>
  </div>`);
  $('rejectScam').onclick=()=>{
-  beep(960,.25);save.coins+=C.scam.reward;day.sales+=C.scam.reward;day.served++;store();
+  C.phase='done';stop();beep(960,.25);save.coins+=C.scam.reward;day.sales+=C.scam.reward;day.served++;store();
   if($('hudSales'))$('hudSales').textContent=day.sales;
   say('Hala, bistado! Alis na nga ako! 🏃');
   $('panel').innerHTML=`<h2 style="margin-top:34px">🛡️ Budol Dodged!</h2><h2>Saved ₱${C.scam.loss} + Bonus ₱${C.scam.reward}</h2><button class="go" id="n">Next customer</button>`;
   $('n').onclick=next;
  };
  $('fallScam').onclick=()=>{
-  beep(170,.35);save.coins=Math.max(0,save.coins-C.scam.loss);day.lost++;store();
+  C.phase='done';stop();beep(170,.35);save.coins=Math.max(0,save.coins-C.scam.loss);day.lost++;store();
   say('Haha salamat sa libre! Bye! 😈');
   $('panel').innerHTML=`<h2 style="margin-top:34px">💸 Na-budol!</h2><h2>Lost ₱${C.scam.loss} — double-check next time!</h2><button class="go" id="n">Next customer</button>`;
   $('n').onclick=next;
@@ -1203,7 +1219,7 @@ function cookStep(){C.phase='cook';renderOrderList();syncJunkRack();syncTvState(
  list.forEach((k,i)=>$('g'+i).onclick=()=>{if(!d.i.includes(k)){C.mistakes++;beep(180);return}$('g'+i).disabled=true;got++;beep(600+got*80);if(got==3)boil(d,todo)})}
 
 function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
- [...$('panel').children].slice(1).forEach(e=>e.remove());
+ [...$('panel').children].slice(2).forEach(e=>e.remove());
  add(`${trayDishSVG(d,240,108)}<div class="bar" style="height:24px"><span class="abs" style="left:${lo}%;width:${hi-lo}%;height:100%;background:#9be07a"></span><span class="abs" id="pin" style="width:7px;height:100%;background:#d9412e"></span></div><div id="msg"><b>Tap when the red line is in the green!</b></div><button class="warm" id="off" style="font-size:18px">🍲 Take it off the fire</button>`);
  let t0=performance.now(),v=0;const tick=t=>{if(!$('pin'))return;v=(Math.max(0,t-t0)/32)%100;$('pin').style.left=v+'%';raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
  $('off').onclick=()=>{if(v>=lo&&v<=hi){cancelAnimationFrame(raf);beep(990,.3);C.cooked++;renderOrderList();C.cooked<todo.length?cookStep():serveStep()}else{C.mistakes++;beep(180);$('msg').innerHTML=`<b>${v<lo?'Still raw!':'Too long!'} Try again.</b>`;t0=performance.now()}}}
@@ -1237,6 +1253,7 @@ function payStep(){
    </div>`);
   $('abotBtn').onclick=()=>$('logUtangBtn').click();
   $('logUtangBtn').onclick=()=>{
+   C.phase='done';stop();
    utangLog.push({name:C.name,amt:total,term:term.key,termLabel:term.label,dueDay,paid:false});
    day.served++;beep(820,.22);
    say(`Salamat ${ownerLabel()}! Babalik ako sa ${term.label} para magbayad! 💚`);
@@ -1244,6 +1261,7 @@ function payStep(){
    $('n').onclick=next;
   };
   $('denyUtangBtn').onclick=()=>{
+   C.phase='done';stop();
    day.lost++;beep(220,.22);
    say('Ay sige po, sa susunod na lang ako bibili. 😔');
    $('panel').innerHTML=`<h2 style="margin-top:34px">🛑 Utang Declined</h2><h2>No credit extended</h2><button class="go" id="n">Next customer</button>`;
@@ -1263,7 +1281,7 @@ function payStep(){
  $('clr').onclick=()=>{given=0;$('sum').textContent='₱0'};
  $('abotBtn').onclick=()=>$('ok').click();
  $('ok').onclick=()=>{if(given!==change){C.mistakes++;beep(180);say(`I paid ₱${paid}. Please count again.`);return}
-  stop();pop.classList.remove('on');const stars=Math.max(1,3-C.mistakes), tip=Math.max(0,3-C.mistakes)*(save.tip?8:4);day.sales+=total+tip;save.coins+=total+tip;day.served++;store();beep(1040,.4);
+  C.phase='done';stop();pop.classList.remove('on');const stars=Math.max(1,3-C.mistakes), tip=Math.max(0,3-C.mistakes)*(save.tip?8:4);day.sales+=total+tip;save.coins+=total+tip;day.served++;store();beep(1040,.4);
   if($('hudSales'))$('hudSales').textContent=day.sales;
   say('Salamat po! Babalik ako! 💚');$('panel').innerHTML=`<h2 style="margin-top:34px">${'⭐'.repeat(stars)}</h2><h2>Sale ₱${total} + Tip ₱${tip}</h2><button class="go" id="n">Next customer</button>`;$('n').onclick=next}
 }
