@@ -35,12 +35,14 @@ button:disabled{opacity:.45}
 .tv-mini-btn{padding:0 4px;font-size:8px;border-width:1.5px;border-radius:6px;box-shadow:none;line-height:1.3}
 
 /* Dismissible YouTube Lounge popover */
-#ytPop{position:absolute;left:286px;bottom:108px;width:348px;background:#fff9ea;border:4px solid #6b4a2f;border-radius:16px;padding:8px 10px;z-index:9;display:none;flex-direction:column;gap:5px;box-shadow:0 6px 0 rgba(0,0,0,.35);font-size:11.5px}
+#ytPop{position:absolute;left:286px;bottom:108px;width:368px;background:#fff9ea;border:4px solid #6b4a2f;border-radius:16px;padding:8px 10px;z-index:9;display:none;flex-direction:column;gap:5px;box-shadow:0 6px 0 rgba(0,0,0,.35);font-size:11.5px}
 #ytPop.on{display:flex}
-.yt-preview{width:100%;height:112px;border:2px solid #6b4a2f;border-radius:10px;background:linear-gradient(135deg,#1d1633,#2c4a6e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center}
+.yt-preview{position:relative;width:100%;height:164px;border:2px solid #6b4a2f;border-radius:10px;background:linear-gradient(135deg,#1d1633,#2c4a6e);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.yt-preview iframe,.yt-preview #ytPopApiMount{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.yt-bottom-title{position:relative;z-index:2;background:rgba(15,12,26,.88);color:#fff6dc;padding:3px 8px;font-size:10.5px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yt-controls{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .yt-controls select,.yt-controls button{padding:2px 6px;font-size:10.5px;border-radius:8px;box-shadow:none}
-.yt-controls select{background:#fff;border:2px solid #6b4a2f;font-weight:bold;color:#4a2f1f;max-width:155px}
+.yt-controls select{background:#fff;border:2px solid #6b4a2f;font-weight:bold;color:#4a2f1f;max-width:165px}
 
 /* Fallback background YouTube audio/video host */
 #tvAudioHost{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px;overflow:hidden}
@@ -233,8 +235,8 @@ const YT_ALBUMS=[
   ]
  }
 ];
-let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, mountedAudioKey='', tvAutoplayBlocked=false;
-let ytApiReady=false, ytPlayer=null, ytPlayerReady=false;
+let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, mountedAudioKey='', mountedPopKey='', tvAutoplayBlocked=false;
+let ytApiReady=false, ytPlayer=null, ytPlayerReady=false, ytPopPlayer=null, ytPopPlayerReady=false;
 
 const ING={
  chicken:'🍗 Chicken',pork:'🥩 Pork',soy:'Soy Bottle',vinegar:'Vinegar Bottle',
@@ -653,30 +655,91 @@ window.onYouTubeIframeAPIReady=function(){
 };
 
 function applyPlayerMute(){
- if(!ytPlayer||!ytPlayerReady)return;
- try{
-  if(tvMuted){
-   ytPlayer.mute();
-   tvAutoplayBlocked=false;
-  }else{
-   ytPlayer.unMute();
-   ytPlayer.playVideo();
+ if(ytPlayer&&ytPlayerReady){
+  try{
+   if(tvMuted){
+    ytPlayer.mute();
+    tvAutoplayBlocked=false;
+   }else{
+    ytPlayer.unMute();
+    ytPlayer.playVideo();
+   }
+  }catch(e){
+   if(!tvMuted)tvAutoplayBlocked=true;
   }
- }catch(e){
-  if(!tvMuted)tvAutoplayBlocked=true;
+ }
+ if(ytPopPlayer&&ytPopPlayerReady){
+  try{ytPopPlayer.mute();if(tvOn)ytPopPlayer.playVideo();}catch(e){}
  }
 }
 
 function retryTvPlayback(){
- if(!ytPlayer||!ytPlayerReady)return;
- try{
-  if(!tvMuted)ytPlayer.unMute();
-  ytPlayer.playVideo();
-  tvAutoplayBlocked=false;
-  syncTvState();
-  if(ytPopOpen)renderYtPop();
- }catch(e){
-  tvAutoplayBlocked=true;
+ if(ytPlayer&&ytPlayerReady){
+  try{
+   if(!tvMuted)ytPlayer.unMute();
+   ytPlayer.playVideo();
+   tvAutoplayBlocked=false;
+  }catch(e){tvAutoplayBlocked=true;}
+ }
+ if(ytPopPlayer&&ytPopPlayerReady){
+  try{ytPopPlayer.mute();ytPopPlayer.playVideo();}catch(e){}
+ }
+ syncTvState();
+ if(ytPopOpen)renderYtPop();
+}
+
+function ensurePopPlayer(forceReload=false){
+ const host=$('ytPopScreen');
+ if(!host)return;
+ if(!tvOn){
+  mountedPopKey='';
+  if(ytPopPlayer&&ytPopPlayerReady){
+   try{ytPopPlayer.stopVideo();}catch(e){}
+  }
+  return;
+ }
+ ensureYtApiScript();
+ const tr=currentTrack();
+ const syncSec=(ytPlayer&&ytPlayerReady&&typeof ytPlayer.getCurrentTime==='function')?Math.floor(ytPlayer.getCurrentTime()||0):0;
+ const key=`${tvAlbumIdx}:${tvTrackIdx}:${tr.id}`;
+ if(window.YT&&window.YT.Player){
+  const mountEl=$('ytPopApiMount');
+  if(!ytPopPlayer||!mountEl||!host.contains(mountEl)){
+   if(ytPopPlayer&&typeof ytPopPlayer.destroy==='function'){
+    try{ytPopPlayer.destroy();}catch(e){}
+   }
+   const div=document.createElement('div');
+   div.id='ytPopApiMount';
+   host.prepend(div);
+   mountedPopKey=key;
+   ytPopPlayerReady=false;
+   ytPopPlayer=new YT.Player('ytPopApiMount',{
+    width:'100%',height:'100%',videoId:tr.id,
+    playerVars:{autoplay:1,mute:1,controls:0,rel:0,playsinline:1,start:syncSec},
+    events:{
+     onReady:e=>{
+      ytPopPlayerReady=true;
+      try{e.target.mute();e.target.playVideo();}catch(err){}
+     }
+    }
+   });
+   return;
+  }
+  if(ytPopPlayerReady&&(forceReload||key!==mountedPopKey)){
+   mountedPopKey=key;
+   try{ytPopPlayer.loadVideoById({videoId:tr.id,startSeconds:syncSec});ytPopPlayer.mute();}catch(e){}
+  }
+  return;
+ }
+ if(forceReload||key!==mountedPopKey||!host.querySelector('iframe')){
+  mountedPopKey=key;
+  const old=host.querySelector('iframe');
+  if(old)old.remove();
+  const ifr=document.createElement('iframe');
+  ifr.src=ytEmbedSrc(true)+(syncSec?`&start=${syncSec}`:'');
+  ifr.allow='autoplay; encrypted-media';
+  ifr.title='Big TV';
+  host.prepend(ifr);
  }
 }
 
@@ -686,9 +749,13 @@ function ensurePersistentAudioFrame(forceReload=false){
  if(!host)return;
  if(!tvOn){
   mountedAudioKey='';
+  mountedPopKey='';
   tvAutoplayBlocked=false;
   if(ytPlayer&&ytPlayerReady){
    try{ytPlayer.stopVideo();}catch(e){}
+  }
+  if(ytPopPlayer&&ytPopPlayerReady){
+   try{ytPopPlayer.stopVideo();}catch(e){}
   }
   return;
  }
@@ -724,10 +791,23 @@ function ensurePersistentAudioFrame(forceReload=false){
      },
      onStateChange:e=>{
       if(e.data===YT.PlayerState.ENDED)advancePlaylistTrack();
-      if(e.data===YT.PlayerState.PLAYING){tvAutoplayBlocked=false;syncTvState();if(ytPopOpen)renderYtPop();}
+      if(e.data===YT.PlayerState.PLAYING){
+       tvAutoplayBlocked=false;
+       if(ytPopOpen&&ytPopPlayer&&ytPopPlayerReady){
+        try{
+         const cur=e.target.getCurrentTime();
+         const popCur=ytPopPlayer.getCurrentTime();
+         if(Math.abs(cur-popCur)>2.5)ytPopPlayer.seekTo(cur,true);
+         ytPopPlayer.playVideo();
+        }catch(err){}
+       }
+       syncTvState();
+       if(ytPopOpen)updateYtPopTitle();
+      }
      }
     }
    });
+   if(ytPopOpen)ensurePopPlayer(forceReload);
    return;
   }
   if(ytPlayerReady&&(forceReload||key!==mountedAudioKey)){
@@ -739,6 +819,7 @@ function ensurePersistentAudioFrame(forceReload=false){
   }else if(ytPlayerReady){
    applyPlayerMute();
   }
+  if(ytPopOpen)ensurePopPlayer(forceReload);
   return;
  }
  if(forceReload||key!==mountedAudioKey||!host.querySelector('iframe')){
@@ -752,6 +833,7 @@ function ensurePersistentAudioFrame(forceReload=false){
   ifr.title='Kanin TV';
   host.prepend(ifr);
  }
+ if(ytPopOpen)ensurePopPlayer(forceReload);
 }
 
 function wallTvHTML(){
@@ -777,18 +859,25 @@ function tambayHTML(){
  `;
 }
 
+function updateYtPopTitle(){
+ const alb=currentAlbum(), tr=currentTrack();
+ const el=$('ytBottomTitleText');
+ if(el)el.textContent=`${tvOn?(tvMuted?'🔇':'▶'):'⏹'} ${tr.title} · ${alb.album} (${tvTrackIdx+1}/${alb.tracks.length})`;
+}
+
 function renderYtPop(){
  const pop=$('ytPop');if(!pop)return;
  const alb=currentAlbum(), tr=currentTrack();
  pop.innerHTML=`
   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-   <b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📺 ${alb.album} · ${tr.title} (${tvTrackIdx+1}/${alb.tracks.length})</b>
+   <b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📺 Big TV · Synced with Wall TV</b>
    <button type="button" id="ytClose" style="padding:1px 7px;font-size:11px;border-radius:8px;box-shadow:none">✕</button>
   </div>
-  <div class="yt-preview">
-   <div style="font-size:13px;font-weight:bold">${tvOn?(tvMuted?'🔇 Muted · Playing on Wall TV':'🔊 Live on Wall TV'):'⏹ TV Off'}</div>
-   <div style="font-size:11px;opacity:.92">${alb.album} — ${tr.title}</div>
-   ${tvAutoplayBlocked&&!tvMuted?'<button type="button" class="warm" id="ytRetryPlay" style="padding:2px 9px;font-size:10.5px">Tap to Unmute / Play</button>':''}
+  <div class="yt-preview" id="ytPopScreen">
+   <div class="yt-bottom-title">
+    <span id="ytBottomTitleText" style="overflow:hidden;text-overflow:ellipsis">${tvOn?(tvMuted?'🔇':'▶'):'⏹'} ${tr.title} · ${alb.album} (${tvTrackIdx+1}/${alb.tracks.length})</span>
+    ${tvAutoplayBlocked&&!tvMuted?'<button type="button" class="warm" id="ytRetryPlay" style="padding:1px 6px;font-size:9.5px;flex:none">Tap 🔊</button>':''}
+   </div>
   </div>
   <div class="yt-controls">
    <select id="ytAlbumSel">${YT_ALBUMS.map((a,i)=>`<option value="${i}"${i===tvAlbumIdx?' selected':''}>${a.album}</option>`).join('')}</select>
@@ -802,13 +891,19 @@ function renderYtPop(){
    </div>
    <a href="${tr.url}" target="_blank" rel="noopener" style="color:#2f7a3b;font-weight:bold">YouTube ↗</a>
   </div>`;
- $('ytClose').onclick=()=>{ytPopOpen=false;pop.classList.remove('on');syncTvState()};
+ $('ytClose').onclick=()=>{
+  ytPopOpen=false;pop.classList.remove('on');
+  mountedPopKey='';
+  if(ytPopPlayer&&ytPopPlayerReady){try{ytPopPlayer.stopVideo();}catch(e){}}
+  syncTvState();
+ };
  if($('ytRetryPlay'))$('ytRetryPlay').onclick=()=>retryTvPlayback();
  $('ytAlbumSel').onchange=e=>{tvAlbumIdx=+e.target.value;tvTrackIdx=0;setTvPower(true,true)};
  $('ytTrackSel').onchange=e=>{tvTrackIdx=+e.target.value;setTvPower(true,true)};
  $('ytPrev').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx-1+len)%len;setTvPower(true,true)};
  $('ytNext').onclick=()=>{advancePlaylistTrack()};
  $('ytMuteToggle').onclick=()=>{tvMuted=!tvMuted;applyPlayerMute();syncTvState();if(ytPopOpen)renderYtPop()};
+ ensurePopPlayer(true);
 }
 
 function setTvPower(on, forceReload=false){
@@ -849,7 +944,7 @@ function syncTvState(){
  if($('tvPowerBtn'))$('tvPowerBtn').textContent=tvOn?'ON':'OFF';
  if($('tvMuteBtn'))$('tvMuteBtn').textContent=tvMuted?'🔇':'🔊';
  if(pill)pill.classList.toggle('on',ytPopOpen&&tvOn);
- if(pop&&ytPopOpen&&tvOn)pop.classList.add('on');
+ if(pop&&ytPopOpen&&tvOn){pop.classList.add('on');updateYtPopTitle();}
 }
 
 function bindTvControls(){
@@ -859,7 +954,7 @@ function bindTvControls(){
    if(!tvOn)setTvPower(true);
    ytPopOpen=!ytPopOpen;
    if(ytPopOpen){renderYtPop();$('ytPop').classList.add('on')}
-   else if($('ytPop'))$('ytPop').classList.remove('on');
+   else if($('ytPop')){$('ytPop').classList.remove('on');mountedPopKey='';}
    syncTvState();
   };
  }
@@ -870,7 +965,7 @@ function bindTvControls(){
   setTvPower(true);
   ytPopOpen=!ytPopOpen;
   if(ytPopOpen){renderYtPop();$('ytPop').classList.add('on')}
-  else if($('ytPop'))$('ytPop').classList.remove('on');
+  else if($('ytPop')){$('ytPop').classList.remove('on');mountedPopKey='';}
   syncTvState();
  };
  syncTvState();
