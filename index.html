@@ -21,23 +21,23 @@ button:disabled{opacity:.45}
 #hud{left:8px;top:6px;right:8px;display:flex;gap:6px;align-items:center;z-index:4;pointer-events:none}
 #hud>*{pointer-events:auto}
 .pill{background:#fff6dc;border:3px solid #6b4a2f;border-radius:99px;padding:2px 11px;font-weight:bold;font-size:13px}
-.clock-box{background:#3b3e45;color:#fff;border:3px solid #222;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
+.clock-box{background:#3b3e45;color:#fff;border:3px solid #222;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center;min-width:66px}
 .sales-box{background:#2e8b4e;color:#e8ffcf;border:3px solid #1d5c33;border-radius:10px;padding:2px 10px;font-weight:bold;font-size:13px;line-height:1.05;text-align:center}
 
 /* Colored flat-screen TV positioned beside Kanin, slightly angled for owner & customers */
 #wallTv{position:relative;width:110px;height:80px;flex:none;background:linear-gradient(135deg,#ff6b9d,#ffc857,#4ecdc4);border:4px solid #3b2d22;border-radius:10px;z-index:6;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px;box-shadow:0 3px 0 rgba(0,0,0,.28);transform:perspective(420px) rotateY(-12deg);cursor:pointer;transition:opacity .25s,filter .25s}
 #wallTv.idle-glow{box-shadow:0 0 0 3px #fff6dc,0 4px 12px rgba(255,200,87,.75)}
 #wallTv.tv-dim{opacity:.45;filter:grayscale(.35)}
-.tv-screen{position:relative;flex:1;background:linear-gradient(135deg,#1d1633,#2c4a6e);border-radius:6px;color:#fff;font-size:8px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.12;padding:2px;overflow:hidden}
-.tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
-.tv-badge{position:relative;z-index:2;background:rgba(15,12,26,.72);padding:1px 4px;border-radius:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-screen{position:relative;flex:1;background:linear-gradient(135deg,#1d1633,#2c4a6e);border-radius:6px;color:#fff;font-size:8px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:3px;overflow:hidden;gap:2px}
+.tv-badge{position:relative;z-index:2;background:rgba(15,12,26,.78);padding:2px 5px;border-radius:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-sub{font-size:7px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tv-bar{display:flex;justify-content:space-between;align-items:center;gap:2px;margin-top:3px}
 .tv-mini-btn{padding:0 4px;font-size:8px;border-width:1.5px;border-radius:6px;box-shadow:none;line-height:1.3}
 
 /* Dismissible YouTube Lounge popover */
 #ytPop{position:absolute;left:286px;bottom:108px;width:348px;background:#fff9ea;border:4px solid #6b4a2f;border-radius:16px;padding:8px 10px;z-index:9;display:none;flex-direction:column;gap:5px;box-shadow:0 6px 0 rgba(0,0,0,.35);font-size:11.5px}
 #ytPop.on{display:flex}
-#ytPop iframe{width:100%;height:146px;border:2px solid #6b4a2f;border-radius:10px;background:#111}
+.yt-preview{width:100%;height:112px;border:2px solid #6b4a2f;border-radius:10px;background:linear-gradient(135deg,#1d1633,#2c4a6e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center}
 .yt-controls{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .yt-controls select,.yt-controls button{padding:2px 6px;font-size:10.5px;border-radius:8px;box-shadow:none}
 .yt-controls select{background:#fff;border:2px solid #6b4a2f;font-weight:bold;color:#4a2f1f;max-width:155px}
@@ -57,6 +57,8 @@ button:disabled{opacity:.45}
 /* Counter & panel with Order List right beside ulam */
 #counterFrame{position:absolute;left:10px;top:138px;width:1004px;height:224px;background:#cfd3d8;border:4px solid #5c4938;border-radius:10px;padding:6px;display:flex;gap:6px;z-index:2}
 #panel{position:relative;flex:1;min-width:0;height:100%;background:#e6e8ec;border:3px solid #6b5848;border-radius:8px;padding:4px 8px;display:flex;flex-direction:column;gap:2px;align-items:center;overflow:hidden}
+#kusinaDrawer{position:absolute;inset:0;background:rgba(255,249,234,.97);z-index:4;display:none;flex-direction:column;gap:6px;padding:10px 14px;overflow-y:auto}
+#kusinaDrawer.on{display:flex}
 #orderList{width:150px;height:100%;background:#fff9ea;border:3px solid #6b4a2f;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;flex:none;overflow:hidden;box-shadow:inset 0 0 0 2px #f2dfc0}
 .order-head{font-size:12px;font-weight:bold;text-align:center;color:#4a2f1f;border-bottom:2px dashed #c8a97e;padding-bottom:3px}
 .order-items{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding-right:2px;scrollbar-width:thin}
@@ -79,6 +81,7 @@ button:disabled{opacity:.45}
 #trayRice:active{transform:translateY(2px);box-shadow:0 1px 0 #6b4a2f}
 .tray-act{border-radius:10px;padding:3px 8px;font-size:11px;box-shadow:0 2px 0 #6b4a2f;white-space:nowrap}
 .tray-act.on{background:#c6ee9f;outline:3px solid #3f8f3a}
+.tray-act.req{background:#ffe082;outline:2.5px solid #c47f00}
 
 h2{font-size:15px;text-align:center;line-height:1.05}
 .bar{width:100%;height:12px;background:#fff;border:2px solid #6b4a2f;border-radius:99px;overflow:hidden;position:relative;flex:none}
@@ -230,7 +233,7 @@ const YT_ALBUMS=[
   ]
  }
 ];
-let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, mountedAudioKey='';
+let tvOn=true, tvMuted=false, ytPopOpen=false, tvAlbumIdx=0, tvTrackIdx=0, mountedAudioKey='', tvAutoplayBlocked=false;
 let ytApiReady=false, ytPlayer=null, ytPlayerReady=false;
 
 const ING={
@@ -274,13 +277,16 @@ const JUNK_SNACKS=[
  {name:'Choco Bar',tag:'CHOCO',bg:'#6b3e26',accent:'#f5e2cf',kind:'choco'},
  {name:'Lollipop',tag:'SWIRL',bg:'#ff6b6b',accent:'#fff0f0',kind:'lollipop'}
 ];
+const DESSERTS=[
+ {n:'Cassava Cake',p:20,k:'cassava'},
+ {n:'Leche Flan',p:25,k:'leche'},
+ {n:'Buko Pie',p:30,k:'buko_pie'}
+];
 const EXTRA=[
  {n:'Kanin',p:15,k:'rice'},
  ...SODAS,
  ...JUNK_SNACKS.map(j=>({n:j.name,p:15,k:'junk_'+j.kind})),
- {n:'Cassava Cake',p:20,k:'cassava'},
- {n:'Leche Flan',p:25,k:'leche'},
- {n:'Buko Pie',p:30,k:'buko_pie'}
+ ...DESSERTS
 ];
 const CUSTOMERS=[
  {name:'Bunso Leo',role:'Kid',age:'kid',greet:'Ate/Nanay, pinabili po ako ni Mama ng'},
@@ -323,7 +329,12 @@ const UPS=[{k:'time',n:'🕰️ Wall clock',d:'Relaxed kitchen vibe',p:250},{k:'
 let save={day:1,coins:0,time:0,pot:0,tip:0};
 try{save={...save,...JSON.parse(localStorage.getItem('kme')||'{}')}}catch(e){}
 const store=()=>{try{localStorage.setItem('kme',JSON.stringify(save))}catch(e){}};
-let utangLog=[], introShown=false, substituteOn=false;
+
+let utangLog=[];
+try{const savedUtang=JSON.parse(localStorage.getItem('kme_utang')||'[]');if(Array.isArray(savedUtang))utangLog=savedUtang;}catch(e){}
+const storeUtang=()=>{try{localStorage.setItem('kme_utang',JSON.stringify(utangLog))}catch(e){}};
+
+let introShown=false, substituteOn=false, kusinaOpen=false;
 
 /* Cheerful Warm Music Loop + Instant Opening Voice Prompt */
 let ac, bgmTimer=null, bgmOn=false, bgmStep=0, bgmTrackIdx=0, voiceSpoken=false, pendingAutoVoice=false;
@@ -444,6 +455,7 @@ function toggleBgm(){
 }
 addEventListener('pointerdown',()=>{
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!tvOn)startBgm();}catch(e){}
+ if(tvOn&&tvAutoplayBlocked&&!tvMuted)retryTvPlayback();
  if(!introShown&&pendingAutoVoice&&!voiceSpoken)speakRules(INTRO_RULES_VOICE,true);
 },{once:true});
 
@@ -643,15 +655,36 @@ window.onYouTubeIframeAPIReady=function(){
 function applyPlayerMute(){
  if(!ytPlayer||!ytPlayerReady)return;
  try{
-  if(tvMuted)ytPlayer.mute();
-  else ytPlayer.unMute();
- }catch(e){}
+  if(tvMuted){
+   ytPlayer.mute();
+   tvAutoplayBlocked=false;
+  }else{
+   ytPlayer.unMute();
+   ytPlayer.playVideo();
+  }
+ }catch(e){
+  if(!tvMuted)tvAutoplayBlocked=true;
+ }
+}
+
+function retryTvPlayback(){
+ if(!ytPlayer||!ytPlayerReady)return;
+ try{
+  if(!tvMuted)ytPlayer.unMute();
+  ytPlayer.playVideo();
+  tvAutoplayBlocked=false;
+  syncTvState();
+  if(ytPopOpen)renderYtPop();
+ }catch(e){
+  tvAutoplayBlocked=true;
+ }
 }
 
 function ensurePersistentAudioFrame(forceReload=false){
  const host=$('tvAudioHost');if(!host)return;
  if(!tvOn){
   mountedAudioKey='';
+  tvAutoplayBlocked=false;
   if(ytPlayer&&ytPlayerReady){
    try{ytPlayer.stopVideo();}catch(e){}
   }
@@ -672,10 +705,17 @@ function ensurePersistentAudioFrame(forceReload=false){
      onReady:e=>{
       ytPlayerReady=true;
       applyPlayerMute();
-      try{e.target.playVideo();}catch(err){}
+      try{
+       e.target.playVideo();
+       if(!tvMuted&&e.target.isMuted&&e.target.isMuted())tvAutoplayBlocked=true;
+       else tvAutoplayBlocked=false;
+      }catch(err){tvAutoplayBlocked=!tvMuted;}
+      syncTvState();
+      if(ytPopOpen)renderYtPop();
      },
      onStateChange:e=>{
       if(e.data===YT.PlayerState.ENDED)advancePlaylistTrack();
+      if(e.data===YT.PlayerState.PLAYING){tvAutoplayBlocked=false;syncTvState();if(ytPopOpen)renderYtPop();}
      }
     }
    });
@@ -728,7 +768,11 @@ function renderYtPop(){
    <b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📺 ${alb.album} · ${tr.title} (${tvTrackIdx+1}/${alb.tracks.length})</b>
    <button type="button" id="ytClose" style="padding:1px 7px;font-size:11px;border-radius:8px;box-shadow:none">✕</button>
   </div>
-  <iframe id="ytLargeFrame" src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${tr.title}"></iframe>
+  <div class="yt-preview">
+   <div style="font-size:13px;font-weight:bold">${tvOn?(tvMuted?'🔇 Muted Audio Stream':'🔊 Playing in Background'):'⏹ TV Off'}</div>
+   <div style="font-size:11px;opacity:.92">${alb.album} — ${tr.title}</div>
+   ${tvAutoplayBlocked&&!tvMuted?'<button type="button" class="warm" id="ytRetryPlay" style="padding:2px 9px;font-size:10.5px">Tap to Unmute / Play</button>':''}
+  </div>
   <div class="yt-controls">
    <select id="ytAlbumSel">${YT_ALBUMS.map((a,i)=>`<option value="${i}"${i===tvAlbumIdx?' selected':''}>${a.album}</option>`).join('')}</select>
    <select id="ytTrackSel">${alb.tracks.map((t,i)=>`<option value="${i}"${i===tvTrackIdx?' selected':''}>${t.title}</option>`).join('')}</select>
@@ -742,6 +786,7 @@ function renderYtPop(){
    <a href="${tr.url}" target="_blank" rel="noopener" style="color:#2f7a3b;font-weight:bold">YouTube ↗</a>
   </div>`;
  $('ytClose').onclick=()=>{ytPopOpen=false;pop.classList.remove('on');syncTvState()};
+ if($('ytRetryPlay'))$('ytRetryPlay').onclick=()=>retryTvPlayback();
  $('ytAlbumSel').onchange=e=>{tvAlbumIdx=+e.target.value;tvTrackIdx=0;setTvPower(true,true)};
  $('ytTrackSel').onchange=e=>{tvTrackIdx=+e.target.value;setTvPower(true,true)};
  $('ytPrev').onclick=()=>{const len=currentAlbum().tracks.length;tvTrackIdx=(tvTrackIdx-1+len)%len;setTvPower(true,true)};
@@ -774,12 +819,8 @@ function syncTvState(){
  if(!tvOn){
   scr.innerHTML='<span class="tv-badge">OFF</span>';
  }else{
-  if(!scr.querySelector('iframe')){
-   scr.innerHTML=`<iframe src="${ytEmbedSrc(true)}" allow="autoplay; encrypted-media" title="Kanin TV"></iframe><span class="tv-badge">▶ ${tr.title}</span>`;
-  }else{
-   const b=scr.querySelector('.tv-badge');
-   if(b)b.textContent=`▶ ${tr.title} (${tvTrackIdx+1}/${alb.tracks.length})`;
-  }
+  const statusIcon=tvAutoplayBlocked&&!tvMuted?'TAP 🔊':(tvMuted?'🔇':'▶');
+  scr.innerHTML=`<span class="tv-badge">${statusIcon} ${tr.title}</span><span class="tv-sub">${alb.album} (${tvTrackIdx+1}/${alb.tracks.length})</span>`;
   ensurePersistentAudioFrame(false);
  }
  if($('tvPowerBtn'))$('tvPowerBtn').textContent=tvOn?'ON':'OFF';
@@ -889,6 +930,24 @@ const menu=()=>DISH.slice(0,Math.min(DISH.length,6+save.day));
 const ownerLabel=()=>substituteOn?'Ate Nena (Bantay)':'Mother Earth';
 const ownerSprite=()=>substituteOn?substituteOwner():mother();
 
+function formatClockText(totalMinutes){
+ const mins=((Math.floor(totalMinutes)%(24*60))+(24*60))%(24*60);
+ const h24=Math.floor(mins/60), m=mins%60;
+ const ampm=h24>=12?'PM':'AM';
+ const h12=h24%12||12;
+ return `${h12}:${String(m).padStart(2,'0')}<br>${ampm}`;
+}
+function currentClockMinutes(){
+ const base=10*60+40;
+ const customerOffset=(day?Math.max(0,day.n-1)*22:0);
+ const elapsed=C?Math.max(0,Math.floor((C.maxTime-C.left)/6)):0;
+ return base+customerOffset+elapsed;
+}
+function syncClockBox(){
+ const el=$('hudClock');
+ if(el)el.innerHTML=formatClockText(currentClockMinutes());
+}
+
 function dueDayForTerm(termKey, currentDay){
  if(termKey==='tomorrow')return currentDay+1;
  if(termKey==='other_day')return currentDay+2;
@@ -906,7 +965,7 @@ function settleDueUtang(){
    if(day)day.sales+=u.amt;
   }
  });
- if(collected>0)store();
+ if(collected>0){store();storeUtang();}
  return collected;
 }
 
@@ -930,8 +989,36 @@ function openTambayBubble(idx){
 }
 
 function syncTrayButtons(){
- if($('supotBtn'))$('supotBtn').classList.toggle('on',!!(C&&C.supot));
- if($('sabawBtn'))$('sabawBtn').classList.toggle('on',!!(C&&C.sabaw));
+ const sup=$('supotBtn'), sab=$('sabawBtn');
+ if(sup){
+  sup.classList.toggle('on',!!(C&&C.supot));
+  sup.classList.toggle('req',!!(C&&C.takeOut&&!C.supot));
+  sup.textContent=(C&&C.takeOut&&!C.supot)?'Supot!':'Supot';
+ }
+ if(sab){
+  sab.classList.toggle('on',!!(C&&C.sabaw));
+  sab.classList.toggle('req',false);
+ }
+}
+
+function toggleKusinaDrawer(){
+ kusinaOpen=!kusinaOpen;
+ const dr=$('kusinaDrawer');
+ if(!dr)return;
+ if(!kusinaOpen){dr.classList.remove('on');return;}
+ const dishes=menu();
+ const todo=C&&Array.isArray(C.wants)?C.wants.filter(n=>DISH.some(d=>d.n===n)):[];
+ dr.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <b>🍳 Kusina Prep View · ${ownerLabel()}</b>
+   <button type="button" id="closeKusina" style="padding:2px 8px;font-size:11px">Back to Panel</button>
+  </div>
+  <div style="font-size:12px"><b>Active Dish Queue:</b> ${todo.length?todo.join(', '):'None right now'} · <b>Pot Upgrade:</b> ${save.pot?'🍲 Clay pot (wider green)':'Standard pot'}</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px">
+   ${dishes.map(d=>`<div style="background:#fff;border:2px solid #d5bc96;border-radius:8px;padding:5px 7px"><b>${d.n}</b> (₱${d.p})<br><span style="color:#6b4a2f">${d.i.map(k=>ING[k]).join(' + ')}</span></div>`).join('')}
+  </div>`;
+ dr.classList.add('on');
+ $('closeKusina').onclick=()=>{kusinaOpen=false;dr.classList.remove('on');};
 }
 
 function syncJunkRack(){
@@ -967,6 +1054,7 @@ function renderKwaderno(){
  pop.innerHTML=`<div style="font-weight:bold;text-align:center">📓 Kwaderno</div><div class="kw-list">${rows}</div><button type="button" class="warm" id="kwAdd" style="padding:3px 6px;font-size:11px">Log ${C.name.split(' ')[0]} · ${term.label} (₱${total})</button><button type="button" id="kwClose" style="padding:3px 6px;font-size:11px">Close</button>`;
  $('kwAdd').onclick=()=>{
   utangLog.push({name:C.name,amt:total,term:term.key,termLabel:term.label,dueDay:dueDayForTerm(term.key,save.day),paid:false});
+  storeUtang();
   beep(640,.08);
   renderKwaderno();
  };
@@ -998,7 +1086,7 @@ function renderIntroOverlay(){
  };
 }
 
-function title(){stop();stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
+function title(){stop();kusinaOpen=false;stage.innerHTML=scenery()+`<div id="mom">${mother()}</div>
 <div class="scr center" style="left:160px;bottom:40px"><div class="box"><h1 style="font-size:32px;color:#2f7a3b">Karinderya ni Mother Earth 🌿</h1><h2>The Karinderya Life</h2></div>
 <button class="go" id="play" style="font-size:24px;padding:10px 42px">Open Day ${save.day}</button>
 <div style="display:flex;gap:10px"><button id="shop">🛒 Upgrades</button><button id="how">❓ How to play</button><button id="bgmBtn">${bgmOn?`🎵 ${CHEERFUL_TRACKS[bgmTrackIdx].name}`:'🔇 Music Off'}</button></div><div class="pill">🪙 ₱${save.coins}</div></div>`;
@@ -1012,13 +1100,14 @@ function shop(){stage.innerHTML=scenery()+`<div class="scr center"><div class="p
 
 function startDay(){
  stopSpeech();
+ kusinaOpen=false;
  day={n:0,max:6,sales:0,served:0,lost:0};
  substituteOn=(save.day%2===0);
  const collected=settleDueUtang();
  next();
  if(collected>0&&$('hudSales'))$('hudSales').textContent=day.sales;
 }
-function next(){stop();if(day.n>=day.max)return endDay();day.n++;
+function next(){stop();if(day.n>=day.max)return endDay();day.n++;kusinaOpen=false;
  if(day.n===3)substituteOn=!substituteOn;
  const roll=Math.random();
  const mode=day.n>1 && roll<.18 ? 'scam' : day.n>1 && roll<.36 ? 'gossip' : 'order';
@@ -1030,6 +1119,9 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  const wants=shuffle(menu()).slice(0,dishCount).map(d=>d.n);
  if(profile.age!=='kid'||Math.random()<.4)wants.push('Kanin');
  if(Math.random()<.6)wants.push(pick(SODAS).n);
+ if(profile.age==='kid'&&Math.random()<.55)wants.push(pick(JUNK_SNACKS).name);
+ else if(Math.random()<.2)wants.push(pick(JUNK_SNACKS).name);
+ if(Math.random()<.3)wants.push(pick(DESSERTS).n);
  const scam=pick(SCAMMERS);
  const gossip=pick(CHISMIS);
  const maxTime=save.time?95:75;
@@ -1055,7 +1147,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
   <button id="ytPill" style="padding:2px 10px;font-size:12px">📺 YT</button>
   <span style="flex:1"></span>
   <div class="sales-box">Benta ngayon<br>🪙 ₱<span id="hudSales">${day.sales}</span></div>
-  <div class="clock-box">10:40<br>AM</div>
+  <div class="clock-box" id="hudClock">${formatClockText(currentClockMinutes())}</div>
   <button id="kusinaBtn" style="padding:2px 10px">Kusina ▶</button>
  </div>
  <div id="mom" title="${ownerLabel()}">${ownerSprite()}</div>
@@ -1063,7 +1155,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  <div class="abs" id="bubble"></div>
  <div id="counterFrame">
   <div id="orderList"></div>
-  <div class="abs" id="panel"></div>
+  <div class="abs" id="panel"><div id="kusinaDrawer"></div></div>
  </div>
  ${bottomBarHTML()}
  <div id="kwadernoPop"></div>
@@ -1071,7 +1163,7 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  $('quit').onclick=title;
  $('subBtn').onclick=toggleSubstitute;
  $('bgmBtn').onclick=toggleBgm;
- $('kusinaBtn').onclick=()=>say(`${ownerLabel()}: Kusina trays are ready right on the counter!`);
+ $('kusinaBtn').onclick=toggleKusinaDrawer;
  if($('tbL'))$('tbL').onclick=()=>openTambayBubble(0);
  if($('tbR'))$('tbR').onclick=()=>openTambayBubble(1);
  $('supotBtn').onclick=()=>{C.supot=!C.supot;syncTrayButtons();refreshTray();beep(540)};
@@ -1083,17 +1175,19 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
  syncTrayButtons();
  syncTambayBubbles();
  renderOrderList();
+ syncClockBox();
  setTimeout(()=>$('cust')&&$('cust').classList.remove('out'),50);
  timerInt=setInterval(()=>{
   if(!C||C.phase==='done')return;
   C.left--;
+  syncClockBox();
   const fill=$('tfill'), lbl=$('tLbl');
   if(fill)fill.style.width=Math.max(0,C.left/C.maxTime*100)+'%';
   if(lbl)lbl.textContent=`⏳ ${Math.max(0,C.left)}s`;
   if(C.left<=0){
    stop();day.lost++;beep(200,.3);
    say('Hala, ang tagal! Aalis na muna ako. 😔');
-   $('panel').innerHTML=`<h2 style="margin-top:34px">⏳ Time's up!</h2><button class="go" id="n">Next customer</button>`;
+   $('panel').innerHTML=`<div id="kusinaDrawer"></div><h2 style="margin-top:34px">⏳ Time's up!</h2><button class="go" id="n">Next customer</button>`;
    $('n').onclick=next;
   }
  },1000);
@@ -1104,7 +1198,8 @@ function next(){stop();if(day.n>=day.max)return endDay();day.n++;
 const say=t=>$('bubble').innerHTML=`<span style="color:#2f7a3b">${C.name}</span> <span style="font-size:11px;background:#f4d9a6;border:1.5px solid #6b4a2f;border-radius:99px;padding:0 7px;color:#4a2f1f">${C.role}</span><br>${t}`;
 function head(title){
  const pct=Math.max(0,C.left/C.maxTime*100);
- $('panel').innerHTML=`<div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${title}</h2><span id="tLbl" style="font-size:11.5px;font-weight:bold;color:#6b4a2f;white-space:nowrap">⏳ ${Math.max(0,C.left)}s</span></div><div class="bar" id="timerBar"><i id="tfill" style="width:${pct}%"></i></div>`;
+ const drawerHtml='<div id="kusinaDrawer"></div>';
+ $('panel').innerHTML=`${drawerHtml}<div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${title}</h2><span id="tLbl" style="font-size:11.5px;font-weight:bold;color:#6b4a2f;white-space:nowrap">⏳ ${Math.max(0,C.left)}s</span></div><div class="bar" id="timerBar"><i id="tfill" style="width:${pct}%"></i></div>`;
 }
 function add(html){const d=document.createElement('div');d.style.display='contents';d.innerHTML=html;$('panel').append(...d.children)}
 
@@ -1185,24 +1280,24 @@ function scamStep(){
   C.phase='done';stop();beep(960,.25);save.coins+=C.scam.reward;day.sales+=C.scam.reward;day.served++;store();
   if($('hudSales'))$('hudSales').textContent=day.sales;
   say('Hala, bistado! Alis na nga ako! 🏃');
-  $('panel').innerHTML=`<h2 style="margin-top:34px">🛡️ Budol Dodged!</h2><h2>Saved ₱${C.scam.loss} + Bonus ₱${C.scam.reward}</h2><button class="go" id="n">Next customer</button>`;
+  $('panel').innerHTML=`<div id="kusinaDrawer"></div><h2 style="margin-top:34px">🛡️ Budol Dodged!</h2><h2>Saved ₱${C.scam.loss} + Bonus ₱${C.scam.reward}</h2><button class="go" id="n">Next customer</button>`;
   $('n').onclick=next;
  };
  $('fallScam').onclick=()=>{
   C.phase='done';stop();beep(170,.35);save.coins=Math.max(0,save.coins-C.scam.loss);day.lost++;store();
   say('Haha salamat sa libre! Bye! 😈');
-  $('panel').innerHTML=`<h2 style="margin-top:34px">💸 Na-budol!</h2><h2>Lost ₱${C.scam.loss} — double-check next time!</h2><button class="go" id="n">Next customer</button>`;
+  $('panel').innerHTML=`<div id="kusinaDrawer"></div><h2 style="margin-top:34px">💸 Na-budol!</h2><h2>Lost ₱${C.scam.loss} — double-check next time!</h2><button class="go" id="n">Next customer</button>`;
   $('n').onclick=next;
  };
  $('abotBtn').onclick=()=>$('rejectScam').click();
 }
 
 function orderStep(){
- C.phase='order';renderOrderList();syncJunkRack();syncTvState();
+ C.phase='order';renderOrderList();syncJunkRack();syncTrayButtons();syncTvState();
  const utangNote=C.isUtang?` <b>(Utang: bayad ${C.utangTerm.phrase})</b>`:'';
  say(`${C.greet} <u>${C.wants.join('</u>, <u>')}</u>?${C.takeOut?' <b>(Take-out!)</b>':''}${utangNote}`);
  head('📝 Take the order');
- const dishes=menu().map(d=>d.n);
+ const dishes=menu().map(d=>d.n).concat(DESSERTS.map(d=>d.n));
  add(cards(dishes,'o')+sodaStrip(SODAS,'o')+'<button class="go" id="ok">Confirm order</button>');
  const rice=$('trayRice');
  syncRice(C.sel,rice);
@@ -1213,20 +1308,21 @@ function orderStep(){
  $('ok').onclick=()=>{if(same(C.sel,C.wants)){beep(780);cookStep()}else{C.mistakes++;beep(180);$('ok').textContent='Not quite, check the order!'}}
 }
 
-function cookStep(){C.phase='cook';renderOrderList();syncJunkRack();syncTvState();const todo=C.wants.filter(n=>DISH.some(d=>d.n==n)), d=DISH.find(x=>x.n==todo[C.cooked]);
+function cookStep(){C.phase='cook';renderOrderList();syncJunkRack();syncTrayButtons();syncTvState();const todo=C.wants.filter(n=>DISH.some(d=>d.n==n)), d=DISH.find(x=>x.n==todo[C.cooked]);
+ if(!d){serveStep();return;}
  say(`I'm excited for the ${d.n}! 😋`);head(`🔥 Cook ${d.n}`);
  const list=shuffle(d.i.concat(shuffle(Object.keys(ING).filter(k=>!d.i.includes(k))).slice(0,5)));let got=0;
  add(`<div style="font-size:13px"><b>Recipe:</b> ${d.i.map(k=>ING[k]).join(' + ')}</div><div class="grid">${list.map((k,i)=>`<button id="g${i}" data-k="${k}" style="width:128px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px">${ingSVG(k)}<span>${ING[k]}</span></button>`).join('')}</div>`);
  list.forEach((k,i)=>$('g'+i).onclick=()=>{if(!d.i.includes(k)){C.mistakes++;beep(180);return}$('g'+i).disabled=true;got++;beep(600+got*80);if(got==3)boil(d,todo)})}
 
 function boil(d,todo){const lo=save.pot?52:60, hi=save.pot?88:82;
- [...$('panel').children].slice(2).forEach(e=>e.remove());
+ [...$('panel').children].filter(e=>e.id!=='kusinaDrawer').slice(2).forEach(e=>e.remove());
  add(`${trayDishSVG(d,240,108)}<div class="bar" style="height:24px"><span class="abs" style="left:${lo}%;width:${hi-lo}%;height:100%;background:#9be07a"></span><span class="abs" id="pin" style="width:7px;height:100%;background:#d9412e"></span></div><div id="msg"><b>Tap when the red line is in the green!</b></div><button class="warm" id="off" style="font-size:18px">🍲 Take it off the fire</button>`);
  let t0=performance.now(),v=0;const tick=t=>{if(!$('pin'))return;v=(Math.max(0,t-t0)/32)%100;$('pin').style.left=v+'%';raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
  $('off').onclick=()=>{if(v>=lo&&v<=hi){cancelAnimationFrame(raf);beep(990,.3);C.cooked++;renderOrderList();C.cooked<todo.length?cookStep():serveStep()}else{C.mistakes++;beep(180);$('msg').innerHTML=`<b>${v<lo?'Still raw!':'Too long!'} Try again.</b>`;t0=performance.now()}}}
 
-function serveStep(){C.phase='serve';renderOrderList();syncJunkRack();syncTvState();cancelAnimationFrame(raf);say(C.takeOut?'It smells so good! Pakilagay sa Supot ha.':'It smells so good!');head('🍽️ Serve the order');
- const dishes=menu().map(d=>d.n);
+function serveStep(){C.phase='serve';renderOrderList();syncJunkRack();syncTrayButtons();syncTvState();cancelAnimationFrame(raf);say(C.takeOut?'It smells so good! Pakilagay sa Supot ha.':'It smells so good!');head('🍽️ Serve the order');
+ const dishes=menu().map(d=>d.n).concat(DESSERTS.map(d=>d.n));
  add(cards(dishes,'s')+sodaStrip(SODAS,'s'));
  const rice=$('trayRice');
  syncRice(C.tray,rice);
@@ -1235,12 +1331,12 @@ function serveStep(){C.phase='serve';renderOrderList();syncJunkRack();syncTvStat
  dishes.forEach((n,i)=>$('s'+i).onclick=()=>{toggle(C.tray,n);$('s'+i).classList.toggle('on');syncJunkRack();refreshTray();renderOrderList();beep(520)});
  SODAS.forEach((s,i)=>{const el=$('ss'+i);el.onclick=()=>{toggle(C.tray,s.n);el.classList.toggle('on');syncJunkRack();refreshTray();renderOrderList();beep(520)}});
  $('abotBtn').onclick=()=>{
-  if(C.takeOut&&!C.supot){C.mistakes++;beep(180);say('Take-out po ito—paki-lagay muna sa Supot bago Abot!');return}
+  if(C.takeOut&&!C.supot){C.mistakes++;beep(180);syncTrayButtons();say('Take-out po ito—paki-lagay muna sa Supot bago Abot!');return}
   if(same(C.tray,C.wants)){beep(880);payStep()}else{C.mistakes++;beep(180);say('Hmm, that is not my order.')}
  }}
 
 function payStep(){
- C.phase='pay';renderOrderList();syncJunkRack();syncTvState();
+ C.phase='pay';renderOrderList();syncJunkRack();syncTrayButtons();syncTvState();
  const total=C.wants.reduce((s,n)=>s+price(n),0);
  if(C.isUtang){
   const term=C.utangTerm;
@@ -1256,16 +1352,17 @@ function payStep(){
   $('logUtangBtn').onclick=()=>{
    C.phase='done';stop();
    utangLog.push({name:C.name,amt:total,term:term.key,termLabel:term.label,dueDay,paid:false});
+   storeUtang();
    day.served++;beep(820,.22);
    say(`Salamat ${ownerLabel()}! Babalik ako sa ${term.label} para magbayad! 💚`);
-   $('panel').innerHTML=`<h2 style="margin-top:34px">📓 Logged in Kwaderno</h2><h2>₱${total} due ${term.label} (Day ${dueDay})</h2><button class="go" id="n">Next customer</button>`;
+   $('panel').innerHTML=`<div id="kusinaDrawer"></div><h2 style="margin-top:34px">📓 Logged in Kwaderno</h2><h2>₱${total} due ${term.label} (Day ${dueDay})</h2><button class="go" id="n">Next customer</button>`;
    $('n').onclick=next;
   };
   $('denyUtangBtn').onclick=()=>{
    C.phase='done';stop();
    day.lost++;beep(220,.22);
    say('Ay sige po, sa susunod na lang ako bibili. 😔');
-   $('panel').innerHTML=`<h2 style="margin-top:34px">🛑 Utang Declined</h2><h2>No credit extended</h2><button class="go" id="n">Next customer</button>`;
+   $('panel').innerHTML=`<div id="kusinaDrawer"></div><h2 style="margin-top:34px">🛑 Utang Declined</h2><h2>No credit extended</h2><button class="go" id="n">Next customer</button>`;
    $('n').onclick=next;
   };
   return;
@@ -1284,7 +1381,7 @@ function payStep(){
  $('ok').onclick=()=>{if(given!==change){C.mistakes++;beep(180);say(`I paid ₱${paid}. Please count again.`);return}
   C.phase='done';stop();pop.classList.remove('on');const stars=Math.max(1,3-C.mistakes), tip=Math.max(0,3-C.mistakes)*(save.tip?8:4);day.sales+=total+tip;save.coins+=total+tip;day.served++;store();beep(1040,.4);
   if($('hudSales'))$('hudSales').textContent=day.sales;
-  say('Salamat po! Babalik ako! 💚');$('panel').innerHTML=`<h2 style="margin-top:34px">${'⭐'.repeat(stars)}</h2><h2>Sale ₱${total} + Tip ₱${tip}</h2><button class="go" id="n">Next customer</button>`;$('n').onclick=next}
+  say('Salamat po! Babalik ako! 💚');$('panel').innerHTML=`<div id="kusinaDrawer"></div><h2 style="margin-top:34px">${'⭐'.repeat(stars)}</h2><h2>Sale ₱${total} + Tip ₱${tip}</h2><button class="go" id="n">Next customer</button>`;$('n').onclick=next}
 }
 
 function endDay(){const d=save.day;save.day++;store();
